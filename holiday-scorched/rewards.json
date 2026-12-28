@@ -1,0 +1,3561 @@
+{
+  "meta": {
+    "title": "Fallout 76 ホリデースコーチ（Holiday Scorched）報酬完全データベース",
+    "event_period_jst": "2026年12月16日(水) 02:00 〜 2026年12月29日(火) 23:00頃（メンテ開始前）",
+    "generated_at_jst": "2026-12-28 15:06 JST",
+    "source": "Fallout 76 Live Client Official ESM / Localization Strings",
+    "total_rare_rewards": 95
+  },
+  "gift_tiers": [
+    {
+      "tier_key": "loot_small",
+      "name_ja": "小さなホリデーギフト（ドロップ）",
+      "name_en": "Small Holiday Gift (Loot)",
+      "lvli_formid": "0x005DCA89",
+      "rare_total_pct": 10.0,
+      "title_total_pct": 0.0,
+      "pool_breakdown_pct": {
+        "目玉レア（Chase）": 4.0,
+        "通常レア（Standard）": 4.8,
+        "剥製レア（Taxidermy）": 1.2
+      }
+    },
+    {
+      "tier_key": "loot_medium",
+      "name_ja": "ホリデーギフト（ドロップ）",
+      "name_en": "Holiday Gift (Loot)",
+      "lvli_formid": "0x005DCA8A",
+      "rare_total_pct": 40.0,
+      "title_total_pct": 0.0,
+      "pool_breakdown_pct": {
+        "目玉レア（Chase）": 16.0,
+        "通常レア（Standard）": 19.2,
+        "剥製レア（Taxidermy）": 4.8
+      }
+    },
+    {
+      "tier_key": "loot_large",
+      "name_ja": "大きなホリデーギフト（ドロップ）",
+      "name_en": "Large Holiday Gift (Loot)",
+      "lvli_formid": "0x005DCA88",
+      "rare_total_pct": 60.0,
+      "title_total_pct": 0.0,
+      "pool_breakdown_pct": {
+        "目玉レア（Chase）": 24.0,
+        "通常レア（Standard）": 28.8,
+        "剥製レア（Taxidermy）": 7.2
+      }
+    },
+    {
+      "tier_key": "crafted_small",
+      "name_ja": "小さな手作りホリデーギフト（クラフト）",
+      "name_en": "Small Handmade Holiday Gift (Crafted)",
+      "lvli_formid": "0x005DCA86",
+      "rare_total_pct": 20.0,
+      "title_total_pct": 5.0,
+      "pool_breakdown_pct": {
+        "目玉レア（Chase）": 8.0,
+        "通常レア（Standard）": 9.6,
+        "剥製レア（Taxidermy）": 2.4,
+        "プレイヤー称号（Title）": 5.0
+      }
+    },
+    {
+      "tier_key": "crafted_medium",
+      "name_ja": "手作りホリデーギフト（クラフト）",
+      "name_en": "Handmade Holiday Gift (Crafted)",
+      "lvli_formid": "0x005DCA87",
+      "rare_total_pct": 60.0,
+      "title_total_pct": 10.0,
+      "pool_breakdown_pct": {
+        "目玉レア（Chase）": 24.0,
+        "通常レア（Standard）": 28.8,
+        "剥製レア（Taxidermy）": 7.2,
+        "プレイヤー称号（Title）": 10.0
+      }
+    },
+    {
+      "tier_key": "crafted_large",
+      "name_ja": "大きな手作りホリデーギフト（クラフト）",
+      "name_en": "Large Handmade Holiday Gift (Crafted)",
+      "lvli_formid": "0x005DCA85",
+      "rare_total_pct": 80.0,
+      "title_total_pct": 25.0,
+      "pool_breakdown_pct": {
+        "目玉レア（Chase）": 32.0,
+        "通常レア（Standard）": 38.4,
+        "剥製レア（Taxidermy）": 9.6,
+        "プレイヤー称号（Title）": 25.0
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "formid": "0x0076F477",
+      "editor_id": "Recipe_Backpack_Standard_Material_AtomicSetLtdHandbag",
+      "record_type": "BOOK",
+      "reward_kind_ja": "設計図",
+      "pool_ja": "目玉レア（Chase）",
+      "pool_en": "Chase Rare",
+      "name_ja": "設計図：Atmoicset Ltd.のハンドバッグバックパック",
+      "name_en": "Plan: Atomicset Ltd. Handbag Backpack",
+      "tradeable": true,
+      "tradeable_ja": "可能",
+      "item_name_ja": "Atmoicset Ltd.のハンドバッグバックパック",
+      "item_name_en": "Atomicset Ltd. Handbag Backpack",
+      "item_type_ja": "改造MOD・塗装",
+      "materials_summary": "布×3 / オイル×2",
+      "crafted_items": [
+        {
+          "formid": "0x0076F47B",
+          "type": "OMOD",
+          "type_ja": "改造MOD・塗装",
+          "name_ja": "Atmoicset Ltd.のハンドバッグバックパック",
+          "name_en": "Atomicset Ltd. Handbag Backpack",
+          "workbench": "",
+          "materials": [
+            {
+              "name_ja": "布",
+              "count": 3
+            },
+            {
+              "name_ja": "オイル",
+              "count": 2
+            }
+          ]
+        }
+      ],
+      "drop_rates_pct": {
+        "loot_small": 0.267,
+        "loot_medium": 1.067,
+        "loot_large": 1.6,
+        "crafted_small": 0.533,
+        "crafted_medium": 1.6,
+        "crafted_large": 2.133
+      }
+    },
+    {
+      "formid": "0x00636705",
+      "editor_id": "Recipe_Headwear_Beanie_Christmas2019_NW",
+      "record_type": "BOOK",
+      "reward_kind_ja": "設計図",
+      "pool_ja": "目玉レア（Chase）",
+      "pool_en": "Chase Rare",
+      "name_ja": "設計図：Nuclear Winterのビーニー帽",
+      "name_en": "Plan: Nuclear Winter Beanie",
+      "tradeable": true,
+      "tradeable_ja": "可能",
+      "item_name_ja": "Nuclear Winterのビーニー帽",
+      "item_name_en": "Nuclear Winter Beanie",
+      "item_type_ja": "衣装・ヘッドウェア",
+      "materials_summary": "—",
+      "crafted_items": [
+        {
+          "formid": "0x00000000",
+          "type": "",
+          "type_ja": "",
+          "name_ja": "",
+          "name_en": "",
+          "workbench": "",
+          "materials": []
+        }
+      ],
+      "drop_rates_pct": {
+        "loot_small": 0.267,
+        "loot_medium": 1.067,
+        "loot_large": 1.6,
+        "crafted_small": 0.533,
+        "crafted_medium": 1.6,
+        "crafted_large": 2.133
+      }
+    },
+    {
+      "formid": "0x0078505C",
+      "editor_id": "MILE_Recipe_Workshop_FloorDecor_Snowglobe_SummerCamp",
+      "record_type": "BOOK",
+      "reward_kind_ja": "設計図",
+      "pool_ja": "目玉レア（Chase）",
+      "pool_en": "Chase Rare",
+      "name_ja": "設計図：キャンプ・リバティーのスノードーム",
+      "name_en": "Plan: Camp Liberty Snow Globe",
+      "tradeable": true,
+      "tradeable_ja": "可能",
+      "item_name_ja": "キャンプ・リバティーのスノードーム",
+      "item_name_en": "Camp Liberty Snow Globe",
+      "item_type_ja": "C.A.M.P.装飾・設備",
+      "materials_summary": "—",
+      "crafted_items": [
+        {
+          "formid": "0x00000000",
+          "type": "",
+          "type_ja": "",
+          "name_ja": "",
+          "name_en": "",
+          "workbench": "",
+          "materials": []
+        }
+      ],
+      "drop_rates_pct": {
+        "loot_small": 0.267,
+        "loot_medium": 1.067,
+        "loot_large": 1.6,
+        "crafted_small": 0.533,
+        "crafted_medium": 1.6,
+        "crafted_large": 2.133
+      }
+    },
+    {
+      "formid": "0x00785056",
+      "editor_id": "MILE_Recipe_Workshop_FloorDecor_Snowglobe_Shenandoah",
+      "record_type": "BOOK",
+      "reward_kind_ja": "設計図",
+      "pool_ja": "目玉レア（Chase）",
+      "pool_en": "Chase Rare",
+      "name_ja": "設計図：シェナンドー案内所のスノードーム",
+      "name_en": "Plan: Shenandoah Vistor Center Snow Globe",
+      "tradeable": true,
+      "tradeable_ja": "可能",
+      "item_name_ja": "シェナンドー案内所のスノードーム",
+      "item_name_en": "Shenandoah Vistor Center Snow Globe",
+      "item_type_ja": "C.A.M.P.装飾・設備",
+      "materials_summary": "—",
+      "crafted_items": [
+        {
+          "formid": "0x00000000",
+          "type": "",
+          "type_ja": "",
+          "name_ja": "",
+          "name_en": "",
+          "workbench": "",
+          "materials": []
+        }
+      ],
+      "drop_rates_pct": {
+        "loot_small": 0.267,
+        "loot_medium": 1.067,
+        "loot_large": 1.6,
+        "crafted_small": 0.533,
+        "crafted_medium": 1.6,
+        "crafted_large": 2.133
+      }
+    },
+    {
+      "formid": "0x0076F3E7",
+      "editor_id": "Recipe_Outfit_JitterbugJudy",
+      "record_type": "BOOK",
+      "reward_kind_ja": "設計図",
+      "pool_ja": "目玉レア（Chase）",
+      "pool_en": "Chase Rare",
+      "name_ja": "設計図：ジターバグのジュディの衣装",
+      "name_en": "Plan: Jitterbug Judy Outfit",
+      "tradeable": true,
+      "tradeable_ja": "可能",
+      "item_name_ja": "ジターバグのジュディの衣装",
+      "item_name_en": "Jitterbug Judy Outfit",
+      "item_type_ja": "衣装・防具",
+      "materials_summary": "布×5",
+      "crafted_items": [
+        {
+          "formid": "0x0076F3E6",
+          "type": "ARMO",
+          "type_ja": "衣装・防具",
+          "name_ja": "ジターバグのジュディの衣装",
+          "name_en": "Jitterbug Judy Outfit",
+          "workbench": "Workbench_Crafting_Armor",
+          "materials": [
+            {
+              "name_ja": "布",
+              "count": 5
+            }
+          ]
+        }
+      ],
+      "drop_rates_pct": {
+        "loot_small": 0.267,
+        "loot_medium": 1.067,
+        "loot_large": 1.6,
+        "crafted_small": 0.533,
+        "crafted_medium": 1.6,
+        "crafted_large": 2.133
+      }
+    },
+    {
+      "formid": "0x00636700",
+      "editor_id": "Recipe_mod_MetalArmor_Paint_Snowflakes_Christmas2019_NW",
+      "record_type": "BOOK",
+      "reward_kind_ja": "設計図",
+      "pool_ja": "目玉レア（Chase）",
+      "pool_en": "Chase Rare",
+      "name_ja": "設計図：スノーフレーク塗装(メタルアーマー)",
+      "name_en": "Plan: Metal Armor Snowflakes Paint",
+      "tradeable": true,
+      "tradeable_ja": "可能",
+      "item_name_ja": "スノーフレーク塗装(メタルアーマー)",
+      "item_name_en": "Metal Armor Snowflakes Paint",
+      "item_type_ja": "塗装・改造MOD",
+      "materials_summary": "—",
+      "crafted_items": [
+        {
+          "formid": "0x00000000",
+          "type": "",
+          "type_ja": "",
+          "name_ja": "",
+          "name_en": "",
+          "workbench": "",
+          "materials": []
+        }
+      ],
+      "drop_rates_pct": {
+        "loot_small": 0.267,
+        "loot_medium": 1.067,
+        "loot_large": 1.6,
+        "crafted_small": 0.533,
+        "crafted_medium": 1.6,
+        "crafted_large": 2.133
+      }
+    },
+    {
+      "formid": "0x00785057",
+      "editor_id": "MILE_Recipe_Workshop_FloorDecor_Snowglobe_SlumberMill",
+      "record_type": "BOOK",
+      "reward_kind_ja": "設計図",
+      "pool_ja": "目玉レア（Chase）",
+      "pool_en": "Chase Rare",
+      "name_ja": "設計図：スランバー・ミル・モーテルのスノードーム",
+      "name_en": "Plan: Slumber Mill Motel Snow Globe",
+      "tradeable": true,
+      "tradeable_ja": "可能",
+      "item_name_ja": "スランバー・ミル・モーテルのスノードーム",
+      "item_name_en": "Slumber Mill Motel Snow Globe",
+      "item_type_ja": "C.A.M.P.装飾・設備",
+      "materials_summary": "—",
+      "crafted_items": [
+        {
+          "formid": "0x00000000",
+          "type": "",
+          "type_ja": "",
+          "name_ja": "",
+          "name_en": "",
+          "workbench": "",
+          "materials": []
+        }
+      ],
+      "drop_rates_pct": {
+        "loot_small": 0.267,
+        "loot_medium": 1.067,
+        "loot_large": 1.6,
+        "crafted_small": 0.533,
+        "crafted_medium": 1.6,
+        "crafted_large": 2.133
+      }
+    },
+    {
+      "formid": "0x00785059",
+      "editor_id": "MILE_Recipe_Workshop_FloorDecor_Snowglobe_Darkwood",
+      "record_type": "BOOK",
+      "reward_kind_ja": "設計図",
+      "pool_ja": "目玉レア（Chase）",
+      "pool_en": "Chase Rare",
+      "name_ja": "設計図：ダークホロー邸のスノードーム",
+      "name_en": "Plan: Dark Hollow Manor Snow Globe",
+      "tradeable": true,
+      "tradeable_ja": "可能",
+      "item_name_ja": "ダークホロー邸のスノードーム",
+      "item_name_en": "Dark Hollow Manor Snow Globe",
+      "item_type_ja": "C.A.M.P.装飾・設備",
+      "materials_summary": "—",
+      "crafted_items": [
+        {
+          "formid": "0x00000000",
+          "type": "",
+          "type_ja": "",
+          "name_ja": "",
+          "name_en": "",
+          "workbench": "",
+          "materials": []
+        }
+      ],
+      "drop_rates_pct": {
+        "loot_small": 0.267,
+        "loot_medium": 1.067,
+        "loot_large": 1.6,
+        "crafted_small": 0.533,
+        "crafted_medium": 1.6,
+        "crafted_large": 2.133
+      }
+    },
+    {
+      "formid": "0x0078505B",
+      "editor_id": "MILE_Recipe_Workshop_FloorDecor_Snowglobe_HighKnob",
+      "record_type": "BOOK",
+      "reward_kind_ja": "設計図",
+      "pool_ja": "目玉レア（Chase）",
+      "pool_en": "Chase Rare",
+      "name_ja": "設計図：ハイノブ監視地点のスノードーム",
+      "name_en": "Plan: High Knob Lookout Snow Globe",
+      "tradeable": true,
+      "tradeable_ja": "可能",
+      "item_name_ja": "ハイノブ監視地点のスノードーム",
+      "item_name_en": "High Knob Lookout Snow Globe",
+      "item_type_ja": "C.A.M.P.装飾・設備",
+      "materials_summary": "—",
+      "crafted_items": [
+        {
+          "formid": "0x00000000",
+          "type": "",
+          "type_ja": "",
+          "name_ja": "",
+          "name_en": "",
+          "workbench": "",
+          "materials": []
+        }
+      ],
+      "drop_rates_pct": {
+        "loot_small": 0.267,
+        "loot_medium": 1.067,
+        "loot_large": 1.6,
+        "crafted_small": 0.533,
+        "crafted_medium": 1.6,
+        "crafted_large": 2.133
+      }
+    },
+    {
+      "formid": "0x0078505A",
+      "editor_id": "MILE_Recipe_Workshop_FloorDecor_Snowglobe_NaturalGas",
+      "record_type": "BOOK",
+      "reward_kind_ja": "設計図",
+      "pool_ja": "目玉レア（Chase）",
+      "pool_en": "Chase Rare",
+      "name_ja": "設計図：ビッグメドーガス井のスノードーム",
+      "name_en": "Plan: Big Meadows Gas Well Snow Globe",
+      "tradeable": true,
+      "tradeable_ja": "可能",
+      "item_name_ja": "ビッグメドーガス井のスノードーム",
+      "item_name_en": "Big Meadows Gas Well Snow Globe",
+      "item_type_ja": "C.A.M.P.装飾・設備",
+      "materials_summary": "—",
+      "crafted_items": [
+        {
+          "formid": "0x00000000",
+          "type": "",
+          "type_ja": "",
+          "name_ja": "",
+          "name_en": "",
+          "workbench": "",
+          "materials": []
+        }
+      ],
+      "drop_rates_pct": {
+        "loot_small": 0.267,
+        "loot_medium": 1.067,
+        "loot_large": 1.6,
+        "crafted_small": 0.533,
+        "crafted_medium": 1.6,
+        "crafted_large": 2.133
+      }
+    },
+    {
+      "formid": "0x00636702",
+      "editor_id": "Recipe_Workshop_WallDecor_ChristmasWreath_Christmas2019_NW",
+      "record_type": "BOOK",
+      "reward_kind_ja": "設計図",
+      "pool_ja": "目玉レア（Chase）",
+      "pool_en": "Chase Rare",
+      "name_ja": "設計図：ホリデーの花輪",
+      "name_en": "Plan: Holiday Wreath",
+      "tradeable": true,
+      "tradeable_ja": "可能",
+      "item_name_ja": "ホリデーの花輪",
+      "item_name_en": "Holiday Wreath",
+      "item_type_ja": "C.A.M.P.壁装飾",
+      "materials_summary": "—",
+      "crafted_items": [
+        {
+          "formid": "0x00000000",
+          "type": "",
+          "type_ja": "",
+          "name_ja": "",
+          "name_en": "",
+          "workbench": "",
+          "materials": []
+        }
+      ],
+      "drop_rates_pct": {
+        "loot_small": 0.267,
+        "loot_medium": 1.067,
+        "loot_large": 1.6,
+        "crafted_small": 0.533,
+        "crafted_medium": 1.6,
+        "crafted_large": 2.133
+      }
+    },
+    {
+      "formid": "0x006366FD",
+      "editor_id": "Recipe_Workshop_FloorDecor_ChristmasTree_Christmas2019_NW",
+      "record_type": "BOOK",
+      "reward_kind_ja": "設計図",
+      "pool_ja": "目玉レア（Chase）",
+      "pool_en": "Chase Rare",
+      "name_ja": "設計図：ホリデーツリー",
+      "name_en": "Plan: Holiday Tree",
+      "tradeable": true,
+      "tradeable_ja": "可能",
+      "item_name_ja": "ホリデーツリー",
+      "item_name_en": "Holiday Tree",
+      "item_type_ja": "C.A.M.P.装飾・設備",
+      "materials_summary": "—",
+      "crafted_items": [
+        {
+          "formid": "0x00000000",
+          "type": "",
+          "type_ja": "",
+          "name_ja": "",
+          "name_en": "",
+          "workbench": "WorkshopWorkbenchAllType",
+          "materials": []
+        }
+      ],
+      "drop_rates_pct": {
+        "loot_small": 0.267,
+        "loot_medium": 1.067,
+        "loot_large": 1.6,
+        "crafted_small": 0.533,
+        "crafted_medium": 1.6,
+        "crafted_large": 2.133
+      }
+    },
+    {
+      "formid": "0x00636704",
+      "editor_id": "Recipe_mod_Rifle_Paint_WrappingPaper_Christmas2019_NW",
+      "record_type": "BOOK",
+      "reward_kind_ja": "設計図",
+      "pool_ja": "目玉レア（Chase）",
+      "pool_en": "Chase Rare",
+      "name_ja": "設計図：ラッピングペーパー塗装(ハンティングライフル)",
+      "name_en": "Plan: Hunting Rifle Wrapping Paper Paint",
+      "tradeable": true,
+      "tradeable_ja": "可能",
+      "item_name_ja": "ラッピングペーパー塗装(ハンティングライフル)",
+      "item_name_en": "Hunting Rifle Wrapping Paper Paint",
+      "item_type_ja": "塗装・改造MOD",
+      "materials_summary": "—",
+      "crafted_items": [
+        {
+          "formid": "0x00000000",
+          "type": "",
+          "type_ja": "",
+          "name_ja": "",
+          "name_en": "",
+          "workbench": "",
+          "materials": []
+        }
+      ],
+      "drop_rates_pct": {
+        "loot_small": 0.267,
+        "loot_medium": 1.067,
+        "loot_large": 1.6,
+        "crafted_small": 0.533,
+        "crafted_medium": 1.6,
+        "crafted_large": 2.133
+      }
+    },
+    {
+      "formid": "0x006366FC",
+      "editor_id": "Recipe_Workshop_FloorDecor_WrappedPresents_Christmas2019_NW",
+      "record_type": "BOOK",
+      "reward_kind_ja": "設計図",
+      "pool_ja": "目玉レア（Chase）",
+      "pool_en": "Chase Rare",
+      "name_ja": "設計図：ラッププレゼント",
+      "name_en": "Plan: Wrapped Presents",
+      "tradeable": true,
+      "tradeable_ja": "可能",
+      "item_name_ja": "ラッププレゼント",
+      "item_name_en": "Wrapped Presents",
+      "item_type_ja": "C.A.M.P.装飾・設備",
+      "materials_summary": "—",
+      "crafted_items": [
+        {
+          "formid": "0x00000000",
+          "type": "",
+          "type_ja": "",
+          "name_ja": "",
+          "name_en": "",
+          "workbench": "",
+          "materials": []
+        }
+      ],
+      "drop_rates_pct": {
+        "loot_small": 0.267,
+        "loot_medium": 1.067,
+        "loot_large": 1.6,
+        "crafted_small": 0.533,
+        "crafted_medium": 1.6,
+        "crafted_large": 2.133
+      }
+    },
+    {
+      "formid": "0x0076FF02",
+      "editor_id": "Recipe_Workshop_FloorDecor_GiantBrontosaurus_Red",
+      "record_type": "BOOK",
+      "reward_kind_ja": "設計図",
+      "pool_ja": "目玉レア（Chase）",
+      "pool_en": "Chase Rare",
+      "name_ja": "設計図：巨大な赤いブロントサウルス",
+      "name_en": "Plan: Giant Red Brontosaurus",
+      "tradeable": true,
+      "tradeable_ja": "可能",
+      "item_name_ja": "巨大な赤いブロントサウルス",
+      "item_name_en": "Giant Red Brontosaurus",
+      "item_type_ja": "C.A.M.P.装飾・設備",
+      "materials_summary": "—",
+      "crafted_items": [
+        {
+          "formid": "0x00000000",
+          "type": "",
+          "type_ja": "",
+          "name_ja": "",
+          "name_en": "",
+          "workbench": "",
+          "materials": []
+        }
+      ],
+      "drop_rates_pct": {
+        "loot_small": 0.267,
+        "loot_medium": 1.067,
+        "loot_large": 1.6,
+        "crafted_small": 0.533,
+        "crafted_medium": 1.6,
+        "crafted_large": 2.133
+      }
+    },
+    {
+      "formid": "0x004711B7",
+      "editor_id": "Clothes_PantSuit_Jaguar",
+      "record_type": "ARMO",
+      "reward_kind_ja": "現品直ドロップ",
+      "pool_ja": "通常レア（Standard）",
+      "pool_en": "Standard Rare",
+      "name_ja": "ジャガーパンツスーツ",
+      "name_en": "Jaguar Pant Suit",
+      "tradeable": true,
+      "tradeable_ja": "可能",
+      "item_name_ja": "ジャガーパンツスーツ",
+      "item_name_en": "Jaguar Pant Suit",
+      "item_type_ja": "衣装・防具",
+      "materials_summary": "—",
+      "crafted_items": [
+        {
+          "formid": "0x004711B7",
+          "type": "ARMO",
+          "type_ja": "衣装・防具",
+          "name_ja": "ジャガーパンツスーツ",
+          "name_en": "Jaguar Pant Suit",
+          "workbench": "直ドロップ（クラフト不要）",
+          "materials": []
+        }
+      ],
+      "drop_rates_pct": {
+        "loot_small": 0.098,
+        "loot_medium": 0.392,
+        "loot_large": 0.588,
+        "crafted_small": 0.196,
+        "crafted_medium": 0.588,
+        "crafted_large": 0.784
+      }
+    },
+    {
+      "formid": "0x005EC2AD",
+      "editor_id": "Clothes_PantSuit_Tulip",
+      "record_type": "ARMO",
+      "reward_kind_ja": "現品直ドロップ",
+      "pool_ja": "通常レア（Standard）",
+      "pool_en": "Standard Rare",
+      "name_ja": "チューリップスカイブルーのパンツスーツ",
+      "name_en": "Tulip Sky Blue Pant Suit",
+      "tradeable": true,
+      "tradeable_ja": "可能",
+      "item_name_ja": "チューリップスカイブルーのパンツスーツ",
+      "item_name_en": "Tulip Sky Blue Pant Suit",
+      "item_type_ja": "衣装・防具",
+      "materials_summary": "—",
+      "crafted_items": [
+        {
+          "formid": "0x005EC2AD",
+          "type": "ARMO",
+          "type_ja": "衣装・防具",
+          "name_ja": "チューリップスカイブルーのパンツスーツ",
+          "name_en": "Tulip Sky Blue Pant Suit",
+          "workbench": "直ドロップ（クラフト不要）",
+          "materials": []
+        }
+      ],
+      "drop_rates_pct": {
+        "loot_small": 0.098,
+        "loot_medium": 0.392,
+        "loot_large": 0.588,
+        "crafted_small": 0.196,
+        "crafted_medium": 0.588,
+        "crafted_large": 0.784
+      }
+    },
+    {
+      "formid": "0x005ACC53",
+      "editor_id": "Headwear_CommunistCommander",
+      "record_type": "ARMO",
+      "reward_kind_ja": "現品直ドロップ",
+      "pool_ja": "通常レア（Standard）",
+      "pool_en": "Standard Rare",
+      "name_ja": "共産党員司令官の帽子",
+      "name_en": "Communist Commander Hat",
+      "tradeable": true,
+      "tradeable_ja": "可能",
+      "item_name_ja": "共産党員司令官の帽子",
+      "item_name_en": "Communist Commander Hat",
+      "item_type_ja": "衣装・防具",
+      "materials_summary": "—",
+      "crafted_items": [
+        {
+          "formid": "0x005ACC53",
+          "type": "ARMO",
+          "type_ja": "衣装・防具",
+          "name_ja": "共産党員司令官の帽子",
+          "name_en": "Communist Commander Hat",
+          "workbench": "直ドロップ（クラフト不要）",
+          "materials": []
+        }
+      ],
+      "drop_rates_pct": {
+        "loot_small": 0.098,
+        "loot_medium": 0.392,
+        "loot_large": 0.588,
+        "crafted_small": 0.196,
+        "crafted_medium": 0.588,
+        "crafted_large": 0.784
+      }
+    },
+    {
+      "formid": "0x005ACC54",
+      "editor_id": "Clothes_CommunistCommander",
+      "record_type": "ARMO",
+      "reward_kind_ja": "現品直ドロップ",
+      "pool_ja": "通常レア（Standard）",
+      "pool_en": "Standard Rare",
+      "name_ja": "共産党員司令官の衣装",
+      "name_en": "Communist Commander Outfit",
+      "tradeable": true,
+      "tradeable_ja": "可能",
+      "item_name_ja": "共産党員司令官の衣装",
+      "item_name_en": "Communist Commander Outfit",
+      "item_type_ja": "衣装・防具",
+      "materials_summary": "—",
+      "crafted_items": [
+        {
+          "formid": "0x005ACC54",
+          "type": "ARMO",
+          "type_ja": "衣装・防具",
+          "name_ja": "共産党員司令官の衣装",
+          "name_en": "Communist Commander Outfit",
+          "workbench": "直ドロップ（クラフト不要）",
+          "materials": []
+        }
+      ],
+      "drop_rates_pct": {
+        "loot_small": 0.098,
+        "loot_medium": 0.392,
+        "loot_large": 0.588,
+        "crafted_small": 0.196,
+        "crafted_medium": 0.588,
+        "crafted_large": 0.784
+      }
+    },
+    {
+      "formid": "0x00620435",
+      "editor_id": "recipe_mod_weapon_44_material_CamoBlue",
+      "record_type": "BOOK",
+      "reward_kind_ja": "設計図",
+      "pool_ja": "通常レア（Standard）",
+      "pool_en": "Standard Rare",
+      "name_ja": "設計図：.44用ブルー迷彩塗装",
+      "name_en": "Plan: .44 Blue Camo Paint",
+      "tradeable": true,
+      "tradeable_ja": "可能",
+      "item_name_ja": ".44用ブルー迷彩塗装",
+      "item_name_en": ".44 Blue Camo Paint",
+      "item_type_ja": "塗装・改造MOD",
+      "materials_summary": "—",
+      "crafted_items": [
+        {
+          "formid": "0x00000000",
+          "type": "",
+          "type_ja": "",
+          "name_ja": "",
+          "name_en": "",
+          "workbench": "",
+          "materials": []
+        }
+      ],
+      "drop_rates_pct": {
+        "loot_small": 0.098,
+        "loot_medium": 0.392,
+        "loot_large": 0.588,
+        "crafted_small": 0.196,
+        "crafted_medium": 0.588,
+        "crafted_large": 0.784
+      }
+    },
+    {
+      "formid": "0x0062042A",
+      "editor_id": "recipe_Armor_VaultSuit51_Underarmor",
+      "record_type": "BOOK",
+      "reward_kind_ja": "設計図",
+      "pool_ja": "通常レア（Standard）",
+      "pool_en": "Standard Rare",
+      "name_ja": "設計図：Vault 51ジャンプスーツ",
+      "name_en": "Plan: Vault 51 Jumpsuit",
+      "tradeable": true,
+      "tradeable_ja": "可能",
+      "item_name_ja": "Vault 51ジャンプスーツ",
+      "item_name_en": "Vault 51 Jumpsuit",
+      "item_type_ja": "C.A.M.P.装飾・設備",
+      "materials_summary": "—",
+      "crafted_items": [
+        {
+          "formid": "0x00000000",
+          "type": "",
+          "type_ja": "",
+          "name_ja": "",
+          "name_en": "",
+          "workbench": "",
+          "materials": []
+        }
+      ],
+      "drop_rates_pct": {
+        "loot_small": 0.098,
+        "loot_medium": 0.392,
+        "loot_large": 0.588,
+        "crafted_small": 0.196,
+        "crafted_medium": 0.588,
+        "crafted_large": 0.784
+      }
+    },
+    {
+      "formid": "0x00633366",
+      "editor_id": "Recipe_Workshop_WallDecor_TatteredCurtains",
+      "record_type": "BOOK",
+      "reward_kind_ja": "設計図",
+      "pool_ja": "通常レア（Standard）",
+      "pool_en": "Standard Rare",
+      "name_ja": "設計図：ぼろぼろのカーテン",
+      "name_en": "Plan: Tattered Curtains",
+      "tradeable": true,
+      "tradeable_ja": "可能",
+      "item_name_ja": "ぼろぼろのカーテン",
+      "item_name_en": "Tattered Curtains",
+      "item_type_ja": "C.A.M.P.壁装飾",
+      "materials_summary": "—",
+      "crafted_items": [
+        {
+          "formid": "0x00000000",
+          "type": "",
+          "type_ja": "",
+          "name_ja": "",
+          "name_en": "",
+          "workbench": "WorkshopWorkbenchAllType",
+          "materials": []
+        }
+      ],
+      "drop_rates_pct": {
+        "loot_small": 0.098,
+        "loot_medium": 0.392,
+        "loot_large": 0.588,
+        "crafted_small": 0.196,
+        "crafted_medium": 0.588,
+        "crafted_large": 0.784
+      }
+    },
+    {
+      "formid": "0x0059CAF2",
+      "editor_id": "Recipe_Workshop_WallDecor_SantaCrash",
+      "record_type": "BOOK",
+      "reward_kind_ja": "設計図",
+      "pool_ja": "通常レア（Standard）",
+      "pool_en": "Standard Rare",
+      "name_ja": "設計図：サンタクラッシュ",
+      "name_en": "Plan: Santa Crash",
+      "tradeable": true,
+      "tradeable_ja": "可能",
+      "item_name_ja": "サンタクラッシュ",
+      "item_name_en": "Santa Crash",
+      "item_type_ja": "C.A.M.P.装飾",
+      "materials_summary": "布×5 / セラミック×3 / 木材×3",
+      "crafted_items": [
+        {
+          "formid": "0x0059FFFE",
+          "type": "STAT",
+          "type_ja": "C.A.M.P.装飾",
+          "name_ja": "サンタクラッシュ",
+          "name_en": "Santa Crash",
+          "workbench": "WorkshopWorkbenchAllType",
+          "materials": [
+            {
+              "name_ja": "布",
+              "count": 5
+            },
+            {
+              "name_ja": "セラミック",
+              "count": 3
+            },
+            {
+              "name_ja": "木材",
+              "count": 3
+            }
+          ]
+        }
+      ],
+      "drop_rates_pct": {
+        "loot_small": 0.098,
+        "loot_medium": 0.392,
+        "loot_large": 0.588,
+        "crafted_small": 0.196,
+        "crafted_medium": 0.588,
+        "crafted_large": 0.784
+      }
+    },
+    {
+      "formid": "0x0076F45B",
+      "editor_id": "Recipe_SnowmanHeadFlair",
+      "record_type": "BOOK",
+      "reward_kind_ja": "設計図",
+      "pool_ja": "通常レア（Standard）",
+      "pool_en": "Standard Rare",
+      "name_ja": "設計図：スノーマンの頭のバックパックフレア",
+      "name_en": "Plan: Snowman Head Backpack Flair",
+      "tradeable": true,
+      "tradeable_ja": "可能",
+      "item_name_ja": "スノーマンの頭のバックパックフレア",
+      "item_name_en": "Snowman Head Backpack Flair",
+      "item_type_ja": "改造MOD・塗装",
+      "materials_summary": "プラスチック×1",
+      "crafted_items": [
+        {
+          "formid": "0x0076F461",
+          "type": "OMOD",
+          "type_ja": "改造MOD・塗装",
+          "name_ja": "スノーマンの頭のバックパックフレア",
+          "name_en": "Snowman Head Backpack Flair",
+          "workbench": "",
+          "materials": [
+            {
+              "name_ja": "プラスチック",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "formid": "0x0076F460",
+          "type": "OMOD",
+          "type_ja": "改造MOD・塗装",
+          "name_ja": "スノーマンの頭のバックパックフレア",
+          "name_en": "Snowman Head Backpack Flair",
+          "workbench": "",
+          "materials": [
+            {
+              "name_ja": "プラスチック",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "drop_rates_pct": {
+        "loot_small": 0.098,
+        "loot_medium": 0.392,
+        "loot_large": 0.588,
+        "crafted_small": 0.196,
+        "crafted_medium": 0.588,
+        "crafted_large": 0.784
+      }
+    },
+    {
+      "formid": "0x00633367",
+      "editor_id": "Recipe_Workshop_DefensiveStructures_BarbedWireFence",
+      "record_type": "BOOK",
+      "reward_kind_ja": "設計図",
+      "pool_ja": "通常レア（Standard）",
+      "pool_en": "Standard Rare",
+      "name_ja": "設計図：トゲ付き鉄条網",
+      "name_en": "Plan: Barbed Wire Fences",
+      "tradeable": true,
+      "tradeable_ja": "可能",
+      "item_name_ja": "トゲ付き鉄条網",
+      "item_name_en": "Barbed Wire Fences",
+      "item_type_ja": "C.A.M.P.装飾・設備",
+      "materials_summary": "鉄×2 / 木材×2",
+      "crafted_items": [
+        {
+          "formid": "0x0063336D",
+          "type": "",
+          "type_ja": "",
+          "name_ja": "",
+          "name_en": "",
+          "workbench": "WorkshopWorkbenchAllType",
+          "materials": [
+            {
+              "name_ja": "鉄",
+              "count": 2
+            },
+            {
+              "name_ja": "木材",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "formid": "0x0063336C",
+          "type": "",
+          "type_ja": "",
+          "name_ja": "",
+          "name_en": "",
+          "workbench": "WorkshopWorkbenchAllType",
+          "materials": [
+            {
+              "name_ja": "鉄",
+              "count": 2
+            },
+            {
+              "name_ja": "木材",
+              "count": 2
+            }
+          ]
+        }
+      ],
+      "drop_rates_pct": {
+        "loot_small": 0.098,
+        "loot_medium": 0.392,
+        "loot_large": 0.588,
+        "crafted_small": 0.196,
+        "crafted_medium": 0.588,
+        "crafted_large": 0.784
+      }
+    },
+    {
+      "formid": "0x00623C3C",
+      "editor_id": "Recipe_Workshop_FloorDecor_AreaRug_NukaGirl",
+      "record_type": "BOOK",
+      "reward_kind_ja": "設計図",
+      "pool_ja": "通常レア（Standard）",
+      "pool_en": "Standard Rare",
+      "name_ja": "設計図：ヌカガールのエリアラグ",
+      "name_en": "Plan: Nuka Girl Area Rug",
+      "tradeable": true,
+      "tradeable_ja": "可能",
+      "item_name_ja": "ヌカ・ガールのエリアラグ",
+      "item_name_en": "Nuka-Girl Area Rug",
+      "item_type_ja": "C.A.M.P.装飾",
+      "materials_summary": "布×4",
+      "crafted_items": [
+        {
+          "formid": "0x005F2B96",
+          "type": "STAT",
+          "type_ja": "C.A.M.P.装飾",
+          "name_ja": "ヌカ・ガールのエリアラグ",
+          "name_en": "Nuka-Girl Area Rug",
+          "workbench": "WorkshopWorkbenchAllType",
+          "materials": [
+            {
+              "name_ja": "布",
+              "count": 4
+            }
+          ]
+        }
+      ],
+      "drop_rates_pct": {
+        "loot_small": 0.098,
+        "loot_medium": 0.392,
+        "loot_large": 0.588,
+        "crafted_small": 0.196,
+        "crafted_medium": 0.588,
+        "crafted_large": 0.784
+      }
+    },
+    {
+      "formid": "0x005DD6D5",
+      "editor_id": "Recipe_Workshop_FloorDecor_Plushie_Brahmin",
+      "record_type": "BOOK",
+      "reward_kind_ja": "設計図",
+      "pool_ja": "通常レア（Standard）",
+      "pool_en": "Standard Rare",
+      "name_ja": "設計図：バラモンのぬいぐるみ",
+      "name_en": "Plan: Brahmin Plushie",
+      "tradeable": true,
+      "tradeable_ja": "可能",
+      "item_name_ja": "バラモンのぬいぐるみ",
+      "item_name_en": "Brahmin Plushie",
+      "item_type_ja": "C.A.M.P.装飾・設備",
+      "materials_summary": "—",
+      "crafted_items": [
+        {
+          "formid": "0x00000000",
+          "type": "",
+          "type_ja": "",
+          "name_ja": "",
+          "name_en": "",
+          "workbench": "",
+          "materials": []
+        }
+      ],
+      "drop_rates_pct": {
+        "loot_small": 0.098,
+        "loot_medium": 0.392,
+        "loot_large": 0.588,
+        "crafted_small": 0.196,
+        "crafted_medium": 0.588,
+        "crafted_large": 0.784
+      }
+    },
+    {
+      "formid": "0x006337D2",
+      "editor_id": "Recipe_Workshop_FloorDecor_VintageWaterCooler",
+      "record_type": "BOOK",
+      "reward_kind_ja": "設計図",
+      "pool_ja": "通常レア（Standard）",
+      "pool_en": "Standard Rare",
+      "name_ja": "設計図：ビンテージの冷水器",
+      "name_en": "Plan: Vintage Water Cooler",
+      "tradeable": true,
+      "tradeable_ja": "可能",
+      "item_name_ja": "ビンテージの冷水器",
+      "item_name_en": "Vintage Water Cooler",
+      "item_type_ja": "C.A.M.P.装飾・設備",
+      "materials_summary": "成形プラスチック×2 / 木片×4",
+      "crafted_items": [
+        {
+          "formid": "0x00000000",
+          "type": "",
+          "type_ja": "",
+          "name_ja": "",
+          "name_en": "",
+          "workbench": "WorkshopWorkbenchAllType",
+          "materials": [
+            {
+              "name_ja": "成形プラスチック",
+              "count": 2
+            },
+            {
+              "name_ja": "木片",
+              "count": 4
+            }
+          ]
+        }
+      ],
+      "drop_rates_pct": {
+        "loot_small": 0.098,
+        "loot_medium": 0.392,
+        "loot_large": 0.588,
+        "crafted_small": 0.196,
+        "crafted_medium": 0.588,
+        "crafted_large": 0.784
+      }
+    },
+    {
+      "formid": "0x0062042E",
+      "editor_id": "recipe_mod_PowerArmor_Material_Paint_CamoBlue",
+      "record_type": "BOOK",
+      "reward_kind_ja": "設計図",
+      "pool_ja": "通常レア（Standard）",
+      "pool_en": "Standard Rare",
+      "name_ja": "設計図：ブルー迷彩パワーアーマー塗装",
+      "name_en": "Plan: Blue Camo Power Armor Paints",
+      "tradeable": true,
+      "tradeable_ja": "可能",
+      "item_name_ja": "ブルー迷彩パワーアーマー塗装",
+      "item_name_en": "Blue Camo Power Armor Paints",
+      "item_type_ja": "塗装・改造MOD",
+      "materials_summary": "—",
+      "crafted_items": [
+        {
+          "formid": "0x00000000",
+          "type": "",
+          "type_ja": "",
+          "name_ja": "",
+          "name_en": "",
+          "workbench": "",
+          "materials": []
+        }
+      ],
+      "drop_rates_pct": {
+        "loot_small": 0.098,
+        "loot_medium": 0.392,
+        "loot_large": 0.588,
+        "crafted_small": 0.196,
+        "crafted_medium": 0.588,
+        "crafted_large": 0.784
+      }
+    },
+    {
+      "formid": "0x005E8968",
+      "editor_id": "Recipe_Workshop_Bed_PrincessCastlePink_SleepingBag",
+      "record_type": "BOOK",
+      "reward_kind_ja": "設計図",
+      "pool_ja": "通常レア（Standard）",
+      "pool_en": "Standard Rare",
+      "name_ja": "設計図：プリンセスキャッスルのピンクの寝袋",
+      "name_en": "Plan: Princess Castle Pink Sleeping Bag",
+      "tradeable": true,
+      "tradeable_ja": "可能",
+      "item_name_ja": "プリンセスキャッスルのピンクの寝袋",
+      "item_name_en": "Princess Castle Pink Sleeping Bag",
+      "item_type_ja": "C.A.M.P.装飾・設備",
+      "materials_summary": "—",
+      "crafted_items": [
+        {
+          "formid": "0x00000000",
+          "type": "",
+          "type_ja": "",
+          "name_ja": "",
+          "name_en": "",
+          "workbench": "",
+          "materials": []
+        }
+      ],
+      "drop_rates_pct": {
+        "loot_small": 0.098,
+        "loot_medium": 0.392,
+        "loot_large": 0.588,
+        "crafted_small": 0.196,
+        "crafted_medium": 0.588,
+        "crafted_large": 0.784
+      }
+    },
+    {
+      "formid": "0x0063338B",
+      "editor_id": "Recipe_Workshop_FloorDecor_Plushie_BehemothBoss",
+      "record_type": "BOOK",
+      "reward_kind_ja": "設計図",
+      "pool_ja": "通常レア（Standard）",
+      "pool_en": "Standard Rare",
+      "name_ja": "設計図：ベヒモス・ボスのぬいぐるみ",
+      "name_en": "Plan: Behemoth Boss Plushie",
+      "tradeable": true,
+      "tradeable_ja": "可能",
+      "item_name_ja": "ベヒモス・ボスのぬいぐるみ",
+      "item_name_en": "Behemoth Boss Plushie",
+      "item_type_ja": "C.A.M.P.装飾・設備",
+      "materials_summary": "—",
+      "crafted_items": [
+        {
+          "formid": "0x00000000",
+          "type": "",
+          "type_ja": "",
+          "name_ja": "",
+          "name_en": "",
+          "workbench": "",
+          "materials": []
+        }
+      ],
+      "drop_rates_pct": {
+        "loot_small": 0.098,
+        "loot_medium": 0.392,
+        "loot_large": 0.588,
+        "crafted_small": 0.196,
+        "crafted_medium": 0.588,
+        "crafted_large": 0.784
+      }
+    },
+    {
+      "formid": "0x0076F454",
+      "editor_id": "Recipe_PeppermintFlair",
+      "record_type": "BOOK",
+      "reward_kind_ja": "設計図",
+      "pool_ja": "通常レア（Standard）",
+      "pool_en": "Standard Rare",
+      "name_ja": "設計図：ペパーミントのバックパックフレア",
+      "name_en": "Plan: Peppermint Backpack Flair",
+      "tradeable": true,
+      "tradeable_ja": "可能",
+      "item_name_ja": "ペパーミントのバックパックフレア",
+      "item_name_en": "Peppermint Backpack Flair",
+      "item_type_ja": "改造MOD・塗装",
+      "materials_summary": "プラスチック×1",
+      "crafted_items": [
+        {
+          "formid": "0x0076F459",
+          "type": "OMOD",
+          "type_ja": "改造MOD・塗装",
+          "name_ja": "ペパーミントのバックパックフレア",
+          "name_en": "Peppermint Backpack Flair",
+          "workbench": "",
+          "materials": [
+            {
+              "name_ja": "プラスチック",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "formid": "0x0076F45A",
+          "type": "OMOD",
+          "type_ja": "改造MOD・塗装",
+          "name_ja": "ペパーミントのバックパックフレア",
+          "name_en": "Peppermint Backpack Flair",
+          "workbench": "",
+          "materials": [
+            {
+              "name_ja": "プラスチック",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "drop_rates_pct": {
+        "loot_small": 0.098,
+        "loot_medium": 0.392,
+        "loot_large": 0.588,
+        "crafted_small": 0.196,
+        "crafted_medium": 0.588,
+        "crafted_large": 0.784
+      }
+    },
+    {
+      "formid": "0x0072EC31",
+      "editor_id": "Recipe_Workshop_CeilingDecor_Honeycomb_Paper_Target",
+      "record_type": "BOOK",
+      "reward_kind_ja": "設計図",
+      "pool_ja": "通常レア（Standard）",
+      "pool_en": "Standard Rare",
+      "name_ja": "設計図：ペーパーハニカムのジョリーターゲット",
+      "name_en": "Plan: Honeycomb Paper Jolly Target",
+      "tradeable": true,
+      "tradeable_ja": "可能",
+      "item_name_ja": "ペーパーハニカムのジョリーターゲット",
+      "item_name_en": "Honeycomb Paper Jolly Target",
+      "item_type_ja": "C.A.M.P.装飾・設備",
+      "materials_summary": "—",
+      "crafted_items": [
+        {
+          "formid": "0x00000000",
+          "type": "",
+          "type_ja": "",
+          "name_ja": "",
+          "name_en": "",
+          "workbench": "",
+          "materials": []
+        }
+      ],
+      "drop_rates_pct": {
+        "loot_small": 0.098,
+        "loot_medium": 0.392,
+        "loot_large": 0.588,
+        "crafted_small": 0.196,
+        "crafted_medium": 0.588,
+        "crafted_large": 0.784
+      }
+    },
+    {
+      "formid": "0x0072EC30",
+      "editor_id": "Recipe_Workshop_CeilingDecor_Honeycomb_Paper_Snowflake_01",
+      "record_type": "BOOK",
+      "reward_kind_ja": "設計図",
+      "pool_ja": "通常レア（Standard）",
+      "pool_en": "Standard Rare",
+      "name_ja": "設計図：ペーパーハニカムのスノーフレーク",
+      "name_en": "Plan: Honeycomb Paper Icy Snowflake",
+      "tradeable": true,
+      "tradeable_ja": "可能",
+      "item_name_ja": "ペーパーハニカムのスノーフレーク",
+      "item_name_en": "Honeycomb Paper Icy Snowflake",
+      "item_type_ja": "C.A.M.P.装飾・設備",
+      "materials_summary": "—",
+      "crafted_items": [
+        {
+          "formid": "0x00000000",
+          "type": "",
+          "type_ja": "",
+          "name_ja": "",
+          "name_en": "",
+          "workbench": "",
+          "materials": []
+        }
+      ],
+      "drop_rates_pct": {
+        "loot_small": 0.098,
+        "loot_medium": 0.392,
+        "loot_large": 0.588,
+        "crafted_small": 0.196,
+        "crafted_medium": 0.588,
+        "crafted_large": 0.784
+      }
+    },
+    {
+      "formid": "0x0072EC32",
+      "editor_id": "Recipe_Workshop_CeilingDecor_Honeycomb_Paper_Snowman",
+      "record_type": "BOOK",
+      "reward_kind_ja": "設計図",
+      "pool_ja": "通常レア（Standard）",
+      "pool_en": "Standard Rare",
+      "name_ja": "設計図：ペーパーハニカムのスノーマン",
+      "name_en": "Plan: Honeycomb Paper Snowman",
+      "tradeable": true,
+      "tradeable_ja": "可能",
+      "item_name_ja": "ペーパーハニカムのスノーマン",
+      "item_name_en": "Honeycomb Paper Snowman",
+      "item_type_ja": "C.A.M.P.装飾・設備",
+      "materials_summary": "—",
+      "crafted_items": [
+        {
+          "formid": "0x00000000",
+          "type": "",
+          "type_ja": "",
+          "name_ja": "",
+          "name_en": "",
+          "workbench": "",
+          "materials": []
+        }
+      ],
+      "drop_rates_pct": {
+        "loot_small": 0.098,
+        "loot_medium": 0.392,
+        "loot_large": 0.588,
+        "crafted_small": 0.196,
+        "crafted_medium": 0.588,
+        "crafted_large": 0.784
+      }
+    },
+    {
+      "formid": "0x0072E376",
+      "editor_id": "Recipe_Workshop_CeilingDecor_Honeycomb_Paper_HolidayTree_01",
+      "record_type": "BOOK",
+      "reward_kind_ja": "設計図",
+      "pool_ja": "通常レア（Standard）",
+      "pool_en": "Standard Rare",
+      "name_ja": "設計図：ペーパーハニカムのホリデーツリーA",
+      "name_en": "Plan: Honeycomb Paper Holiday Tree A",
+      "tradeable": true,
+      "tradeable_ja": "可能",
+      "item_name_ja": "ペーパーハニカムのホリデーツリーA",
+      "item_name_en": "Honeycomb Paper Holiday Tree A",
+      "item_type_ja": "C.A.M.P.装飾・設備",
+      "materials_summary": "—",
+      "crafted_items": [
+        {
+          "formid": "0x00000000",
+          "type": "",
+          "type_ja": "",
+          "name_ja": "",
+          "name_en": "",
+          "workbench": "",
+          "materials": []
+        }
+      ],
+      "drop_rates_pct": {
+        "loot_small": 0.098,
+        "loot_medium": 0.392,
+        "loot_large": 0.588,
+        "crafted_small": 0.196,
+        "crafted_medium": 0.588,
+        "crafted_large": 0.784
+      }
+    },
+    {
+      "formid": "0x0072EC2D",
+      "editor_id": "Recipe_Workshop_CeilingDecor_Honeycomb_Paper_HolidayTree_02",
+      "record_type": "BOOK",
+      "reward_kind_ja": "設計図",
+      "pool_ja": "通常レア（Standard）",
+      "pool_en": "Standard Rare",
+      "name_ja": "設計図：ペーパーハニカムのホリデーツリーB",
+      "name_en": "Plan: Honeycomb Paper Holiday Tree B",
+      "tradeable": true,
+      "tradeable_ja": "可能",
+      "item_name_ja": "ペーパーハニカムのホリデーツリーB",
+      "item_name_en": "Honeycomb Paper Holiday Tree B",
+      "item_type_ja": "C.A.M.P.装飾・設備",
+      "materials_summary": "—",
+      "crafted_items": [
+        {
+          "formid": "0x00000000",
+          "type": "",
+          "type_ja": "",
+          "name_ja": "",
+          "name_en": "",
+          "workbench": "",
+          "materials": []
+        }
+      ],
+      "drop_rates_pct": {
+        "loot_small": 0.098,
+        "loot_medium": 0.392,
+        "loot_large": 0.588,
+        "crafted_small": 0.196,
+        "crafted_medium": 0.588,
+        "crafted_large": 0.784
+      }
+    },
+    {
+      "formid": "0x0072EC2E",
+      "editor_id": "Recipe_Workshop_CeilingDecor_Honeycomb_Paper_RibbonBell",
+      "record_type": "BOOK",
+      "reward_kind_ja": "設計図",
+      "pool_ja": "通常レア（Standard）",
+      "pool_en": "Standard Rare",
+      "name_ja": "設計図：ペーパーハニカムのリボンベル",
+      "name_en": "Plan: Honeycomb Paper Ribbon Bell",
+      "tradeable": true,
+      "tradeable_ja": "可能",
+      "item_name_ja": "ペーパーハニカムのリボンベル",
+      "item_name_en": "Honeycomb Paper Ribbon Bell",
+      "item_type_ja": "C.A.M.P.装飾・設備",
+      "materials_summary": "—",
+      "crafted_items": [
+        {
+          "formid": "0x00000000",
+          "type": "",
+          "type_ja": "",
+          "name_ja": "",
+          "name_en": "",
+          "workbench": "",
+          "materials": []
+        }
+      ],
+      "drop_rates_pct": {
+        "loot_small": 0.098,
+        "loot_medium": 0.392,
+        "loot_large": 0.588,
+        "crafted_small": 0.196,
+        "crafted_medium": 0.588,
+        "crafted_large": 0.784
+      }
+    },
+    {
+      "formid": "0x0072EC2F",
+      "editor_id": "Recipe_Workshop_CeilingDecor_Honeycomb_Paper_Santa_01",
+      "record_type": "BOOK",
+      "reward_kind_ja": "設計図",
+      "pool_ja": "通常レア（Standard）",
+      "pool_en": "Standard Rare",
+      "name_ja": "設計図：ペーパーハニカムの立ち姿のサンタ",
+      "name_en": "Plan: Honeycomb Paper Standing Santa",
+      "tradeable": true,
+      "tradeable_ja": "可能",
+      "item_name_ja": "ペーパーハニカムの立ち姿のサンタ",
+      "item_name_en": "Honeycomb Paper Standing Santa",
+      "item_type_ja": "C.A.M.P.装飾・設備",
+      "materials_summary": "—",
+      "crafted_items": [
+        {
+          "formid": "0x00000000",
+          "type": "",
+          "type_ja": "",
+          "name_ja": "",
+          "name_en": "",
+          "workbench": "",
+          "materials": []
+        }
+      ],
+      "drop_rates_pct": {
+        "loot_small": 0.098,
+        "loot_medium": 0.392,
+        "loot_large": 0.588,
+        "crafted_small": 0.196,
+        "crafted_medium": 0.588,
+        "crafted_large": 0.784
+      }
+    },
+    {
+      "formid": "0x005DD68A",
+      "editor_id": "Recipe_Workshop_FloorDecor_Musket_Stack_Monument",
+      "record_type": "BOOK",
+      "reward_kind_ja": "設計図",
+      "pool_ja": "通常レア（Standard）",
+      "pool_en": "Standard Rare",
+      "name_ja": "設計図：マスケットスタックのモニュメント",
+      "name_en": "Plan: Musket Stack Monument",
+      "tradeable": true,
+      "tradeable_ja": "可能",
+      "item_name_ja": "マスケットスタックのモニュメント",
+      "item_name_en": "Musket Stack Monument",
+      "item_type_ja": "C.A.M.P.装飾・設備",
+      "materials_summary": "コンクリート×10",
+      "crafted_items": [
+        {
+          "formid": "0x005DD68C",
+          "type": "",
+          "type_ja": "",
+          "name_ja": "",
+          "name_en": "",
+          "workbench": "WorkshopWorkbenchAllType",
+          "materials": [
+            {
+              "name_ja": "コンクリート",
+              "count": 10
+            }
+          ]
+        }
+      ],
+      "drop_rates_pct": {
+        "loot_small": 0.098,
+        "loot_medium": 0.392,
+        "loot_large": 0.588,
+        "crafted_small": 0.196,
+        "crafted_medium": 0.588,
+        "crafted_large": 0.784
+      }
+    },
+    {
+      "formid": "0x005E48A4",
+      "editor_id": "Recipe_Workshop_WallDecor_WindChime_Molerat",
+      "record_type": "BOOK",
+      "reward_kind_ja": "設計図",
+      "pool_ja": "通常レア（Standard）",
+      "pool_en": "Standard Rare",
+      "name_ja": "設計図：モールラットウィンドチャイム",
+      "name_en": "Plan: Molerat Wind Chime",
+      "tradeable": true,
+      "tradeable_ja": "可能",
+      "item_name_ja": "モールラットウィンドチャイム",
+      "item_name_en": "Molerat Wind Chime",
+      "item_type_ja": "C.A.M.P.壁装飾",
+      "materials_summary": "—",
+      "crafted_items": [
+        {
+          "formid": "0x00000000",
+          "type": "",
+          "type_ja": "",
+          "name_ja": "",
+          "name_en": "",
+          "workbench": "WorkshopWorkbenchAllType",
+          "materials": []
+        }
+      ],
+      "drop_rates_pct": {
+        "loot_small": 0.098,
+        "loot_medium": 0.392,
+        "loot_large": 0.588,
+        "crafted_small": 0.196,
+        "crafted_medium": 0.588,
+        "crafted_large": 0.784
+      }
+    },
+    {
+      "formid": "0x005E90FA",
+      "editor_id": "Recipe_Workshop_Ceiling_Light_Truck",
+      "record_type": "BOOK",
+      "reward_kind_ja": "設計図",
+      "pool_ja": "通常レア（Standard）",
+      "pool_en": "Standard Rare",
+      "name_ja": "設計図：レッドトラック天井照明",
+      "name_en": "Plan: Red Truck Ceiling Light",
+      "tradeable": true,
+      "tradeable_ja": "可能",
+      "item_name_ja": "レッドトラック天井照明",
+      "item_name_en": "Red Truck Ceiling Light",
+      "item_type_ja": "C.A.M.P.照明",
+      "materials_summary": "—",
+      "crafted_items": [
+        {
+          "formid": "0x00000000",
+          "type": "",
+          "type_ja": "",
+          "name_ja": "",
+          "name_en": "",
+          "workbench": "",
+          "materials": []
+        }
+      ],
+      "drop_rates_pct": {
+        "loot_small": 0.098,
+        "loot_medium": 0.392,
+        "loot_large": 0.588,
+        "crafted_small": 0.196,
+        "crafted_medium": 0.588,
+        "crafted_large": 0.784
+      }
+    },
+    {
+      "formid": "0x0063338C",
+      "editor_id": "Recipe_Workshop_Lights_RedRocketGasPumpWallLight",
+      "record_type": "BOOK",
+      "reward_kind_ja": "設計図",
+      "pool_ja": "通常レア（Standard）",
+      "pool_en": "Standard Rare",
+      "name_ja": "設計図：レッドロケットのガスポンプの壁照明",
+      "name_en": "Plan: Red Rocket Gas Pump Wall Light",
+      "tradeable": true,
+      "tradeable_ja": "可能",
+      "item_name_ja": "レッドロケットのガスポンプの壁照明",
+      "item_name_en": "Red Rocket Gas Pump Wall Light",
+      "item_type_ja": "C.A.M.P.照明",
+      "materials_summary": "—",
+      "crafted_items": [
+        {
+          "formid": "0x00000000",
+          "type": "",
+          "type_ja": "",
+          "name_ja": "",
+          "name_en": "",
+          "workbench": "",
+          "materials": []
+        }
+      ],
+      "drop_rates_pct": {
+        "loot_small": 0.098,
+        "loot_medium": 0.392,
+        "loot_large": 0.588,
+        "crafted_small": 0.196,
+        "crafted_medium": 0.588,
+        "crafted_large": 0.784
+      }
+    },
+    {
+      "formid": "0x0063338D",
+      "editor_id": "Recipe_Workshop_Lights_RedRocketGasStationLamp",
+      "record_type": "BOOK",
+      "reward_kind_ja": "設計図",
+      "pool_ja": "通常レア（Standard）",
+      "pool_en": "Standard Rare",
+      "name_ja": "設計図：レッドロケットのガソリンスタンドランプ",
+      "name_en": "Plan: Red Rocket Gas Station Lamp",
+      "tradeable": true,
+      "tradeable_ja": "可能",
+      "item_name_ja": "レッドロケットのガソリンスタンドランプ",
+      "item_name_en": "Red Rocket Gas Station Lamp",
+      "item_type_ja": "C.A.M.P.照明",
+      "materials_summary": "—",
+      "crafted_items": [
+        {
+          "formid": "0x00000000",
+          "type": "",
+          "type_ja": "",
+          "name_ja": "",
+          "name_en": "",
+          "workbench": "",
+          "materials": []
+        }
+      ],
+      "drop_rates_pct": {
+        "loot_small": 0.098,
+        "loot_medium": 0.392,
+        "loot_large": 0.588,
+        "crafted_small": 0.196,
+        "crafted_medium": 0.588,
+        "crafted_large": 0.784
+      }
+    },
+    {
+      "formid": "0x0059CAF1",
+      "editor_id": "Recipe_Workshop_Lights_WinterIcicle",
+      "record_type": "BOOK",
+      "reward_kind_ja": "設計図",
+      "pool_ja": "通常レア（Standard）",
+      "pool_en": "Standard Rare",
+      "name_ja": "設計図：冬のアイシクルライト",
+      "name_en": "Plan: Winter Icicle Lights",
+      "tradeable": true,
+      "tradeable_ja": "可能",
+      "item_name_ja": "アイシクルライト",
+      "item_name_en": "Icicle Lights",
+      "item_type_ja": "C.A.M.P.ギミック",
+      "materials_summary": "ガラス×1 / 銅×1 / 鉄×2",
+      "crafted_items": [
+        {
+          "formid": "0x0059FFFD",
+          "type": "ACTI",
+          "type_ja": "C.A.M.P.ギミック",
+          "name_ja": "アイシクルライト",
+          "name_en": "Icicle Lights",
+          "workbench": "WorkshopWorkbenchAllType",
+          "materials": [
+            {
+              "name_ja": "ガラス",
+              "count": 1
+            },
+            {
+              "name_ja": "銅",
+              "count": 1
+            },
+            {
+              "name_ja": "鉄",
+              "count": 2
+            }
+          ]
+        }
+      ],
+      "drop_rates_pct": {
+        "loot_small": 0.098,
+        "loot_medium": 0.392,
+        "loot_large": 0.588,
+        "crafted_small": 0.196,
+        "crafted_medium": 0.588,
+        "crafted_large": 0.784
+      }
+    },
+    {
+      "formid": "0x005E8134",
+      "editor_id": "Recipe_Workshop_WallDecor_CondemnedNotificationSigns",
+      "record_type": "BOOK",
+      "reward_kind_ja": "設計図",
+      "pool_ja": "通常レア（Standard）",
+      "pool_en": "Standard Rare",
+      "name_ja": "設計図：危険地帯の看板",
+      "name_en": "Plan: Condemned Notification Sign",
+      "tradeable": true,
+      "tradeable_ja": "可能",
+      "item_name_ja": "危険地帯の看板",
+      "item_name_en": "Condemned Notification Sign",
+      "item_type_ja": "C.A.M.P.装飾",
+      "materials_summary": "鉄×2",
+      "crafted_items": [
+        {
+          "formid": "0x005E8136",
+          "type": "STAT",
+          "type_ja": "C.A.M.P.装飾",
+          "name_ja": "危険地帯の看板",
+          "name_en": "Condemned Notification Sign",
+          "workbench": "WorkshopWorkbenchAllType",
+          "materials": [
+            {
+              "name_ja": "鉄",
+              "count": 2
+            }
+          ]
+        }
+      ],
+      "drop_rates_pct": {
+        "loot_small": 0.098,
+        "loot_medium": 0.392,
+        "loot_large": 0.588,
+        "crafted_small": 0.196,
+        "crafted_medium": 0.588,
+        "crafted_large": 0.784
+      }
+    },
+    {
+      "formid": "0x00633365",
+      "editor_id": "Recipe_Workshop_WallDecor_WallMountedFan",
+      "record_type": "BOOK",
+      "reward_kind_ja": "設計図",
+      "pool_ja": "通常レア（Standard）",
+      "pool_en": "Standard Rare",
+      "name_ja": "設計図：壁掛けファン",
+      "name_en": "Plan: Wall Mounted Fan",
+      "tradeable": true,
+      "tradeable_ja": "可能",
+      "item_name_ja": "壁掛けファン",
+      "item_name_en": "Wall Mounted Fan",
+      "item_type_ja": "C.A.M.P.壁装飾",
+      "materials_summary": "—",
+      "crafted_items": [
+        {
+          "formid": "0x00000000",
+          "type": "",
+          "type_ja": "",
+          "name_ja": "",
+          "name_en": "",
+          "workbench": "",
+          "materials": []
+        }
+      ],
+      "drop_rates_pct": {
+        "loot_small": 0.098,
+        "loot_medium": 0.392,
+        "loot_large": 0.588,
+        "crafted_small": 0.196,
+        "crafted_medium": 0.588,
+        "crafted_large": 0.784
+      }
+    },
+    {
+      "formid": "0x0072E36E",
+      "editor_id": "Recipe_Workshop_Lights_StarLight",
+      "record_type": "BOOK",
+      "reward_kind_ja": "設計図",
+      "pool_ja": "通常レア（Standard）",
+      "pool_en": "Standard Rare",
+      "name_ja": "設計図：星の照明",
+      "name_en": "Plan: Star Light",
+      "tradeable": true,
+      "tradeable_ja": "可能",
+      "item_name_ja": "星の照明",
+      "item_name_en": "Star Light",
+      "item_type_ja": "C.A.M.P.照明",
+      "materials_summary": "—",
+      "crafted_items": [
+        {
+          "formid": "0x00000000",
+          "type": "",
+          "type_ja": "",
+          "name_ja": "",
+          "name_en": "",
+          "workbench": "",
+          "materials": []
+        }
+      ],
+      "drop_rates_pct": {
+        "loot_small": 0.098,
+        "loot_medium": 0.392,
+        "loot_large": 0.588,
+        "crafted_small": 0.196,
+        "crafted_medium": 0.588,
+        "crafted_large": 0.784
+      }
+    },
+    {
+      "formid": "0x0076F41F",
+      "editor_id": "Recipe_Workshop_Lights_PlastiformVaultBoyElf",
+      "record_type": "BOOK",
+      "reward_kind_ja": "設計図",
+      "pool_ja": "通常レア（Standard）",
+      "pool_en": "Standard Rare",
+      "name_ja": "設計図：樹脂のVaultボーイエルフ",
+      "name_en": "Plan: Plastiform Vaultboy Elf",
+      "tradeable": true,
+      "tradeable_ja": "可能",
+      "item_name_ja": "樹脂のVaultボーイエルフ",
+      "item_name_en": "Plastiform Vaultboy Elf",
+      "item_type_ja": "C.A.M.P.照明",
+      "materials_summary": "—",
+      "crafted_items": [
+        {
+          "formid": "0x00000000",
+          "type": "",
+          "type_ja": "",
+          "name_ja": "",
+          "name_en": "",
+          "workbench": "",
+          "materials": []
+        }
+      ],
+      "drop_rates_pct": {
+        "loot_small": 0.098,
+        "loot_medium": 0.392,
+        "loot_large": 0.588,
+        "crafted_small": 0.196,
+        "crafted_medium": 0.588,
+        "crafted_large": 0.784
+      }
+    },
+    {
+      "formid": "0x0072E370",
+      "editor_id": "Recipe_Workshop_Lights_PlastiformNutcracker",
+      "record_type": "BOOK",
+      "reward_kind_ja": "設計図",
+      "pool_ja": "通常レア（Standard）",
+      "pool_en": "Standard Rare",
+      "name_ja": "設計図：樹脂のくるみ割り人形",
+      "name_en": "Plan: Plastiform Nutcracker",
+      "tradeable": true,
+      "tradeable_ja": "可能",
+      "item_name_ja": "樹脂のくるみ割り人形",
+      "item_name_en": "Plastiform Nutcracker",
+      "item_type_ja": "C.A.M.P.照明",
+      "materials_summary": "—",
+      "crafted_items": [
+        {
+          "formid": "0x00000000",
+          "type": "",
+          "type_ja": "",
+          "name_ja": "",
+          "name_en": "",
+          "workbench": "",
+          "materials": []
+        }
+      ],
+      "drop_rates_pct": {
+        "loot_small": 0.098,
+        "loot_medium": 0.392,
+        "loot_large": 0.588,
+        "crafted_small": 0.196,
+        "crafted_medium": 0.588,
+        "crafted_large": 0.784
+      }
+    },
+    {
+      "formid": "0x0079B209",
+      "editor_id": "Recipe_Workshop_Lights_PlastiformOrnamentGreen",
+      "record_type": "BOOK",
+      "reward_kind_ja": "設計図",
+      "pool_ja": "通常レア（Standard）",
+      "pool_en": "Standard Rare",
+      "name_ja": "設計図：樹脂のオーナメント - 緑",
+      "name_en": "Plan: Plastiform Ornament - Green",
+      "tradeable": true,
+      "tradeable_ja": "可能",
+      "item_name_ja": "樹脂のオーナメント - 緑",
+      "item_name_en": "Plastiform Ornament - Green",
+      "item_type_ja": "C.A.M.P.照明",
+      "materials_summary": "—",
+      "crafted_items": [
+        {
+          "formid": "0x00000000",
+          "type": "",
+          "type_ja": "",
+          "name_ja": "",
+          "name_en": "",
+          "workbench": "ライト",
+          "materials": []
+        }
+      ],
+      "drop_rates_pct": {
+        "loot_small": 0.098,
+        "loot_medium": 0.392,
+        "loot_large": 0.588,
+        "crafted_small": 0.196,
+        "crafted_medium": 0.588,
+        "crafted_large": 0.784
+      }
+    },
+    {
+      "formid": "0x0079B208",
+      "editor_id": "Recipe_Workshop_Lights_PlastiformOrnamentRed",
+      "record_type": "BOOK",
+      "reward_kind_ja": "設計図",
+      "pool_ja": "通常レア（Standard）",
+      "pool_en": "Standard Rare",
+      "name_ja": "設計図：樹脂のオーナメント - 赤",
+      "name_en": "Plan: Plastiform Ornament - Red",
+      "tradeable": true,
+      "tradeable_ja": "可能",
+      "item_name_ja": "樹脂のオーナメント - 赤",
+      "item_name_en": "Plastiform Ornament - Red",
+      "item_type_ja": "C.A.M.P.照明",
+      "materials_summary": "—",
+      "crafted_items": [
+        {
+          "formid": "0x00000000",
+          "type": "",
+          "type_ja": "",
+          "name_ja": "",
+          "name_en": "",
+          "workbench": "ライト",
+          "materials": []
+        }
+      ],
+      "drop_rates_pct": {
+        "loot_small": 0.098,
+        "loot_medium": 0.392,
+        "loot_large": 0.588,
+        "crafted_small": 0.196,
+        "crafted_medium": 0.588,
+        "crafted_large": 0.784
+      }
+    },
+    {
+      "formid": "0x0079B207",
+      "editor_id": "Recipe_Workshop_Lights_PlastiformOrnamentBlue",
+      "record_type": "BOOK",
+      "reward_kind_ja": "設計図",
+      "pool_ja": "通常レア（Standard）",
+      "pool_en": "Standard Rare",
+      "name_ja": "設計図：樹脂のオーナメント - 青",
+      "name_en": "Plan: Plastiform Ornament - Blue",
+      "tradeable": true,
+      "tradeable_ja": "可能",
+      "item_name_ja": "樹脂のオーナメント - 青",
+      "item_name_en": "Plastiform Ornament - Blue",
+      "item_type_ja": "C.A.M.P.照明",
+      "materials_summary": "—",
+      "crafted_items": [
+        {
+          "formid": "0x00000000",
+          "type": "",
+          "type_ja": "",
+          "name_ja": "",
+          "name_en": "",
+          "workbench": "ライト",
+          "materials": []
+        }
+      ],
+      "drop_rates_pct": {
+        "loot_small": 0.098,
+        "loot_medium": 0.392,
+        "loot_large": 0.588,
+        "crafted_small": 0.196,
+        "crafted_medium": 0.588,
+        "crafted_large": 0.784
+      }
+    },
+    {
+      "formid": "0x0079B1FC",
+      "editor_id": "Recipe_Workshop_Lights_PlastiformCandyCaneRed",
+      "record_type": "BOOK",
+      "reward_kind_ja": "設計図",
+      "pool_ja": "通常レア（Standard）",
+      "pool_en": "Standard Rare",
+      "name_ja": "設計図：樹脂のキャンディケイン - 赤",
+      "name_en": "Plan: Plastiform Candy Cane - Red",
+      "tradeable": true,
+      "tradeable_ja": "可能",
+      "item_name_ja": "樹脂のキャンディケイン - 赤",
+      "item_name_en": "Plastiform Candy Cane - Red",
+      "item_type_ja": "C.A.M.P.照明",
+      "materials_summary": "—",
+      "crafted_items": [
+        {
+          "formid": "0x00000000",
+          "type": "",
+          "type_ja": "",
+          "name_ja": "",
+          "name_en": "",
+          "workbench": "ライト",
+          "materials": []
+        }
+      ],
+      "drop_rates_pct": {
+        "loot_small": 0.098,
+        "loot_medium": 0.392,
+        "loot_large": 0.588,
+        "crafted_small": 0.196,
+        "crafted_medium": 0.588,
+        "crafted_large": 0.784
+      }
+    },
+    {
+      "formid": "0x0079B1FB",
+      "editor_id": "Recipe_Workshop_Lights_PlastiformCandyCaneBlue",
+      "record_type": "BOOK",
+      "reward_kind_ja": "設計図",
+      "pool_ja": "通常レア（Standard）",
+      "pool_en": "Standard Rare",
+      "name_ja": "設計図：樹脂のキャンディケイン - 青",
+      "name_en": "Plan: Plastiform Candy Cane - Blue",
+      "tradeable": true,
+      "tradeable_ja": "可能",
+      "item_name_ja": "樹脂のキャンディケイン - 青",
+      "item_name_en": "Plastiform Candy Cane - Blue",
+      "item_type_ja": "C.A.M.P.照明",
+      "materials_summary": "—",
+      "crafted_items": [
+        {
+          "formid": "0x00000000",
+          "type": "",
+          "type_ja": "",
+          "name_ja": "",
+          "name_en": "",
+          "workbench": "ライト",
+          "materials": []
+        }
+      ],
+      "drop_rates_pct": {
+        "loot_small": 0.098,
+        "loot_medium": 0.392,
+        "loot_large": 0.588,
+        "crafted_small": 0.196,
+        "crafted_medium": 0.588,
+        "crafted_large": 0.784
+      }
+    },
+    {
+      "formid": "0x0079B1FD",
+      "editor_id": "Recipe_Workshop_Lights_PlastiformCandyCaneYellow",
+      "record_type": "BOOK",
+      "reward_kind_ja": "設計図",
+      "pool_ja": "通常レア（Standard）",
+      "pool_en": "Standard Rare",
+      "name_ja": "設計図：樹脂のキャンディケイン - 黄",
+      "name_en": "Plan: Plastiform Candy Cane - Yellow",
+      "tradeable": true,
+      "tradeable_ja": "可能",
+      "item_name_ja": "樹脂のキャンディケイン - 黄",
+      "item_name_en": "Plastiform Candy Cane - Yellow",
+      "item_type_ja": "C.A.M.P.照明",
+      "materials_summary": "—",
+      "crafted_items": [
+        {
+          "formid": "0x00000000",
+          "type": "",
+          "type_ja": "",
+          "name_ja": "",
+          "name_en": "",
+          "workbench": "ライト",
+          "materials": []
+        }
+      ],
+      "drop_rates_pct": {
+        "loot_small": 0.098,
+        "loot_medium": 0.392,
+        "loot_large": 0.588,
+        "crafted_small": 0.196,
+        "crafted_medium": 0.588,
+        "crafted_large": 0.784
+      }
+    },
+    {
+      "formid": "0x0072E372",
+      "editor_id": "Recipe_Workshop_Lights_PlastiformSanta",
+      "record_type": "BOOK",
+      "reward_kind_ja": "設計図",
+      "pool_ja": "通常レア（Standard）",
+      "pool_en": "Standard Rare",
+      "name_ja": "設計図：樹脂のサンタ",
+      "name_en": "Plan: Plastiform Santa",
+      "tradeable": true,
+      "tradeable_ja": "可能",
+      "item_name_ja": "樹脂のサンタ",
+      "item_name_en": "Plastiform Santa",
+      "item_type_ja": "C.A.M.P.照明",
+      "materials_summary": "—",
+      "crafted_items": [
+        {
+          "formid": "0x00000000",
+          "type": "",
+          "type_ja": "",
+          "name_ja": "",
+          "name_en": "",
+          "workbench": "",
+          "materials": []
+        }
+      ],
+      "drop_rates_pct": {
+        "loot_small": 0.098,
+        "loot_medium": 0.392,
+        "loot_large": 0.588,
+        "crafted_small": 0.196,
+        "crafted_medium": 0.588,
+        "crafted_large": 0.784
+      }
+    },
+    {
+      "formid": "0x0072E374",
+      "editor_id": "Recipe_Workshop_Lights_PlastiformSantaSleigh",
+      "record_type": "BOOK",
+      "reward_kind_ja": "設計図",
+      "pool_ja": "通常レア（Standard）",
+      "pool_en": "Standard Rare",
+      "name_ja": "設計図：樹脂のサンタのそり",
+      "name_en": "Plan: Plastiform Santa Sleigh",
+      "tradeable": true,
+      "tradeable_ja": "可能",
+      "item_name_ja": "樹脂のサンタのそり",
+      "item_name_en": "Plastiform Santa Sleigh",
+      "item_type_ja": "C.A.M.P.照明",
+      "materials_summary": "—",
+      "crafted_items": [
+        {
+          "formid": "0x00000000",
+          "type": "",
+          "type_ja": "",
+          "name_ja": "",
+          "name_en": "",
+          "workbench": "",
+          "materials": []
+        }
+      ],
+      "drop_rates_pct": {
+        "loot_small": 0.098,
+        "loot_medium": 0.392,
+        "loot_large": 0.588,
+        "crafted_small": 0.196,
+        "crafted_medium": 0.588,
+        "crafted_large": 0.784
+      }
+    },
+    {
+      "formid": "0x0072E36F",
+      "editor_id": "Recipe_Workshop_Lights_PlastiformGingerBread",
+      "record_type": "BOOK",
+      "reward_kind_ja": "設計図",
+      "pool_ja": "通常レア（Standard）",
+      "pool_en": "Standard Rare",
+      "name_ja": "設計図：樹脂のジンジャーブレッド",
+      "name_en": "Plan: Plastiform Gingerbread",
+      "tradeable": true,
+      "tradeable_ja": "可能",
+      "item_name_ja": "樹脂のジンジャーブレッド",
+      "item_name_en": "Plastiform Gingerbread",
+      "item_type_ja": "C.A.M.P.照明",
+      "materials_summary": "—",
+      "crafted_items": [
+        {
+          "formid": "0x00000000",
+          "type": "",
+          "type_ja": "",
+          "name_ja": "",
+          "name_en": "",
+          "workbench": "",
+          "materials": []
+        }
+      ],
+      "drop_rates_pct": {
+        "loot_small": 0.098,
+        "loot_medium": 0.392,
+        "loot_large": 0.588,
+        "crafted_small": 0.196,
+        "crafted_medium": 0.588,
+        "crafted_large": 0.784
+      }
+    },
+    {
+      "formid": "0x0076F423",
+      "editor_id": "Recipe_Workshop_Lights_PlastiformSnowman",
+      "record_type": "BOOK",
+      "reward_kind_ja": "設計図",
+      "pool_ja": "通常レア（Standard）",
+      "pool_en": "Standard Rare",
+      "name_ja": "設計図：樹脂のスノーマン",
+      "name_en": "Plan: Plastiform Snowman",
+      "tradeable": true,
+      "tradeable_ja": "可能",
+      "item_name_ja": "樹脂のスノーマン",
+      "item_name_en": "Plastiform Snowman",
+      "item_type_ja": "C.A.M.P.照明",
+      "materials_summary": "—",
+      "crafted_items": [
+        {
+          "formid": "0x00000000",
+          "type": "",
+          "type_ja": "",
+          "name_ja": "",
+          "name_en": "",
+          "workbench": "",
+          "materials": []
+        }
+      ],
+      "drop_rates_pct": {
+        "loot_small": 0.098,
+        "loot_medium": 0.392,
+        "loot_large": 0.588,
+        "crafted_small": 0.196,
+        "crafted_medium": 0.588,
+        "crafted_large": 0.784
+      }
+    },
+    {
+      "formid": "0x0072E36D",
+      "editor_id": "Recipe_Workshop_Lights_PlastiformCandle",
+      "record_type": "BOOK",
+      "reward_kind_ja": "設計図",
+      "pool_ja": "通常レア（Standard）",
+      "pool_en": "Standard Rare",
+      "name_ja": "設計図：樹脂のロウソク",
+      "name_en": "Plan: Plastiform Candle",
+      "tradeable": true,
+      "tradeable_ja": "可能",
+      "item_name_ja": "樹脂のロウソク",
+      "item_name_en": "Plastiform Candle",
+      "item_type_ja": "C.A.M.P.照明",
+      "materials_summary": "—",
+      "crafted_items": [
+        {
+          "formid": "0x00000000",
+          "type": "",
+          "type_ja": "",
+          "name_ja": "",
+          "name_en": "",
+          "workbench": "",
+          "materials": []
+        }
+      ],
+      "drop_rates_pct": {
+        "loot_small": 0.098,
+        "loot_medium": 0.392,
+        "loot_large": 0.588,
+        "crafted_small": 0.196,
+        "crafted_medium": 0.588,
+        "crafted_large": 0.784
+      }
+    },
+    {
+      "formid": "0x0079B215",
+      "editor_id": "Recipe_Workshop_Lights_PlastiformStarRed",
+      "record_type": "BOOK",
+      "reward_kind_ja": "設計図",
+      "pool_ja": "通常レア（Standard）",
+      "pool_en": "Standard Rare",
+      "name_ja": "設計図：樹脂の星 - 赤",
+      "name_en": "Plan: Plastiform Star - Red",
+      "tradeable": true,
+      "tradeable_ja": "可能",
+      "item_name_ja": "樹脂の星 - 赤",
+      "item_name_en": "Plastiform Star - Red",
+      "item_type_ja": "C.A.M.P.照明",
+      "materials_summary": "—",
+      "crafted_items": [
+        {
+          "formid": "0x00000000",
+          "type": "",
+          "type_ja": "",
+          "name_ja": "",
+          "name_en": "",
+          "workbench": "ライト",
+          "materials": []
+        }
+      ],
+      "drop_rates_pct": {
+        "loot_small": 0.098,
+        "loot_medium": 0.392,
+        "loot_large": 0.588,
+        "crafted_small": 0.196,
+        "crafted_medium": 0.588,
+        "crafted_large": 0.784
+      }
+    },
+    {
+      "formid": "0x0079B216",
+      "editor_id": "Recipe_Workshop_Lights_PlastiformStarBlue",
+      "record_type": "BOOK",
+      "reward_kind_ja": "設計図",
+      "pool_ja": "通常レア（Standard）",
+      "pool_en": "Standard Rare",
+      "name_ja": "設計図：樹脂の星 - 青",
+      "name_en": "Plan: Plastiform Star - Blue",
+      "tradeable": true,
+      "tradeable_ja": "可能",
+      "item_name_ja": "樹脂の星 - 青",
+      "item_name_en": "Plastiform Star - Blue",
+      "item_type_ja": "C.A.M.P.照明",
+      "materials_summary": "—",
+      "crafted_items": [
+        {
+          "formid": "0x00000000",
+          "type": "",
+          "type_ja": "",
+          "name_ja": "",
+          "name_en": "",
+          "workbench": "ライト",
+          "materials": []
+        }
+      ],
+      "drop_rates_pct": {
+        "loot_small": 0.098,
+        "loot_medium": 0.392,
+        "loot_large": 0.588,
+        "crafted_small": 0.196,
+        "crafted_medium": 0.588,
+        "crafted_large": 0.784
+      }
+    },
+    {
+      "formid": "0x0079B214",
+      "editor_id": "Recipe_Workshop_Lights_PlastiformStarYellow",
+      "record_type": "BOOK",
+      "reward_kind_ja": "設計図",
+      "pool_ja": "通常レア（Standard）",
+      "pool_en": "Standard Rare",
+      "name_ja": "設計図：樹脂の星 - 黄",
+      "name_en": "Plan: Plastiform Star - Yellow",
+      "tradeable": true,
+      "tradeable_ja": "可能",
+      "item_name_ja": "樹脂の星 - 黄",
+      "item_name_en": "Plastiform Star - Yellow",
+      "item_type_ja": "C.A.M.P.照明",
+      "materials_summary": "—",
+      "crafted_items": [
+        {
+          "formid": "0x00000000",
+          "type": "",
+          "type_ja": "",
+          "name_ja": "",
+          "name_en": "",
+          "workbench": "ライト",
+          "materials": []
+        }
+      ],
+      "drop_rates_pct": {
+        "loot_small": 0.098,
+        "loot_medium": 0.392,
+        "loot_large": 0.588,
+        "crafted_small": 0.196,
+        "crafted_medium": 0.588,
+        "crafted_large": 0.784
+      }
+    },
+    {
+      "formid": "0x0043585D",
+      "editor_id": "Recipe_Workshop_WallDecor_76Taxidermy_Opossum",
+      "record_type": "BOOK",
+      "reward_kind_ja": "設計図",
+      "pool_ja": "剥製レア（Taxidermy）",
+      "pool_en": "Taxidermy Rare",
+      "name_ja": "設計図：オポッサムの剥製",
+      "name_en": "Plan: Mounted Opossum",
+      "tradeable": true,
+      "tradeable_ja": "可能",
+      "item_name_ja": "オポッサムの剥製",
+      "item_name_en": "Mounted Opossum",
+      "item_type_ja": "C.A.M.P.壁装飾",
+      "materials_summary": "—",
+      "crafted_items": [
+        {
+          "formid": "0x00000000",
+          "type": "",
+          "type_ja": "",
+          "name_ja": "",
+          "name_en": "",
+          "workbench": "",
+          "materials": []
+        }
+      ],
+      "drop_rates_pct": {
+        "loot_small": 0.04,
+        "loot_medium": 0.16,
+        "loot_large": 0.24,
+        "crafted_small": 0.08,
+        "crafted_medium": 0.24,
+        "crafted_large": 0.32
+      }
+    },
+    {
+      "formid": "0x00435860",
+      "editor_id": "Recipe_Workshop_WallDecor_76Taxidermy_RadFrogBlue",
+      "record_type": "BOOK",
+      "reward_kind_ja": "設計図",
+      "pool_ja": "剥製レア（Taxidermy）",
+      "pool_en": "Taxidermy Rare",
+      "name_ja": "設計図：カエルの剥製",
+      "name_en": "Plan: Mounted Frog",
+      "tradeable": true,
+      "tradeable_ja": "可能",
+      "item_name_ja": "カエルの剥製",
+      "item_name_en": "Mounted Frog",
+      "item_type_ja": "C.A.M.P.壁装飾",
+      "materials_summary": "布×2 / 木材×2 / カエルの脚×2",
+      "crafted_items": [
+        {
+          "formid": "0x00000000",
+          "type": "",
+          "type_ja": "",
+          "name_ja": "",
+          "name_en": "",
+          "workbench": "",
+          "materials": [
+            {
+              "name_ja": "布",
+              "count": 2
+            },
+            {
+              "name_ja": "木材",
+              "count": 2
+            },
+            {
+              "name_ja": "カエルの脚",
+              "count": 2
+            }
+          ]
+        }
+      ],
+      "drop_rates_pct": {
+        "loot_small": 0.04,
+        "loot_medium": 0.16,
+        "loot_large": 0.24,
+        "crafted_small": 0.08,
+        "crafted_medium": 0.24,
+        "crafted_large": 0.32
+      }
+    },
+    {
+      "formid": "0x00435859",
+      "editor_id": "Recipe_Workshop_WallDecor_76Taxidermy_Fox",
+      "record_type": "BOOK",
+      "reward_kind_ja": "設計図",
+      "pool_ja": "剥製レア（Taxidermy）",
+      "pool_en": "Taxidermy Rare",
+      "name_ja": "設計図：キツネの剥製",
+      "name_en": "Plan: Mounted Fox",
+      "tradeable": true,
+      "tradeable_ja": "可能",
+      "item_name_ja": "キツネの剥製",
+      "item_name_en": "Mounted Fox",
+      "item_type_ja": "C.A.M.P.壁装飾",
+      "materials_summary": "—",
+      "crafted_items": [
+        {
+          "formid": "0x00000000",
+          "type": "",
+          "type_ja": "",
+          "name_ja": "",
+          "name_en": "",
+          "workbench": "",
+          "materials": []
+        }
+      ],
+      "drop_rates_pct": {
+        "loot_small": 0.04,
+        "loot_medium": 0.16,
+        "loot_large": 0.24,
+        "crafted_small": 0.08,
+        "crafted_medium": 0.24,
+        "crafted_large": 0.32
+      }
+    },
+    {
+      "formid": "0x0040DF43",
+      "editor_id": "Recipe_Workshop_WallDecor_76Taxidermy_Gorilla",
+      "record_type": "BOOK",
+      "reward_kind_ja": "設計図",
+      "pool_ja": "剥製レア（Taxidermy）",
+      "pool_en": "Taxidermy Rare",
+      "name_ja": "設計図：ゴリラの頭部の剥製",
+      "name_en": "Plan: Mounted Gorilla Head",
+      "tradeable": true,
+      "tradeable_ja": "可能",
+      "item_name_ja": "ゴリラの頭部の剥製",
+      "item_name_en": "Mounted Gorilla Head",
+      "item_type_ja": "C.A.M.P.壁装飾",
+      "materials_summary": "—",
+      "crafted_items": [
+        {
+          "formid": "0x00000000",
+          "type": "",
+          "type_ja": "",
+          "name_ja": "",
+          "name_en": "",
+          "workbench": "",
+          "materials": []
+        }
+      ],
+      "drop_rates_pct": {
+        "loot_small": 0.04,
+        "loot_medium": 0.16,
+        "loot_large": 0.24,
+        "crafted_small": 0.08,
+        "crafted_medium": 0.24,
+        "crafted_large": 0.32
+      }
+    },
+    {
+      "formid": "0x00435863",
+      "editor_id": "Recipe_Workshop_WallDecor_76Taxidermy_ScorchedBeast",
+      "record_type": "BOOK",
+      "reward_kind_ja": "設計図",
+      "pool_ja": "剥製レア（Taxidermy）",
+      "pool_en": "Taxidermy Rare",
+      "name_ja": "設計図：スコーチビーストの剥製",
+      "name_en": "Plan: Mounted Scorchbeast",
+      "tradeable": true,
+      "tradeable_ja": "可能",
+      "item_name_ja": "スコーチビーストの剥製",
+      "item_name_en": "Mounted Scorchbeast",
+      "item_type_ja": "C.A.M.P.壁装飾",
+      "materials_summary": "—",
+      "crafted_items": [
+        {
+          "formid": "0x00000000",
+          "type": "",
+          "type_ja": "",
+          "name_ja": "",
+          "name_en": "",
+          "workbench": "",
+          "materials": []
+        }
+      ],
+      "drop_rates_pct": {
+        "loot_small": 0.04,
+        "loot_medium": 0.16,
+        "loot_large": 0.24,
+        "crafted_small": 0.08,
+        "crafted_medium": 0.24,
+        "crafted_large": 0.32
+      }
+    },
+    {
+      "formid": "0x00435865",
+      "editor_id": "Recipe_Workshop_WallDecor_76Taxidermy_Snallygaster",
+      "record_type": "BOOK",
+      "reward_kind_ja": "設計図",
+      "pool_ja": "剥製レア（Taxidermy）",
+      "pool_en": "Taxidermy Rare",
+      "name_ja": "設計図：スナリーギャスターの剥製",
+      "name_en": "Plan: Mounted Snallygaster",
+      "tradeable": true,
+      "tradeable_ja": "可能",
+      "item_name_ja": "スナリーギャスターの剥製",
+      "item_name_en": "Mounted Snallygaster",
+      "item_type_ja": "C.A.M.P.壁装飾",
+      "materials_summary": "—",
+      "crafted_items": [
+        {
+          "formid": "0x00000000",
+          "type": "",
+          "type_ja": "",
+          "name_ja": "",
+          "name_en": "",
+          "workbench": "",
+          "materials": []
+        }
+      ],
+      "drop_rates_pct": {
+        "loot_small": 0.04,
+        "loot_medium": 0.16,
+        "loot_large": 0.24,
+        "crafted_small": 0.08,
+        "crafted_medium": 0.24,
+        "crafted_large": 0.32
+      }
+    },
+    {
+      "formid": "0x004E9FFB",
+      "editor_id": "Recipe_Workshop_WallDecor_Taxidermy_Deathclaw",
+      "record_type": "BOOK",
+      "reward_kind_ja": "設計図",
+      "pool_ja": "剥製レア（Taxidermy）",
+      "pool_en": "Taxidermy Rare",
+      "name_ja": "設計図：デスクローの頭部の剥製",
+      "name_en": "Plan: Mounted Deathclaw Head",
+      "tradeable": true,
+      "tradeable_ja": "可能",
+      "item_name_ja": "デスクローの頭部の剥製",
+      "item_name_en": "Mounted Deathclaw Head",
+      "item_type_ja": "C.A.M.P.壁装飾",
+      "materials_summary": "—",
+      "crafted_items": [
+        {
+          "formid": "0x00000000",
+          "type": "",
+          "type_ja": "",
+          "name_ja": "",
+          "name_en": "",
+          "workbench": "",
+          "materials": []
+        }
+      ],
+      "drop_rates_pct": {
+        "loot_small": 0.04,
+        "loot_medium": 0.16,
+        "loot_large": 0.24,
+        "crafted_small": 0.08,
+        "crafted_medium": 0.24,
+        "crafted_large": 0.32
+      }
+    },
+    {
+      "formid": "0x0043585A",
+      "editor_id": "Recipe_Workshop_WallDecor_76Taxidermy_HoneyBeast",
+      "record_type": "BOOK",
+      "reward_kind_ja": "設計図",
+      "pool_ja": "剥製レア（Taxidermy）",
+      "pool_en": "Taxidermy Rare",
+      "name_ja": "設計図：ハニービーストの剥製",
+      "name_en": "Plan: Mounted Honey Beast",
+      "tradeable": true,
+      "tradeable_ja": "可能",
+      "item_name_ja": "ハニービーストの剥製",
+      "item_name_en": "Mounted Honey Beast",
+      "item_type_ja": "C.A.M.P.壁装飾",
+      "materials_summary": "—",
+      "crafted_items": [
+        {
+          "formid": "0x00000000",
+          "type": "",
+          "type_ja": "",
+          "name_ja": "",
+          "name_en": "",
+          "workbench": "",
+          "materials": []
+        }
+      ],
+      "drop_rates_pct": {
+        "loot_small": 0.04,
+        "loot_medium": 0.16,
+        "loot_large": 0.24,
+        "crafted_small": 0.08,
+        "crafted_medium": 0.24,
+        "crafted_large": 0.32
+      }
+    },
+    {
+      "formid": "0x004E9FF1",
+      "editor_id": "Recipe_Workshop_WallDecor_Taxidermy_Brahmin",
+      "record_type": "BOOK",
+      "reward_kind_ja": "設計図",
+      "pool_ja": "剥製レア（Taxidermy）",
+      "pool_en": "Taxidermy Rare",
+      "name_ja": "設計図：バラモンの頭部の剥製",
+      "name_en": "Plan: Mounted Brahmin Heads",
+      "tradeable": true,
+      "tradeable_ja": "可能",
+      "item_name_ja": "バラモンの頭部の剥製",
+      "item_name_en": "Mounted Brahmin Heads",
+      "item_type_ja": "C.A.M.P.壁装飾",
+      "materials_summary": "—",
+      "crafted_items": [
+        {
+          "formid": "0x00000000",
+          "type": "",
+          "type_ja": "",
+          "name_ja": "",
+          "name_en": "",
+          "workbench": "",
+          "materials": []
+        }
+      ],
+      "drop_rates_pct": {
+        "loot_small": 0.04,
+        "loot_medium": 0.16,
+        "loot_large": 0.24,
+        "crafted_small": 0.08,
+        "crafted_medium": 0.24,
+        "crafted_large": 0.32
+      }
+    },
+    {
+      "formid": "0x0043585F",
+      "editor_id": "Recipe_Workshop_WallDecor_76Taxidermy_RadBeaver",
+      "record_type": "BOOK",
+      "reward_kind_ja": "設計図",
+      "pool_ja": "剥製レア（Taxidermy）",
+      "pool_en": "Taxidermy Rare",
+      "name_ja": "設計図：ビーバーの剥製",
+      "name_en": "Plan: Mounted Beaver",
+      "tradeable": true,
+      "tradeable_ja": "可能",
+      "item_name_ja": "ビーバーの剥製",
+      "item_name_en": "Mounted Beaver",
+      "item_type_ja": "C.A.M.P.壁装飾",
+      "materials_summary": "—",
+      "crafted_items": [
+        {
+          "formid": "0x00000000",
+          "type": "",
+          "type_ja": "",
+          "name_ja": "",
+          "name_en": "",
+          "workbench": "",
+          "materials": []
+        }
+      ],
+      "drop_rates_pct": {
+        "loot_small": 0.04,
+        "loot_medium": 0.16,
+        "loot_large": 0.24,
+        "crafted_small": 0.08,
+        "crafted_medium": 0.24,
+        "crafted_large": 0.32
+      }
+    },
+    {
+      "formid": "0x004E9FF3",
+      "editor_id": "Recipe_Workshop_WallDecor_Taxidermy_FeralGhoul",
+      "record_type": "BOOK",
+      "reward_kind_ja": "設計図",
+      "pool_ja": "剥製レア（Taxidermy）",
+      "pool_en": "Taxidermy Rare",
+      "name_ja": "設計図：フェラル・グールの頭部の剥製",
+      "name_en": "Plan: Mounted Feral Ghoul Head",
+      "tradeable": true,
+      "tradeable_ja": "可能",
+      "item_name_ja": "フェラル・グールの頭部の剥製",
+      "item_name_en": "Mounted Feral Ghoul Head",
+      "item_type_ja": "C.A.M.P.壁装飾",
+      "materials_summary": "—",
+      "crafted_items": [
+        {
+          "formid": "0x00000000",
+          "type": "",
+          "type_ja": "",
+          "name_ja": "",
+          "name_en": "",
+          "workbench": "",
+          "materials": []
+        }
+      ],
+      "drop_rates_pct": {
+        "loot_small": 0.04,
+        "loot_medium": 0.16,
+        "loot_large": 0.24,
+        "crafted_small": 0.08,
+        "crafted_medium": 0.24,
+        "crafted_large": 0.32
+      }
+    },
+    {
+      "formid": "0x004E9FFD",
+      "editor_id": "Recipe_Workshop_WallDecor_Taxidermy_Mirelurk",
+      "record_type": "BOOK",
+      "reward_kind_ja": "設計図",
+      "pool_ja": "剥製レア（Taxidermy）",
+      "pool_en": "Taxidermy Rare",
+      "name_ja": "設計図：マイアラークの爪の剥製",
+      "name_en": "Plan: Mounted Mirelurk Claw",
+      "tradeable": true,
+      "tradeable_ja": "可能",
+      "item_name_ja": "マイアラークの爪の剥製",
+      "item_name_en": "Mounted Mirelurk Claw",
+      "item_type_ja": "C.A.M.P.壁装飾",
+      "materials_summary": "—",
+      "crafted_items": [
+        {
+          "formid": "0x00000000",
+          "type": "",
+          "type_ja": "",
+          "name_ja": "",
+          "name_en": "",
+          "workbench": "",
+          "materials": []
+        }
+      ],
+      "drop_rates_pct": {
+        "loot_small": 0.04,
+        "loot_medium": 0.16,
+        "loot_large": 0.24,
+        "crafted_small": 0.08,
+        "crafted_medium": 0.24,
+        "crafted_large": 0.32
+      }
+    },
+    {
+      "formid": "0x004E9FDB",
+      "editor_id": "Recipe_Workshop_WallDecor_Taxidermy_MirelurkKing",
+      "record_type": "BOOK",
+      "reward_kind_ja": "設計図",
+      "pool_ja": "剥製レア（Taxidermy）",
+      "pool_en": "Taxidermy Rare",
+      "name_ja": "設計図：マイアラークキングの頭部の剥製",
+      "name_en": "Plan: Mounted Mirelurk King Head",
+      "tradeable": true,
+      "tradeable_ja": "可能",
+      "item_name_ja": "マイアラークキングの頭部の剥製",
+      "item_name_en": "Mounted Mirelurk King Head",
+      "item_type_ja": "C.A.M.P.壁装飾",
+      "materials_summary": "—",
+      "crafted_items": [
+        {
+          "formid": "0x00000000",
+          "type": "",
+          "type_ja": "",
+          "name_ja": "",
+          "name_en": "",
+          "workbench": "",
+          "materials": []
+        }
+      ],
+      "drop_rates_pct": {
+        "loot_small": 0.04,
+        "loot_medium": 0.16,
+        "loot_large": 0.24,
+        "crafted_small": 0.08,
+        "crafted_medium": 0.24,
+        "crafted_large": 0.32
+      }
+    },
+    {
+      "formid": "0x004E9FF9",
+      "editor_id": "Recipe_Workshop_WallDecor_Taxidermy_MirelurkHunter",
+      "record_type": "BOOK",
+      "reward_kind_ja": "設計図",
+      "pool_ja": "剥製レア（Taxidermy）",
+      "pool_en": "Taxidermy Rare",
+      "name_ja": "設計図：マイアラークハンターの頭部の剥製",
+      "name_en": "Plan: Mounted Mirelurk Hunter Head",
+      "tradeable": true,
+      "tradeable_ja": "可能",
+      "item_name_ja": "マイアラークハンターの頭部の剥製",
+      "item_name_en": "Mounted Mirelurk Hunter Head",
+      "item_type_ja": "C.A.M.P.壁装飾",
+      "materials_summary": "—",
+      "crafted_items": [
+        {
+          "formid": "0x00000000",
+          "type": "",
+          "type_ja": "",
+          "name_ja": "",
+          "name_en": "",
+          "workbench": "",
+          "materials": []
+        }
+      ],
+      "drop_rates_pct": {
+        "loot_small": 0.04,
+        "loot_medium": 0.16,
+        "loot_large": 0.24,
+        "crafted_small": 0.08,
+        "crafted_medium": 0.24,
+        "crafted_large": 0.32
+      }
+    },
+    {
+      "formid": "0x004E9FF5",
+      "editor_id": "Recipe_Workshop_WallDecor_Taxidermy_FEVHound",
+      "record_type": "BOOK",
+      "reward_kind_ja": "設計図",
+      "pool_ja": "剥製レア（Taxidermy）",
+      "pool_en": "Taxidermy Rare",
+      "name_ja": "設計図：ミュータントハウンドの頭部の剥製",
+      "name_en": "Plan: Mounted Mutant Hound Head",
+      "tradeable": true,
+      "tradeable_ja": "可能",
+      "item_name_ja": "ミュータントハウンドの頭部の剥製",
+      "item_name_en": "Mounted Mutant Hound Head",
+      "item_type_ja": "C.A.M.P.壁装飾",
+      "materials_summary": "—",
+      "crafted_items": [
+        {
+          "formid": "0x00000000",
+          "type": "",
+          "type_ja": "",
+          "name_ja": "",
+          "name_en": "",
+          "workbench": "",
+          "materials": []
+        }
+      ],
+      "drop_rates_pct": {
+        "loot_small": 0.04,
+        "loot_medium": 0.16,
+        "loot_large": 0.24,
+        "crafted_small": 0.08,
+        "crafted_medium": 0.24,
+        "crafted_large": 0.32
+      }
+    },
+    {
+      "formid": "0x0043585B",
+      "editor_id": "Recipe_Workshop_WallDecor_76Taxidermy_Megasloth",
+      "record_type": "BOOK",
+      "reward_kind_ja": "設計図",
+      "pool_ja": "剥製レア（Taxidermy）",
+      "pool_en": "Taxidermy Rare",
+      "name_ja": "設計図：メガ・スロスの剥製",
+      "name_en": "Plan: Mounted Mega Sloth",
+      "tradeable": true,
+      "tradeable_ja": "可能",
+      "item_name_ja": "メガ・スロスの剥製",
+      "item_name_en": "Mounted Mega Sloth",
+      "item_type_ja": "C.A.M.P.壁装飾",
+      "materials_summary": "—",
+      "crafted_items": [
+        {
+          "formid": "0x00000000",
+          "type": "",
+          "type_ja": "",
+          "name_ja": "",
+          "name_en": "",
+          "workbench": "",
+          "materials": []
+        }
+      ],
+      "drop_rates_pct": {
+        "loot_small": 0.04,
+        "loot_medium": 0.16,
+        "loot_large": 0.24,
+        "crafted_small": 0.08,
+        "crafted_medium": 0.24,
+        "crafted_large": 0.32
+      }
+    },
+    {
+      "formid": "0x0043585C",
+      "editor_id": "Recipe_Workshop_WallDecor_76Taxidermy_Mothman",
+      "record_type": "BOOK",
+      "reward_kind_ja": "設計図",
+      "pool_ja": "剥製レア（Taxidermy）",
+      "pool_en": "Taxidermy Rare",
+      "name_ja": "設計図：モスマンの剥製",
+      "name_en": "Plan: Mounted Mothman",
+      "tradeable": true,
+      "tradeable_ja": "可能",
+      "item_name_ja": "モスマンの剥製",
+      "item_name_en": "Mounted Mothman",
+      "item_type_ja": "C.A.M.P.壁装飾",
+      "materials_summary": "—",
+      "crafted_items": [
+        {
+          "formid": "0x00000000",
+          "type": "",
+          "type_ja": "",
+          "name_ja": "",
+          "name_en": "",
+          "workbench": "",
+          "materials": []
+        }
+      ],
+      "drop_rates_pct": {
+        "loot_small": 0.04,
+        "loot_medium": 0.16,
+        "loot_large": 0.24,
+        "crafted_small": 0.08,
+        "crafted_medium": 0.24,
+        "crafted_large": 0.32
+      }
+    },
+    {
+      "formid": "0x004E9FDF",
+      "editor_id": "Recipe_Workshop_WallDecor_Taxidermy_Raddog",
+      "record_type": "BOOK",
+      "reward_kind_ja": "設計図",
+      "pool_ja": "剥製レア（Taxidermy）",
+      "pool_en": "Taxidermy Rare",
+      "name_ja": "設計図：モングレルの頭部の剥製",
+      "name_en": "Plan: Mounted Mongrel Head",
+      "tradeable": true,
+      "tradeable_ja": "可能",
+      "item_name_ja": "モングレルの頭部の剥製",
+      "item_name_en": "Mounted Mongrel Head",
+      "item_type_ja": "C.A.M.P.壁装飾",
+      "materials_summary": "—",
+      "crafted_items": [
+        {
+          "formid": "0x00000000",
+          "type": "",
+          "type_ja": "",
+          "name_ja": "",
+          "name_en": "",
+          "workbench": "",
+          "materials": []
+        }
+      ],
+      "drop_rates_pct": {
+        "loot_small": 0.04,
+        "loot_medium": 0.16,
+        "loot_large": 0.24,
+        "crafted_small": 0.08,
+        "crafted_medium": 0.24,
+        "crafted_large": 0.32
+      }
+    },
+    {
+      "formid": "0x004E9FEB",
+      "editor_id": "Recipe_Workshop_WallDecor_Taxidermy_Molerat",
+      "record_type": "BOOK",
+      "reward_kind_ja": "設計図",
+      "pool_ja": "剥製レア（Taxidermy）",
+      "pool_en": "Taxidermy Rare",
+      "name_ja": "設計図：モールラットの頭部の剥製",
+      "name_en": "Plan: Mounted Molerat Head",
+      "tradeable": true,
+      "tradeable_ja": "可能",
+      "item_name_ja": "モールラットの頭部の剥製",
+      "item_name_en": "Mounted Molerat Head",
+      "item_type_ja": "C.A.M.P.壁装飾",
+      "materials_summary": "—",
+      "crafted_items": [
+        {
+          "formid": "0x00000000",
+          "type": "",
+          "type_ja": "",
+          "name_ja": "",
+          "name_en": "",
+          "workbench": "",
+          "materials": []
+        }
+      ],
+      "drop_rates_pct": {
+        "loot_small": 0.04,
+        "loot_medium": 0.16,
+        "loot_large": 0.24,
+        "crafted_small": 0.08,
+        "crafted_medium": 0.24,
+        "crafted_large": 0.32
+      }
+    },
+    {
+      "formid": "0x004E9FE3",
+      "editor_id": "Recipe_Workshop_WallDecor_Taxidermy_Radscorpion",
+      "record_type": "BOOK",
+      "reward_kind_ja": "設計図",
+      "pool_ja": "剥製レア（Taxidermy）",
+      "pool_en": "Taxidermy Rare",
+      "name_ja": "設計図：ラッドスコルピオンの剥製",
+      "name_en": "Plan: Mounted Radscorpion",
+      "tradeable": true,
+      "tradeable_ja": "可能",
+      "item_name_ja": "ラッドスコルピオンの剥製",
+      "item_name_en": "Mounted Radscorpion",
+      "item_type_ja": "C.A.M.P.壁装飾",
+      "materials_summary": "—",
+      "crafted_items": [
+        {
+          "formid": "0x00000000",
+          "type": "",
+          "type_ja": "",
+          "name_ja": "",
+          "name_en": "",
+          "workbench": "",
+          "materials": []
+        }
+      ],
+      "drop_rates_pct": {
+        "loot_small": 0.04,
+        "loot_medium": 0.16,
+        "loot_large": 0.24,
+        "crafted_small": 0.08,
+        "crafted_medium": 0.24,
+        "crafted_large": 0.32
+      }
+    },
+    {
+      "formid": "0x00435862",
+      "editor_id": "Recipe_Workshop_WallDecor_76Taxidermy_RadToad",
+      "record_type": "BOOK",
+      "reward_kind_ja": "設計図",
+      "pool_ja": "剥製レア（Taxidermy）",
+      "pool_en": "Taxidermy Rare",
+      "name_ja": "設計図：ラッドトードの剥製",
+      "name_en": "Plan: Mounted Radtoad",
+      "tradeable": true,
+      "tradeable_ja": "可能",
+      "item_name_ja": "ラッドトードの剥製",
+      "item_name_en": "Mounted Radtoad",
+      "item_type_ja": "C.A.M.P.壁装飾",
+      "materials_summary": "—",
+      "crafted_items": [
+        {
+          "formid": "0x00000000",
+          "type": "",
+          "type_ja": "",
+          "name_ja": "",
+          "name_en": "",
+          "workbench": "",
+          "materials": []
+        }
+      ],
+      "drop_rates_pct": {
+        "loot_small": 0.04,
+        "loot_medium": 0.16,
+        "loot_large": 0.24,
+        "crafted_small": 0.08,
+        "crafted_medium": 0.24,
+        "crafted_large": 0.32
+      }
+    },
+    {
+      "formid": "0x00435861",
+      "editor_id": "Recipe_Workshop_WallDecor_76Taxidermy_RadSquirrel",
+      "record_type": "BOOK",
+      "reward_kind_ja": "設計図",
+      "pool_ja": "剥製レア（Taxidermy）",
+      "pool_en": "Taxidermy Rare",
+      "name_ja": "設計図：リスの剥製",
+      "name_en": "Plan: Mounted Squirrel",
+      "tradeable": true,
+      "tradeable_ja": "可能",
+      "item_name_ja": "リスの剥製",
+      "item_name_en": "Mounted Squirrel",
+      "item_type_ja": "C.A.M.P.壁装飾",
+      "materials_summary": "—",
+      "crafted_items": [
+        {
+          "formid": "0x00000000",
+          "type": "",
+          "type_ja": "",
+          "name_ja": "",
+          "name_en": "",
+          "workbench": "",
+          "materials": []
+        }
+      ],
+      "drop_rates_pct": {
+        "loot_small": 0.04,
+        "loot_medium": 0.16,
+        "loot_large": 0.24,
+        "crafted_small": 0.08,
+        "crafted_medium": 0.24,
+        "crafted_large": 0.32
+      }
+    },
+    {
+      "formid": "0x004E9FF7",
+      "editor_id": "Recipe_Workshop_WallDecor_Taxidermy_FeralGlowingOne",
+      "record_type": "BOOK",
+      "reward_kind_ja": "設計図",
+      "pool_ja": "剥製レア（Taxidermy）",
+      "pool_en": "Taxidermy Rare",
+      "name_ja": "設計図：光りし者の頭部の剥製",
+      "name_en": "Plan: Mounted Glowing One Head",
+      "tradeable": true,
+      "tradeable_ja": "可能",
+      "item_name_ja": "光りし者の頭部の剥製",
+      "item_name_en": "Mounted Glowing One Head",
+      "item_type_ja": "C.A.M.P.壁装飾",
+      "materials_summary": "—",
+      "crafted_items": [
+        {
+          "formid": "0x00000000",
+          "type": "",
+          "type_ja": "",
+          "name_ja": "",
+          "name_en": "",
+          "workbench": "",
+          "materials": []
+        }
+      ],
+      "drop_rates_pct": {
+        "loot_small": 0.04,
+        "loot_medium": 0.16,
+        "loot_large": 0.24,
+        "crafted_small": 0.08,
+        "crafted_medium": 0.24,
+        "crafted_large": 0.32
+      }
+    },
+    {
+      "formid": "0x005AFDEE",
+      "editor_id": "Recipe_Workshop_FloorDecor_Taxidermy_Gorilla_Sitting",
+      "record_type": "BOOK",
+      "reward_kind_ja": "設計図",
+      "pool_ja": "剥製レア（Taxidermy）",
+      "pool_en": "Taxidermy Rare",
+      "name_ja": "設計図：座っているゴリラ",
+      "name_en": "Plan: Sitting Gorilla",
+      "tradeable": true,
+      "tradeable_ja": "可能",
+      "item_name_ja": "座っているゴリラ",
+      "item_name_en": "Sitting Gorilla",
+      "item_type_ja": "C.A.M.P.壁装飾",
+      "materials_summary": "—",
+      "crafted_items": [
+        {
+          "formid": "0x00000000",
+          "type": "",
+          "type_ja": "",
+          "name_ja": "",
+          "name_en": "",
+          "workbench": "",
+          "materials": []
+        }
+      ],
+      "drop_rates_pct": {
+        "loot_small": 0.04,
+        "loot_medium": 0.16,
+        "loot_large": 0.24,
+        "crafted_small": 0.08,
+        "crafted_medium": 0.24,
+        "crafted_large": 0.32
+      }
+    },
+    {
+      "formid": "0x00435856",
+      "editor_id": "Recipe_Workshop_WallDecor_Taxidermy_MountedAntlers",
+      "record_type": "BOOK",
+      "reward_kind_ja": "設計図",
+      "pool_ja": "剥製レア（Taxidermy）",
+      "pool_en": "Taxidermy Rare",
+      "name_ja": "設計図：枝角の剥製",
+      "name_en": "Plan: Mounted Antlers",
+      "tradeable": true,
+      "tradeable_ja": "可能",
+      "item_name_ja": "枝角の剥製",
+      "item_name_en": "Mounted Antlers",
+      "item_type_ja": "C.A.M.P.壁装飾",
+      "materials_summary": "—",
+      "crafted_items": [
+        {
+          "formid": "0x00000000",
+          "type": "",
+          "type_ja": "",
+          "name_ja": "",
+          "name_en": "",
+          "workbench": "",
+          "materials": []
+        }
+      ],
+      "drop_rates_pct": {
+        "loot_small": 0.04,
+        "loot_medium": 0.16,
+        "loot_large": 0.24,
+        "crafted_small": 0.08,
+        "crafted_medium": 0.24,
+        "crafted_large": 0.32
+      }
+    },
+    {
+      "formid": "0x004E9FD4",
+      "editor_id": "Recipe_Workshop_WallDecor_Taxidermy_Dog",
+      "record_type": "BOOK",
+      "reward_kind_ja": "設計図",
+      "pool_ja": "剥製レア（Taxidermy）",
+      "pool_en": "Taxidermy Rare",
+      "name_ja": "設計図：犬の頭部の剥製",
+      "name_en": "Plan: Mounted Dog Head",
+      "tradeable": true,
+      "tradeable_ja": "可能",
+      "item_name_ja": "犬の頭部の剥製",
+      "item_name_en": "Mounted Dog Head",
+      "item_type_ja": "C.A.M.P.壁装飾",
+      "materials_summary": "—",
+      "crafted_items": [
+        {
+          "formid": "0x00000000",
+          "type": "",
+          "type_ja": "",
+          "name_ja": "",
+          "name_en": "",
+          "workbench": "",
+          "materials": []
+        }
+      ],
+      "drop_rates_pct": {
+        "loot_small": 0.04,
+        "loot_medium": 0.16,
+        "loot_large": 0.24,
+        "crafted_small": 0.08,
+        "crafted_medium": 0.24,
+        "crafted_large": 0.32
+      }
+    },
+    {
+      "formid": "0x004E9FE9",
+      "editor_id": "Recipe_Workshop_WallDecor_Taxidermy_Cat",
+      "record_type": "BOOK",
+      "reward_kind_ja": "設計図",
+      "pool_ja": "剥製レア（Taxidermy）",
+      "pool_en": "Taxidermy Rare",
+      "name_ja": "設計図：猫の頭部の剥製",
+      "name_en": "Plan: Mounted Cat Head",
+      "tradeable": true,
+      "tradeable_ja": "可能",
+      "item_name_ja": "猫の頭部の剥製",
+      "item_name_en": "Mounted Cat Head",
+      "item_type_ja": "C.A.M.P.壁装飾",
+      "materials_summary": "—",
+      "crafted_items": [
+        {
+          "formid": "0x00000000",
+          "type": "",
+          "type_ja": "",
+          "name_ja": "",
+          "name_en": "",
+          "workbench": "",
+          "materials": []
+        }
+      ],
+      "drop_rates_pct": {
+        "loot_small": 0.04,
+        "loot_medium": 0.16,
+        "loot_large": 0.24,
+        "crafted_small": 0.08,
+        "crafted_medium": 0.24,
+        "crafted_large": 0.32
+      }
+    },
+    {
+      "formid": "0x005AD986",
+      "editor_id": "Recipe_Workshop_FloorDecor_Taxidermy_Gorilla_Standing",
+      "record_type": "BOOK",
+      "reward_kind_ja": "設計図",
+      "pool_ja": "剥製レア（Taxidermy）",
+      "pool_en": "Taxidermy Rare",
+      "name_ja": "設計図：立っているゴリラ",
+      "name_en": "Plan: Standing Gorilla",
+      "tradeable": true,
+      "tradeable_ja": "可能",
+      "item_name_ja": "立っているゴリラ",
+      "item_name_en": "Standing Gorilla",
+      "item_type_ja": "C.A.M.P.壁装飾",
+      "materials_summary": "—",
+      "crafted_items": [
+        {
+          "formid": "0x00000000",
+          "type": "",
+          "type_ja": "",
+          "name_ja": "",
+          "name_en": "",
+          "workbench": "",
+          "materials": []
+        }
+      ],
+      "drop_rates_pct": {
+        "loot_small": 0.04,
+        "loot_medium": 0.16,
+        "loot_large": 0.24,
+        "crafted_small": 0.08,
+        "crafted_medium": 0.24,
+        "crafted_large": 0.32
+      }
+    },
+    {
+      "formid": "0x0040DF45",
+      "editor_id": "Recipe_Workshop_WallDecor_Taxidermy_MountedDeerSkull",
+      "record_type": "BOOK",
+      "reward_kind_ja": "設計図",
+      "pool_ja": "剥製レア（Taxidermy）",
+      "pool_en": "Taxidermy Rare",
+      "name_ja": "設計図：鹿のガイコツ",
+      "name_en": "Plan: Deer Skull",
+      "tradeable": true,
+      "tradeable_ja": "可能",
+      "item_name_ja": "鹿のガイコツ",
+      "item_name_en": "Deer Skull",
+      "item_type_ja": "C.A.M.P.壁装飾",
+      "materials_summary": "—",
+      "crafted_items": [
+        {
+          "formid": "0x00000000",
+          "type": "",
+          "type_ja": "",
+          "name_ja": "",
+          "name_en": "",
+          "workbench": "",
+          "materials": []
+        }
+      ],
+      "drop_rates_pct": {
+        "loot_small": 0.04,
+        "loot_medium": 0.16,
+        "loot_large": 0.24,
+        "crafted_small": 0.08,
+        "crafted_medium": 0.24,
+        "crafted_large": 0.32
+      }
+    },
+    {
+      "formid": "0x00435857",
+      "editor_id": "Recipe_Workshop_WallDecor_Taxidermy_MountedDeerHead",
+      "record_type": "BOOK",
+      "reward_kind_ja": "設計図",
+      "pool_ja": "剥製レア（Taxidermy）",
+      "pool_en": "Taxidermy Rare",
+      "name_ja": "設計図：鹿の頭部の剥製",
+      "name_en": "Plan: Mounted Deer Head",
+      "tradeable": true,
+      "tradeable_ja": "可能",
+      "item_name_ja": "鹿の頭部の剥製",
+      "item_name_en": "Mounted Deer Head",
+      "item_type_ja": "C.A.M.P.壁装飾",
+      "materials_summary": "—",
+      "crafted_items": [
+        {
+          "formid": "0x00000000",
+          "type": "",
+          "type_ja": "",
+          "name_ja": "",
+          "name_en": "",
+          "workbench": "",
+          "materials": []
+        }
+      ],
+      "drop_rates_pct": {
+        "loot_small": 0.04,
+        "loot_medium": 0.16,
+        "loot_large": 0.24,
+        "crafted_small": 0.08,
+        "crafted_medium": 0.24,
+        "crafted_large": 0.32
+      }
+    },
+    {
+      "formid": "0x007B2443",
+      "editor_id": "PlayerTitle_Recipe_Prefix_Festive",
+      "record_type": "BOOK",
+      "reward_kind_ja": "設計図",
+      "pool_ja": "プレイヤー称号（Title）",
+      "pool_en": "Player Title",
+      "name_ja": "プレイヤーの称号：祝祭の",
+      "name_en": "Player Title: Festive",
+      "tradeable": true,
+      "tradeable_ja": "可能",
+      "item_name_ja": "プレイヤーの称号：祝祭の",
+      "item_name_en": "Player Title: Festive",
+      "item_type_ja": "C.A.M.P.装飾・設備",
+      "materials_summary": "—",
+      "crafted_items": [
+        {
+          "formid": "0x00000000",
+          "type": "",
+          "type_ja": "",
+          "name_ja": "",
+          "name_en": "",
+          "workbench": "",
+          "materials": []
+        }
+      ],
+      "drop_rates_pct": {
+        "loot_small": 0.0,
+        "loot_medium": 0.0,
+        "loot_large": 0.0,
+        "crafted_small": 5.0,
+        "crafted_medium": 10.0,
+        "crafted_large": 25.0
+      }
+    }
+  ]
+}

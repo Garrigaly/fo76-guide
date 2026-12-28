@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fallout 76 ホリデースコーチ全95種 報酬チェックリスト｜ガリガリ博士ラボ</title>
+  <meta name="description" content="Fallout 76 ホリデースコーチ（Holiday Scorched）の全95種レア報酬・設計図・現品・称号をスマホで片手チェック＆即検索できる無料チェックリスト。所持状況はブラウザに自動保存！" />
+  <style>
+    :root {
+      --bg: #0b120e;
+      --panel: #121e17;
+      --panel-2: #18281f;
+      --border: #284635;
+      --green: #5cff8a;
+      --green-dim: #2ca852;
+      --gold: #ffe159;
+      --red: #ff6b6b;
+      --blue: #60a5fa;
+      --purple: #c084fc;
+      --text: #eef6f0;
+      --muted: #9ab5a3;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-tap-highlight-color: transparent;
+    }
+    /* 共通ナビゲーション */
+    .site-nav {
+      background: #070d09;
+      border-bottom: 1px solid var(--border);
+      padding: 8px 12px;
+    }
+    .site-nav-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .site-nav-inner::-webkit-scrollbar { display: none; }
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      background: var(--panel);
+      transition: background 0.15s, color 0.15s;
+    }
+    .nav-link:hover { color: var(--text); border-color: var(--green-dim); }
+    .nav-link.active {
+      background: var(--green);
+      color: #06180c;
+      border-color: var(--green);
+    }
+
+    header {
+      background: linear-gradient(180deg, #102418 0%, #0b120e 100%);
+      border-bottom: 2px solid var(--green-dim);
+      padding: 18px 14px 14px;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0 0 6px;
+      font-size: clamp(1.18rem, 4.2vw, 1.75rem);
+      color: var(--green);
+      letter-spacing: 0.02em;
+    }
+    header .period {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--gold);
+      font-weight: 700;
+    }
+    header .sub {
+      margin: 4px 0 0;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 12px;
+    }
+
+    /* 進捗バーカード */
+    .progress-box {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin: 12px 0;
+    }
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .progress-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .progress-num {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--gold);
+    }
+    .bar-track {
+      width: 100%;
+      height: 10px;
+      background: #08100b;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--green-dim), var(--green));
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+    .pool-mini {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+      margin-top: 8px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .pool-mini b { color: var(--text); }
+
+    /* 折りたたみ確率表 */
+    details.rates-box {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin: 0 0 12px;
+      overflow: hidden;
+    }
+    details.rates-box summary {
+      padding: 11px 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--green);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    details.rates-box summary::-webkit-details-marker { display: none; }
+    details.rates-box summary::after {
+      content: "▼ 開く";
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+    details.rates-box[open] summary::after { content: "▲ 閉じる"; }
+    .rates-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 8px;
+      padding: 0 12px 12px;
+    }
+    .rate-card {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 0.8rem;
+    }
+    .rate-card .r-name { font-weight: 700; color: var(--text); margin-bottom: 3px; }
+    .rate-card .r-pct { color: var(--gold); font-weight: 800; font-size: 0.92rem; }
+    .rate-card .r-sub { color: var(--muted); font-size: 0.74rem; margin-top: 2px; }
+
+    /* スティッキー検索＆フィルタ */
+    .sticky-bar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(11, 18, 14, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 12px;
+    }
+    .search-wrap {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    #searchInput {
+      flex: 1;
+      min-width: 0;
+      padding: 11px 13px;
+      font-size: 1rem;
+      border-radius: 10px;
+      border: 2px solid var(--green-dim);
+      background: #08100b;
+      color: var(--text);
+      outline: none;
+    }
+    #searchInput:focus {
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(92, 255, 138, 0.18);
+    }
+    #clearBtn {
+      padding: 10px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .chip-row {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+    .chip-row::-webkit-scrollbar { display: none; }
+    .chip {
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .chip.active {
+      background: var(--green);
+      color: #06180c;
+      border-color: var(--green);
+    }
+    .chip.owned-chip.active {
+      background: var(--gold);
+      color: #1a1400;
+      border-color: var(--gold);
+    }
+    .status-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 7px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* 報酬カードリスト */
+    .card-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 9px;
+      margin: 12px 0 24px;
+    }
+    @media (min-width: 720px) {
+      .card-list {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    .item-card {
+      display: flex;
+      gap: 11px;
+      align-items: flex-start;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, opacity 0.15s;
+      user-select: none;
+    }
+    .item-card:active { transform: scale(0.99); }
+    .item-card.owned {
+      background: #0d1610;
+      border-color: #1d3326;
+      opacity: 0.62;
+    }
+    .check-btn {
+      flex: 0 0 32px;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 2px solid var(--green-dim);
+      background: #08100b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: #06180c;
+      margin-top: 2px;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .item-card.owned .check-btn {
+      background: var(--green);
+      border-color: var(--green);
+    }
+    .card-body {
+      flex: 1;
+      min-width: 0;
+    }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 5px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .b-chase { background: rgba(255, 225, 89, 0.18); color: var(--gold); border: 1px solid rgba(255, 225, 89, 0.45); }
+    .b-std { background: rgba(96, 165, 250, 0.16); color: var(--blue); border: 1px solid rgba(96, 165, 250, 0.4); }
+    .b-tax { background: rgba(192, 132, 252, 0.16); color: var(--purple); border: 1px solid rgba(192, 132, 252, 0.4); }
+    .b-title { background: rgba(92, 255, 138, 0.16); color: var(--green); border: 1px solid rgba(92, 255, 138, 0.4); }
+    .b-kind { background: var(--panel-2); color: var(--muted); border: 1px solid var(--border); }
+    .b-ng { background: rgba(255, 107, 107, 0.16); color: var(--red); border: 1px solid rgba(255, 107, 107, 0.4); }
+
+    .item-name {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text);
+      word-break: break-word;
+    }
+    .item-card.owned .item-name {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+    .item-en {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 2px;
+      word-break: break-word;
+    }
+    .item-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+      margin-top: 6px;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+    .item-meta b { color: var(--text); }
+    .rate-hi { color: var(--gold) !important; }
+
+    /* 攻略ガイド欄 */
+    .guide-box {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin: 20px 0;
+      font-size: 0.86rem;
+    }
+    .guide-box h2 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+      color: var(--green);
+    }
+    .guide-box ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+    }
+    .guide-box li { margin-bottom: 6px; }
+    .guide-box b { color: var(--text); }
+
+    .tools-footer {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin: 14px 0 24px;
+    }
+    .danger-btn {
+      padding: 9px 14px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 107, 107, 0.45);
+      background: rgba(255, 107, 107, 0.1);
+      color: var(--red);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 18px 14px 32px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .empty-msg {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+  </style>
+</head>
+<body>
+  <nav class="site-nav" aria-label="ツール切替">
+    <div class="site-nav-inner">
+      <a class="nav-link" href="../">🏅 ポッサム試験クイズ (480問)</a>
+      <a class="nav-link active" href="./">🎄 ホリデースコーチ報酬 (95種)</a>
+    </div>
+  </nav>
+
+  <header>
+    <h1>🎄 ホリデースコーチ全95種 報酬チェックリスト</h1>
+    <p class="period" id="periodLine">開催期間（日本時間）：2026年12月16日(水) 02:00 〜 12月29日(火) 23:00頃（メンテ開始前）</p>
+    <p class="sub">タップで所持チェック（スマホ自動保存）｜Fallout 76 現行Live公式データ準拠</p>
+  </header>
+
+  <div class="container">
+    <section class="progress-box">
+      <div class="progress-top">
+        <span class="progress-title">📊 コンプリート進捗</span>
+        <span class="progress-num" id="progressText">0 / 95 (0%)</span>
+      </div>
+      <div class="bar-track"><div class="bar-fill" id="progressBar"></div></div>
+      <div class="pool-mini" id="poolMini"></div>
+    </section>
+
+    <details class="rates-box">
+      <summary>📦 ホリデーギフト別 レア報酬排出確率（6種比較）</summary>
+      <div class="rates-grid" id="ratesGrid"></div>
+    </details>
+  </div>
+
+  <div class="sticky-bar">
+    <div class="container" style="padding:0;">
+      <div class="search-wrap">
+        <input type="search" id="searchInput" placeholder="🔍 設計図名・英語名・種別で即検索..." autocomplete="off" />
+        <button id="clearBtn" type="button">クリア</button>
+      </div>
+      <div class="chip-row" id="poolChips">
+        <button class="chip active" data-pool="">すべて</button>
+        <button class="chip" data-pool="目玉レア（Chase）">⭐ 目玉レア</button>
+        <button class="chip" data-pool="通常レア（Standard）">🔵 通常レア</button>
+        <button class="chip" data-pool="剥製レア（Taxidermy）">🟣 剥製レア</button>
+        <button class="chip" data-pool="プレイヤー称号（Title）">🏷️ 称号</button>
+      </div>
+      <div class="chip-row" id="ownedChips">
+        <button class="chip owned-chip active" data-owned="">所持：すべて</button>
+        <button class="chip owned-chip" data-owned="unowned">未所持のみ</button>
+        <button class="chip owned-chip" data-owned="owned">所持済みのみ</button>
+      </div>
+      <div class="status-line">
+        <span id="countInfo">読み込み中...</span>
+        <span>※カードをタップでチェック切替</span>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <div class="card-list" id="cardList"></div>
+
+    <section class="guide-box">
+      <h2>💡 ガリガリ博士のホリデーギフト開封ポイント</h2>
+      <ul>
+        <li><b>手作りホリデーギフト（クラフト）が圧倒的に高確率</b>：駅ベンダー等で「ラッピングペーパー」を購入して細工師の作業台で作成すると、ドロップ品よりレア排出率が大幅にアップします（特に「普通サイズ」はキャップ効率抜群）。</li>
+        <li><b>プレイヤー称号は手作りギフト限定</b>：称号枠はドロップ品のギフトからは出ず、クラフトした手作りギフト（小5% / 中10% / 大25%）からのみ独立抽選されます。</li>
+        <li><b>イベント終了時刻に注意</b>：日本時間 <b>12月29日(火) 23:00頃（メンテナンス開始前）</b> までにホリデースコーチ狩りやラッピングペーパー購入を済ませておくのがおすすめです。</li>
+      </ul>
+    </section>
+
+    <div class="tools-footer">
+      <button class="danger-btn" id="resetOwnedBtn" type="button">🗑️ 所持チェックをすべてリセット</button>
+    </div>
+  </main>
+
+  <footer>
+    ガリガリ博士ラボ（Fallout 76 無料攻略ツール）｜現行Live公式ゲームデータ準拠・完全無料公開
+  </footer>
+
+  <script>
+    const STORAGE_KEY = "fo76_holiday_scorched_owned_v1";
+    let DATA = null;
+    let ownedSet = new Set();
+    let activePool = "";
+    let activeOwned = "";
+
+    function loadOwned() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) ownedSet = new Set(JSON.parse(raw));
+      } catch (e) {
+        ownedSet = new Set();
+      }
+    }
+    function saveOwned() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify([...ownedSet]));
+      } catch (e) {}
+    }
+
+    function esc(s) {
+      return String(s || "").replace(/[&<>"']/g, c => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[c]));
+    }
+
+    function poolBadge(pool) {
+      if (pool.includes("目玉")) return '<span class="badge b-chase">目玉レア</span>';
+      if (pool.includes("通常")) return '<span class="badge b-std">通常レア</span>';
+      if (pool.includes("剥製")) return '<span class="badge b-tax">剥製レア</span>';
+      return '<span class="badge b-title">称号</span>';
+    }
+
+    function renderProgress() {
+      const rewards = DATA.rewards;
+      const total = rewards.length;
+      const ownedCount = rewards.filter(r => ownedSet.has(r.formid)).length;
+      const pct = total ? Math.round((ownedCount / total) * 100) : 0;
+
+      document.getElementById("progressText").textContent = `${ownedCount} / ${total} (${pct}%)`;
+      document.getElementById("progressBar").style.width = `${pct}%`;
+
+      const pools = [
+        { key: "目玉レア（Chase）", label: "⭐目玉" },
+        { key: "通常レア（Standard）", label: "🔵通常" },
+        { key: "剥製レア（Taxidermy）", label: "🟣剥製" },
+        { key: "プレイヤー称号（Title）", label: "🏷️称号" }
+      ];
+      document.getElementById("poolMini").innerHTML = pools.map(p => {
+        const list = rewards.filter(r => r.pool_ja === p.key);
+        const got = list.filter(r => ownedSet.has(r.formid)).length;
+        return `<span>${p.label} <b>${got}/${list.length}</b></span>`;
+      }).join("");
+    }
+
+    function renderRates() {
+      document.getElementById("ratesGrid").innerHTML = DATA.gift_tiers.map(t => {
+        const titleTxt = t.title_total_pct > 0 ? ` / 称号 ${t.title_total_pct.toFixed(0)}%` : "";
+        return `
+          <div class="rate-card">
+            <div class="r-name">${esc(t.name_ja)}</div>
+            <div class="r-pct">レア枠 ${t.rare_total_pct.toFixed(0)}%${titleTxt}</div>
+            <div class="r-sub">目玉 ${t.pool_breakdown_pct["目玉レア（Chase）"]}% / 通常 ${t.pool_breakdown_pct["通常レア（Standard）"]}% / 剥製 ${t.pool_breakdown_pct["剥製レア（Taxidermy）"]}%</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderList() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const filtered = DATA.rewards.filter(r => {
+        if (activePool && r.pool_ja !== activePool) return false;
+        const isOwned = ownedSet.has(r.formid);
+        if (activeOwned === "owned" && !isOwned) return false;
+        if (activeOwned === "unowned" && isOwned) return false;
+        if (q) {
+          const hay = [
+            r.name_ja, r.name_en, r.item_name_ja, r.item_name_en,
+            r.item_type_ja, r.materials_summary, r.reward_kind_ja
+          ].join(" ").toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById("countInfo").textContent = `表示中：${filtered.length} / ${DATA.rewards.length} 件`;
+
+      const listEl = document.getElementById("cardList");
+      if (!filtered.length) {
+        listEl.innerHTML = '<div class="empty-msg">条件に一致する報酬が見つかりませんでした。</div>';
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(r => {
+        const isOwned = ownedSet.has(r.formid);
+        const dropL = r.drop_rates_pct.loot_large > 0 ? `${r.drop_rates_pct.loot_large.toFixed(2)}%` : "—";
+        const craftL = r.drop_rates_pct.crafted_large > 0 ? `${r.drop_rates_pct.crafted_large.toFixed(2)}%` : "—";
+        const tradeBadge = r.tradeable ? "" : '<span class="badge b-ng">トレード不可</span>';
+        const mats = r.materials_summary && r.materials_summary !== "—" ? `<span>素材：<b>${esc(r.materials_summary)}</b></span>` : "";
+
+        return `
+          <article class="item-card${isOwned ? " owned" : ""}" data-fid="${esc(r.formid)}" role="button" tabindex="0" aria-pressed="${isOwned}">
+            <div class="check-btn" aria-hidden="true">${isOwned ? "✓" : ""}</div>
+            <div class="card-body">
+              <div class="badges">
+                ${poolBadge(r.pool_ja)}
+                <span class="badge b-kind">${esc(r.reward_kind_ja)}</span>
+                ${r.item_type_ja ? `<span class="badge b-kind">${esc(r.item_type_ja)}</span>` : ""}
+                ${tradeBadge}
+              </div>
+              <div class="item-name">${esc(r.name_ja)}</div>
+              <div class="item-en">${esc(r.name_en)}</div>
+              <div class="item-meta">
+                <span>ドロップ大：<b>${dropL}</b></span>
+                <span>クラフト大：<b class="rate-hi">${craftL}</b></span>
+                ${mats}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function toggleOwned(fid) {
+      if (ownedSet.has(fid)) ownedSet.delete(fid);
+      else ownedSet.add(fid);
+      saveOwned();
+      renderProgress();
+      renderList();
+    }
+
+    document.getElementById("cardList").addEventListener("click", e => {
+      const card = e.target.closest(".item-card");
+      if (!card) return;
+      toggleOwned(card.dataset.fid);
+    });
+    document.getElementById("cardList").addEventListener("keydown", e => {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      const card = e.target.closest(".item-card");
+      if (!card) return;
+      e.preventDefault();
+      toggleOwned(card.dataset.fid);
+    });
+
+    document.getElementById("searchInput").addEventListener("input", renderList);
+    document.getElementById("clearBtn").addEventListener("click", () => {
+      document.getElementById("searchInput").value = "";
+      renderList();
+    });
+
+    document.getElementById("poolChips").addEventListener("click", e => {
+      const btn = e.target.closest(".chip");
+      if (!btn) return;
+      activePool = btn.dataset.pool;
+      document.querySelectorAll("#poolChips .chip").forEach(b => b.classList.toggle("active", b === btn));
+      renderList();
+    });
+
+    document.getElementById("ownedChips").addEventListener("click", e => {
+      const btn = e.target.closest(".chip");
+      if (!btn) return;
+      activeOwned = btn.dataset.owned;
+      document.querySelectorAll("#ownedChips .chip").forEach(b => b.classList.toggle("active", b === btn));
+      renderList();
+    });
+
+    document.getElementById("resetOwnedBtn").addEventListener("click", () => {
+      if (!confirm("所持チェックをすべてリセットしますか？")) return;
+      ownedSet.clear();
+      saveOwned();
+      renderProgress();
+      renderList();
+    });
+
+    async function init() {
+      loadOwned();
+      try {
+        const res = await fetch("./rewards.json");
+        DATA = await res.json();
+        document.getElementById("periodLine").textContent = `開催期間（日本時間）：${DATA.meta.event_period_jst}`;
+        renderRates();
+        renderProgress();
+        renderList();
+      } catch (err) {
+        document.getElementById("countInfo").textContent = "データの読み込みに失敗しました。";
+      }
+    }
+    init();
+  </script>
+</body>
+</html>
