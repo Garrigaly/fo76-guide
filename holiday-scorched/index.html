@@ -519,6 +519,26 @@
       justify-content: center;
       gap: 8px;
     }
+    .video-modal-box {
+      max-width: 640px;
+    }
+    .video-embed-wrap {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%;
+      background: #000;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+    .video-embed-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
   </style>
 </head>
 <body>
@@ -605,8 +625,22 @@
       <div class="modal-en" id="modalEn"></div>
       <div class="modal-credit">画像出典：Bethesda公式（Fallout 76ゲーム内公式アセット）</div>
       <div class="modal-actions">
-        <a class="video-link-btn" id="modalVideoBtn" href="#" target="_blank" rel="noopener noreferrer" style="display:none; padding: 9px 16px; font-size: 0.84rem;">▶ 動画で見る</a>
+        <button class="video-link-btn" id="modalVideoBtn" type="button" style="display:none; padding: 9px 16px; font-size: 0.84rem; cursor: pointer;">▶ 動画で見る</button>
         <button class="modal-close" id="modalCloseBtn" type="button">閉じる</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="videoModal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-box video-modal-box">
+      <div class="video-embed-wrap">
+        <iframe id="videoFrame" src="" title="YouTube動画プレーヤー" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <div class="modal-title" id="videoModalTitle"></div>
+      <div class="modal-en" id="videoModalSub"></div>
+      <div class="modal-actions">
+        <a class="video-link-btn" id="videoExtLink" href="#" target="_blank" rel="noopener noreferrer" style="padding: 9px 14px; font-size: 0.82rem;">YouTubeで開く ↗</a>
+        <button class="modal-close" id="videoModalCloseBtn" type="button">閉じる</button>
       </div>
     </div>
   </div>
@@ -718,7 +752,7 @@
           : "";
         const vid = videoMap[r.formid];
         const videoBtn = vid
-          ? `<div class="video-link-wrap"><a class="video-link-btn" href="${esc(vid.url)}" target="_blank" rel="noopener noreferrer">▶ 動画で見る（${esc(vid.time)}〜）</a></div>`
+          ? `<div class="video-link-wrap"><button type="button" class="video-link-btn" data-video-fid="${esc(r.formid)}" style="cursor:pointer;">▶ 動画で見る（${esc(vid.time)}〜）</button></div>`
           : "";
 
         return `
@@ -764,7 +798,7 @@
       const vidBtn = document.getElementById("modalVideoBtn");
       const vid = videoMap[fid];
       if (vid) {
-        vidBtn.href = vid.url;
+        vidBtn.dataset.videoFid = fid;
         vidBtn.textContent = `▶ 動画で見る（${vid.time}〜）`;
         vidBtn.style.display = "inline-flex";
       } else {
@@ -780,17 +814,59 @@
       modal.setAttribute("aria-hidden", "true");
     }
 
+    function parseYouTubeUrl(url) {
+      const m = String(url || "").match(/youtu\.be\/([A-Za-z0-9_-]+)(?:\?t=(\d+))?/);
+      if (m) return { id: m[1], start: m[2] || "0" };
+      const m2 = String(url || "").match(/[?&]v=([A-Za-z0-9_-]+)/);
+      const t2 = String(url || "").match(/[?&]t=(\d+)/);
+      return m2 ? { id: m2[1], start: t2 ? t2[1] : "0" } : null;
+    }
+
+    function openVideoModal(fid) {
+      const r = DATA.rewards.find(x => x.formid === fid);
+      const vid = videoMap[fid];
+      if (!r || !vid) return;
+      const parsed = parseYouTubeUrl(vid.url);
+      if (!parsed) return;
+      closeModal();
+      const frame = document.getElementById("videoFrame");
+      frame.src = `https://www.youtube.com/embed/${parsed.id}?start=${parsed.start}&autoplay=1&rel=0`;
+      document.getElementById("videoModalTitle").textContent = r.name_ja;
+      document.getElementById("videoModalSub").textContent = `開始位置：${vid.time}〜`;
+      document.getElementById("videoExtLink").href = vid.url;
+      const vModal = document.getElementById("videoModal");
+      vModal.classList.add("open");
+      vModal.setAttribute("aria-hidden", "false");
+    }
+    function closeVideoModal() {
+      const vModal = document.getElementById("videoModal");
+      vModal.classList.remove("open");
+      vModal.setAttribute("aria-hidden", "true");
+      document.getElementById("videoFrame").src = "";
+    }
+
+    document.getElementById("modalVideoBtn").addEventListener("click", e => {
+      const fid = e.currentTarget.dataset.videoFid;
+      if (fid) openVideoModal(fid);
+    });
+    document.getElementById("videoModalCloseBtn").addEventListener("click", closeVideoModal);
+    document.getElementById("videoModal").addEventListener("click", e => {
+      if (e.target.id === "videoModal") closeVideoModal();
+    });
+
     document.getElementById("modalCloseBtn").addEventListener("click", closeModal);
     document.getElementById("imgModal").addEventListener("click", e => {
       if (e.target.id === "imgModal") closeModal();
     });
     document.addEventListener("keydown", e => {
-      if (e.key === "Escape") closeModal();
+      if (e.key === "Escape") { closeModal(); closeVideoModal(); }
     });
 
     document.getElementById("cardList").addEventListener("click", e => {
-      if (e.target.closest(".video-link-btn")) {
+      const vidBtn = e.target.closest(".video-link-btn");
+      if (vidBtn) {
         e.stopPropagation();
+        openVideoModal(vidBtn.dataset.videoFid);
         return;
       }
       const zoomBtn = e.target.closest(".thumb-btn");
