@@ -189,6 +189,37 @@
       color: var(--green);
       text-decoration: line-through;
     }
+    .perk-card-img {
+      width: 58px;
+      height: auto;
+      border-radius: 6px;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+    }
+    .sp-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 900;
+      padding: 1px 7px;
+      border-radius: 6px;
+      margin-right: 6px;
+      vertical-align: middle;
+      color: #0b101b;
+    }
+    .sp-L { background: #c084fc; }
+    .sp-P { background: #4ade80; }
+    .sp-A { background: #38bdf8; }
+    .sp-E { background: #fbbf24; }
+    h3.sp-head {
+      padding: 6px 10px;
+      border-radius: 8px;
+      border-left: 5px solid;
+      background: rgba(255, 255, 255, 0.04);
+    }
+    h3.sp-head-L { border-color: #c084fc; color: #d8b4fe; }
+    h3.sp-head-P { border-color: #4ade80; color: #86efac; }
+    h3.sp-head-A { border-color: #38bdf8; color: #7dd3fc; }
+    h3.sp-head-E { border-color: #fbbf24; color: #fde68a; }
     .item-desc {
       font-size: 12.5px;
       color: var(--muted);
@@ -352,33 +383,33 @@
     <section id="perks">
       <h2>④ 現行Live Perk組み替えチェックリスト</h2>
 
-      <h3>LCK（クリティカルの核）</h3>
+      <h3 class="sp-head sp-head-L"><span class="sp-badge sp-L">L</span>LCK（クリティカルの核）</h3>
       <ul class="check-list">
-        <li class="check-item"><input type="checkbox" data-id="p-l1"><div><span class="item-title">Critical Savvy ★3（絶対必須）</span><span class="item-desc">クリティカル発動時のゲージ消費を55%に軽減。</span></div></li>
-        <li class="check-item"><input type="checkbox" data-id="p-l2"><div><span class="item-title">Better Criticals</span><span class="item-desc">クリティカルダメージを大幅底上げ。</span></div></li>
-        <li class="check-item"><input type="checkbox" data-id="p-l3"><div><span class="item-title">Grim Reaper's Sprint</span><span class="item-desc">V.A.T.S.キル時のAP回復で連射を維持。</span></div></li>
-        <li class="check-item"><input type="checkbox" data-id="p-l4"><div><span class="item-title">Ricochet（1pt）</span><span class="item-desc">LCKスケールで遠距離攻撃を反射。</span></div></li>
+        <li class="check-item"><input type="checkbox" data-id="p-l1"><img class="perk-card-img" src="cards/p-l1.webp" alt="Critical Savvy" loading="lazy"><div><span class="item-title"><span class="sp-badge sp-L">L</span>Critical Savvy ★3（絶対必須）</span><span class="item-desc">クリティカル発動時のゲージ消費を55%に軽減。</span></div></li>
+        <li class="check-item"><input type="checkbox" data-id="p-l2"><img class="perk-card-img" src="cards/p-l2.webp" alt="Better Criticals" loading="lazy"><div><span class="item-title"><span class="sp-badge sp-L">L</span>Better Criticals</span><span class="item-desc">クリティカルダメージを大幅底上げ。</span></div></li>
+        <li class="check-item"><input type="checkbox" data-id="p-l3"><img class="perk-card-img" src="cards/p-l3.webp" alt="Grim Reaper's Sprint" loading="lazy"><div><span class="item-title"><span class="sp-badge sp-L">L</span>Grim Reaper's Sprint</span><span class="item-desc">V.A.T.S.キル時のAP回復で連射を維持。</span></div></li>
+        <li class="check-item"><input type="checkbox" data-id="p-l4"><img class="perk-card-img" src="cards/p-l4.webp" alt="Ricochet" loading="lazy"><div><span class="item-title"><span class="sp-badge sp-L">L</span>Ricochet（1pt）</span><span class="item-desc">LCKスケールで遠距離攻撃を反射。</span></div></li>
       </ul>
 
-      <h3>PER（命中・貫通・火力）</h3>
+      <h3 class="sp-head sp-head-P"><span class="sp-badge sp-P">P</span>PER（命中・貫通・火力）</h3>
       <ul class="check-list">
-        <li class="check-item"><input type="checkbox" data-id="p-p1"><div><span class="item-title">Concentrated Fire</span><span class="item-desc">頭（弱点）をV.A.T.S.ロックするために必須。</span></div></li>
-        <li class="check-item"><input type="checkbox" data-id="p-p2"><div><span class="item-title">Awareness（2pt）</span><span class="item-desc">PERスケールでV.A.T.S.命中率を底上げ。</span></div></li>
-        <li class="check-item"><input type="checkbox" data-id="p-p3"><div><span class="item-title">Tank Killer（1〜2pt）</span><span class="item-desc">全遠距離武器へ統合済（アーマー貫通 20% / 40%）。</span></div></li>
-        <li class="check-item"><input type="checkbox" data-id="p-p4"><div><span class="item-title">Number Cruncher（3pt・お好み）</span><span class="item-desc">武器の1APコストあたりダメージ+2%。</span></div></li>
+        <li class="check-item"><input type="checkbox" data-id="p-p1"><img class="perk-card-img" src="cards/p-p1.webp" alt="Concentrated Fire" loading="lazy"><div><span class="item-title"><span class="sp-badge sp-P">P</span>Concentrated Fire</span><span class="item-desc">頭（弱点）をV.A.T.S.ロックするために必須。</span></div></li>
+        <li class="check-item"><input type="checkbox" data-id="p-p2"><img class="perk-card-img" src="cards/p-p2.webp" alt="Awareness" loading="lazy"><div><span class="item-title"><span class="sp-badge sp-P">P</span>Awareness（2pt）</span><span class="item-desc">PERスケールでV.A.T.S.命中率を底上げ。</span></div></li>
+        <li class="check-item"><input type="checkbox" data-id="p-p3"><img class="perk-card-img" src="cards/p-p3.webp" alt="Tank Killer" loading="lazy"><div><span class="item-title"><span class="sp-badge sp-P">P</span>Tank Killer（1〜2pt）</span><span class="item-desc">全遠距離武器へ統合済（アーマー貫通 20% / 40%）。</span></div></li>
+        <li class="check-item"><input type="checkbox" data-id="p-p4"><img class="perk-card-img" src="cards/p-p4.webp" alt="Number Cruncher" loading="lazy"><div><span class="item-title"><span class="sp-badge sp-P">P</span>Number Cruncher（3pt・お好み）</span><span class="item-desc">武器の1APコストあたりダメージ+2%。</span></div></li>
       </ul>
 
-      <h3>AGI（AP維持 ＆ 連射火力）</h3>
+      <h3 class="sp-head sp-head-A"><span class="sp-badge sp-A">A</span>AGI（AP維持 ＆ 連射火力）</h3>
       <ul class="check-list">
-        <li class="check-item"><input type="checkbox" data-id="p-a1"><div><span class="item-title">Action Boy / Action Girl</span><span class="item-desc">AP回復速度を底上げ。</span></div></li>
-        <li class="check-item"><input type="checkbox" data-id="p-a2"><div><span class="item-title">Adrenaline（2pt）</span><span class="item-desc">連続キルごとに+10%（最大+100%）。</span></div></li>
-        <li class="check-item"><input type="checkbox" data-id="p-a3"><div><span class="item-title">Gunslinger / Guerrilla 系（オンスロート）</span><span class="item-desc">全遠距離対応のオンスロート体系で連射火力＆リロードUP。</span></div></li>
+        <li class="check-item"><input type="checkbox" data-id="p-a1"><img class="perk-card-img" src="cards/p-a1.webp" alt="Action Boy" loading="lazy"><div><span class="item-title"><span class="sp-badge sp-A">A</span>Action Boy / Action Girl</span><span class="item-desc">AP回復速度を底上げ。</span></div></li>
+        <li class="check-item"><input type="checkbox" data-id="p-a2"><img class="perk-card-img" src="cards/p-a2.webp" alt="Adrenaline" loading="lazy"><div><span class="item-title"><span class="sp-badge sp-A">A</span>Adrenaline（2pt）</span><span class="item-desc">連続キルごとに+10%（最大+100%）。</span></div></li>
+        <li class="check-item"><input type="checkbox" data-id="p-a3"><img class="perk-card-img" src="cards/p-a3.webp" alt="Gunslinger" loading="lazy"><div><span class="item-title"><span class="sp-badge sp-A">A</span>Gunslinger / Guerrilla 系（オンスロート）</span><span class="item-desc">全遠距離対応のオンスロート体系で連射火力＆リロードUP。</span></div></li>
       </ul>
 
-      <h3>END（変異固定 ＆ 最大AP底上げ）</h3>
+      <h3 class="sp-head sp-head-E"><span class="sp-badge sp-E">E</span>END（変異固定 ＆ 最大AP底上げ）</h3>
       <ul class="check-list">
-        <li class="check-item"><input type="checkbox" data-id="p-e1"><div><span class="item-title">Starched Genes（1pt）</span><span class="item-desc">LCK枠からEND 1ptへお引っ越し済！</span></div></li>
-        <li class="check-item"><input type="checkbox" data-id="p-e2"><div><span class="item-title">Thirst Quencher（1pt）</span><span class="item-desc">病気でない間、最大APを大幅底上げ。</span></div></li>
+        <li class="check-item"><input type="checkbox" data-id="p-e1"><img class="perk-card-img" src="cards/p-e1.webp" alt="Starched Genes" loading="lazy"><div><span class="item-title"><span class="sp-badge sp-E">E</span>Starched Genes（1pt）</span><span class="item-desc">LCK枠からEND 1ptへお引っ越し済！</span></div></li>
+        <li class="check-item"><input type="checkbox" data-id="p-e2"><img class="perk-card-img" src="cards/p-e2.webp" alt="Thirst Quencher" loading="lazy"><div><span class="item-title"><span class="sp-badge sp-E">E</span>Thirst Quencher（1pt）</span><span class="item-desc">病気でない間、最大APを大幅底上げ。</span></div></li>
       </ul>
     </section>
 
