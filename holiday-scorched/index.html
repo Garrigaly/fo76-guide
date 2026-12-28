@@ -423,6 +423,79 @@
       color: var(--muted);
       font-size: 0.92rem;
     }
+    /* サムネイル＆拡大モーダル */
+    .thumb-btn {
+      flex: 0 0 66px;
+      width: 66px;
+      height: 66px;
+      padding: 3px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: radial-gradient(circle, #1d3226 0%, #0a120d 100%);
+      cursor: zoom-in;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      transition: border-color 0.15s, transform 0.15s;
+    }
+    .thumb-btn:hover { border-color: var(--green); transform: scale(1.04); }
+    .thumb-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(5, 10, 7, 0.86);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      width: 100%;
+      max-width: 420px;
+      background: var(--panel);
+      border: 2px solid var(--green-dim);
+      border-radius: 16px;
+      padding: 18px 16px 16px;
+      text-align: center;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.65);
+    }
+    .modal-img-wrap {
+      background: radial-gradient(circle, #1f3629 0%, #09110c 100%);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .modal-img-wrap img {
+      width: 100%;
+      max-width: 320px;
+      max-height: 320px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto;
+    }
+    .modal-title { font-size: 1rem; font-weight: 800; color: var(--text); margin-bottom: 3px; }
+    .modal-en { font-size: 0.78rem; color: var(--muted); margin-bottom: 8px; }
+    .modal-credit { font-size: 0.72rem; color: var(--muted); margin-bottom: 12px; }
+    .modal-close {
+      padding: 9px 24px;
+      border-radius: 999px;
+      border: 1px solid var(--green-dim);
+      background: var(--panel-2);
+      color: var(--green);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
   </style>
 </head>
 <body>
@@ -498,12 +571,24 @@
   </main>
 
   <footer>
-    ガリガリ博士ラボ（Fallout 76 無料攻略ツール）｜現行Live公式ゲームデータ準拠・完全無料公開
+    ガリガリ博士ラボ（Fallout 76 無料攻略ツール）｜現行Live公式ゲームデータ準拠・完全無料公開<br />
+    画像出典：Bethesda公式（Fallout 76ゲーム内公式アセット）
   </footer>
+
+  <div class="modal-backdrop" id="imgModal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-box">
+      <div class="modal-img-wrap"><img id="modalImg" src="" alt="" /></div>
+      <div class="modal-title" id="modalTitle"></div>
+      <div class="modal-en" id="modalEn"></div>
+      <div class="modal-credit">画像出典：Bethesda公式（Fallout 76ゲーム内公式アセット）</div>
+      <button class="modal-close" id="modalCloseBtn" type="button">閉じる</button>
+    </div>
+  </div>
 
   <script>
     const STORAGE_KEY = "fo76_holiday_scorched_owned_v1";
     let DATA = null;
+    let availableImages = new Set();
     let ownedSet = new Set();
     let activePool = "";
     let activeOwned = "";
@@ -601,6 +686,9 @@
         const craftL = r.drop_rates_pct.crafted_large > 0 ? `${r.drop_rates_pct.crafted_large.toFixed(2)}%` : "—";
         const tradeBadge = r.tradeable ? "" : '<span class="badge b-ng">トレード不可</span>';
         const mats = r.materials_summary && r.materials_summary !== "—" ? `<span>素材：<b>${esc(r.materials_summary)}</b></span>` : "";
+        const thumb = availableImages.has(r.formid)
+          ? `<button type="button" class="thumb-btn" data-zoom="${esc(r.formid)}" aria-label="${esc(r.name_ja)}の画像を拡大"><img src="./images/${esc(r.formid)}.webp" alt="${esc(r.name_ja)}" loading="lazy" /></button>`
+          : "";
 
         return `
           <article class="item-card${isOwned ? " owned" : ""}" data-fid="${esc(r.formid)}" role="button" tabindex="0" aria-pressed="${isOwned}">
@@ -620,6 +708,7 @@
                 ${mats}
               </div>
             </div>
+            ${thumb}
           </article>
         `;
       }).join("");
@@ -633,7 +722,38 @@
       renderList();
     }
 
+    function openModal(fid) {
+      const r = DATA.rewards.find(x => x.formid === fid);
+      if (!r) return;
+      document.getElementById("modalImg").src = `./images/${fid}.webp`;
+      document.getElementById("modalImg").alt = r.name_ja;
+      document.getElementById("modalTitle").textContent = r.name_ja;
+      document.getElementById("modalEn").textContent = r.name_en;
+      const modal = document.getElementById("imgModal");
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden", "false");
+    }
+    function closeModal() {
+      const modal = document.getElementById("imgModal");
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+    }
+
+    document.getElementById("modalCloseBtn").addEventListener("click", closeModal);
+    document.getElementById("imgModal").addEventListener("click", e => {
+      if (e.target.id === "imgModal") closeModal();
+    });
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") closeModal();
+    });
+
     document.getElementById("cardList").addEventListener("click", e => {
+      const zoomBtn = e.target.closest(".thumb-btn");
+      if (zoomBtn) {
+        e.stopPropagation();
+        openModal(zoomBtn.dataset.zoom);
+        return;
+      }
       const card = e.target.closest(".item-card");
       if (!card) return;
       toggleOwned(card.dataset.fid);
@@ -679,8 +799,15 @@
     async function init() {
       loadOwned();
       try {
-        const res = await fetch("./rewards.json");
+        const [res, imgRes] = await Promise.all([
+          fetch("./rewards.json"),
+          fetch("./images.json").catch(() => null)
+        ]);
         DATA = await res.json();
+        if (imgRes && imgRes.ok) {
+          const imgData = await imgRes.json();
+          availableImages = new Set(imgData.available || []);
+        }
         document.getElementById("periodLine").textContent = `開催期間（日本時間）：${DATA.meta.event_period_jst}`;
         renderRates();
         renderProgress();
