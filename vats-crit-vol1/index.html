@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>V.A.T.S. 2発1クリ連発 完全構成カンペ｜ガリガリ博士 Fallout 76 攻略</title>
+  <style>
+    :root {
+      --bg: #0d131f;
+      --card: #151f31;
+      --card-border: #2a3c5e;
+      --accent: #f5b92d;
+      --accent-soft: rgba(245, 185, 45, 0.14);
+      --cyan: #58c4ff;
+      --green: #4ade80;
+      --text: #eef3fb;
+      --muted: #9eb0cc;
+      --danger: #f87171;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 64px;
+    }
+    header {
+      background: linear-gradient(135deg, #16243d 0%, #0d131f 100%);
+      border-bottom: 2px solid var(--accent);
+      padding: 18px 16px 14px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--accent);
+      color: #111827;
+      font-weight: 800;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 19px;
+      line-height: 1.35;
+      color: #fff;
+    }
+    .sub {
+      margin: 4px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    nav {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 10px 14px;
+      background: #111929;
+      border-bottom: 1px solid var(--card-border);
+      scrollbar-width: none;
+    }
+    nav::-webkit-scrollbar { display: none; }
+    nav a {
+      flex: 0 0 auto;
+      text-decoration: none;
+      color: var(--text);
+      background: #1c2942;
+      border: 1px solid #30456c;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    nav a:active, nav a:hover {
+      background: var(--accent);
+      color: #111827;
+      border-color: var(--accent);
+    }
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+    section {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 16px 14px;
+      margin-bottom: 16px;
+    }
+    h2 {
+      margin: 0 0 10px;
+      font-size: 17px;
+      color: var(--accent);
+      border-left: 4px solid var(--accent);
+      padding-left: 10px;
+      line-height: 1.35;
+    }
+    h3 {
+      margin: 14px 0 8px;
+      font-size: 14px;
+      color: var(--cyan);
+    }
+    p {
+      margin: 0 0 10px;
+      font-size: 13.5px;
+      color: var(--text);
+    }
+    .note {
+      background: var(--accent-soft);
+      border: 1px solid rgba(245, 185, 45, 0.45);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      margin-top: 10px;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 8px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      border: 1px solid #2b3d61;
+      padding: 8px 6px;
+      text-align: center;
+    }
+    th {
+      background: #1d2c48;
+      color: var(--accent);
+      font-weight: 800;
+    }
+    tr:nth-child(even) td {
+      background: rgba(255, 255, 255, 0.02);
+    }
+    .rec {
+      color: var(--accent);
+      font-weight: 800;
+    }
+    .ng {
+      color: var(--danger);
+      font-weight: 700;
+    }
+    .check-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: #101828;
+      border: 1px solid #263759;
+      border-radius: 10px;
+      padding: 10px 12px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .check-item.done {
+      background: rgba(74, 222, 128, 0.08);
+      border-color: rgba(74, 222, 128, 0.45);
+    }
+    .check-item input {
+      margin-top: 3px;
+      width: 18px;
+      height: 18px;
+      accent-color: var(--green);
+      flex-shrink: 0;
+    }
+    .item-title {
+      font-weight: 800;
+      font-size: 14px;
+      color: #fff;
+      display: block;
+    }
+    .check-item.done .item-title {
+      color: var(--green);
+      text-decoration: line-through;
+    }
+    .item-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+      display: block;
+      margin-top: 2px;
+    }
+    .preset-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    .preset-card {
+      background: #101828;
+      border: 1px solid #2e436b;
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .preset-card strong {
+      color: var(--accent);
+      font-size: 14px;
+    }
+    .progress-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #101828;
+      border: 1px solid #2c4066;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      font-size: 13px;
+    }
+    .reset-btn {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid #3c527a;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 20px;
+      padding: 0 14px;
+    }
+    footer a {
+      color: var(--cyan);
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <span class="badge">昔の記憶を更新せよ Vol.1 公式カンペ</span>
+    <h1>V.A.T.S. 2発1クリ連発 完全構成まとめ</h1>
+    <p class="sub">Fallout 76 現行Live仕様（2026年12月版）｜チェックはスマホに自動保存されます</p>
+  </header>
+
+  <nav>
+    <a href="#table">① 必要LCK早見表</a>
+    <a href="#preset">② おすすめ2型</a>
+    <a href="#gear">③ 防具・武器</a>
+    <a href="#perks">④ Perk組み替え</a>
+    <a href="#tips">⑤ 博士の実体験</a>
+  </nav>
+
+  <main>
+    <div class="progress-bar">
+      <span>組み替えチェック進捗：<strong id="prog-text" style="color:var(--green);">0 / 0</strong></span>
+      <button class="reset-btn" id="reset-btn" type="button">チェックをリセット</button>
+    </div>
+
+    <section id="table">
+      <h2>① 2発1クリ 必要LCK早見表</h2>
+      <p>前提：LCK Perk <strong>Critical Savvy ★3</strong>（消費55%）。現行仕様はLCK 100でも上限45で頭打ちになるため、<strong>リミットブレイク</strong>または<strong>ラッキーヒット</strong>との組み合わせが必須です。</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>リミットブレイク<br>（防具★4）</th>
+              <th>ラッキーヒット<br>なし</th>
+              <th>ラッキーヒット<br>あり（武器★3）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>5部位</strong>（消費27.5%）</td>
+              <td class="rec">★LCK 16</td>
+              <td>LCK 3</td>
+            </tr>
+            <tr>
+              <td><strong>4部位</strong></td>
+              <td class="rec">★LCK 25</td>
+              <td>LCK 5</td>
+            </tr>
+            <tr>
+              <td><strong>3部位</strong></td>
+              <td>LCK 37</td>
+              <td>LCK 11</td>
+            </tr>
+            <tr>
+              <td><strong>2部位</strong></td>
+              <td>LCK 55</td>
+              <td class="rec">★LCK 18</td>
+            </tr>
+            <tr>
+              <td><strong>1部位</strong></td>
+              <td>LCK 83</td>
+              <td class="rec">★LCK 28</td>
+            </tr>
+            <tr>
+              <td><strong>0部位（なし）</strong></td>
+              <td class="ng">不可（LCK100でも×）</td>
+              <td>LCK 40</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">
+        <strong>LCK底上げのコツ：</strong>アンダーアーマー新スタイルでも盛れます（<strong>レイダースタイル：LCK+5</strong> ／ <strong>Vaultスタイル：LCK+3</strong>）。
+      </div>
+    </section>
+
+    <section id="preset">
+      <h2>② そのまま真似できる！おすすめ実践セット</h2>
+      <div class="preset-grid">
+        <div class="preset-card">
+          <strong>【A型】まずはここから・手軽さ重視</strong>
+          <p style="margin:6px 0 0;">防具★4<strong>リミットブレイク 2部位</strong> ＋ 武器★3<strong>ラッキーヒット</strong> → <strong>LCK 18</strong> で2発1クリ達成！（1部位なら LCK 28）</p>
+        </div>
+        <div class="preset-card">
+          <strong>【B型】完成形・無限クリ連発</strong>
+          <p style="margin:6px 0 0;">防具★4<strong>リミットブレイク 5部位（LCK 16）</strong> ＋ 武器★3自由（AP消費減など） ＋ 武器★4<strong>コンダクター</strong> でAPも尽きずに無限連発！</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="gear">
+      <h2>③ 防具・武器レジェンダリー チェック</h2>
+
+      <h3>防具＆アンダーアーマー</h3>
+      <ul class="check-list">
+        <li class="check-item"><input type="checkbox" data-id="g-a1"><div><span class="item-title">防具★1：不屈の（低HP） / 暴食の・頑強な等</span><span class="item-desc">低HPでLCKを盛るなら『不屈の』。防御を固めたい部位に『頑強な』を混ぜるのも◎。</span></div></li>
+        <li class="check-item"><input type="checkbox" data-id="g-a2"><div><span class="item-title">防具★2：運（LCK+2） / パワード（AP回復）</span><span class="item-desc">目標LCKに足りない部位へ『運』、余裕があれば『パワード』。</span></div></li>
+        <li class="check-item"><input type="checkbox" data-id="g-a4"><div><span class="item-title">防具★4：リミットブレイク（必要部位数）</span><span class="item-desc">余った部位は『レンジャー』（遠距離+5%）やPAなら『リジュブネイター』等。</span></div></li>
+        <li class="check-item"><input type="checkbox" data-id="g-ua"><div><span class="item-title">アンダーアーマー：レイダースタイル（LCK+5）</span><span class="item-desc">または Vaultスタイル（INT+5 / LCK+3 / END+2）。</span></div></li>
+      </ul>
+
+      <h3>武器（フィクサー / ハンドメイド / レールライフル等）</h3>
+      <ul class="check-list">
+        <li class="check-item"><input type="checkbox" data-id="g-w1"><div><span class="item-title">武器★1：クアッド / 猛烈な / 血濡れの</span><span class="item-desc">リロードなしで連発するなら『クアッド』、オンスロート併用なら『猛烈な』。</span></div></li>
+        <li class="check-item"><input type="checkbox" data-id="g-w2"><div><span class="item-title">武器★2：発射速度 / クリティカルダメージ</span><span class="item-desc">連射の快適さ重視なら『発射速度』、一撃重視なら『クリティカルダメージ』。</span></div></li>
+        <li class="check-item"><input type="checkbox" data-id="g-w3"><div><span class="item-title">武器★3：ラッキーヒット（A型） / AP消費減（B型）</span><span class="item-desc">リミットブレイク少なめなら『ラッキーヒット（充填+15%）』が超便利。</span></div></li>
+        <li class="check-item"><input type="checkbox" data-id="g-w4"><div><span class="item-title">武器★4：コンダクター / ピンポインター</span><span class="item-desc">『コンダクター』はクリ時にHP&amp;AP回復で無限連発！火力重視なら『ピンポインター』。</span></div></li>
+      </ul>
+    </section>
+
+    <section id="perks">
+      <h2>④ 現行Live Perk組み替えチェックリスト</h2>
+
+      <h3>LCK（クリティカルの核）</h3>
+      <ul class="check-list">
+        <li class="check-item"><input type="checkbox" data-id="p-l1"><div><span class="item-title">Critical Savvy ★3（絶対必須）</span><span class="item-desc">クリティカル発動時のゲージ消費を55%に軽減。</span></div></li>
+        <li class="check-item"><input type="checkbox" data-id="p-l2"><div><span class="item-title">Better Criticals</span><span class="item-desc">クリティカルダメージを大幅底上げ。</span></div></li>
+        <li class="check-item"><input type="checkbox" data-id="p-l3"><div><span class="item-title">Grim Reaper's Sprint</span><span class="item-desc">V.A.T.S.キル時のAP回復で連射を維持。</span></div></li>
+        <li class="check-item"><input type="checkbox" data-id="p-l4"><div><span class="item-title">Ricochet（1pt）</span><span class="item-desc">LCKスケールで遠距離攻撃を反射。</span></div></li>
+      </ul>
+
+      <h3>PER（命中・貫通・火力）</h3>
+      <ul class="check-list">
+        <li class="check-item"><input type="checkbox" data-id="p-p1"><div><span class="item-title">Concentrated Fire</span><span class="item-desc">頭（弱点）をV.A.T.S.ロックするために必須。</span></div></li>
+        <li class="check-item"><input type="checkbox" data-id="p-p2"><div><span class="item-title">Awareness（2pt）</span><span class="item-desc">PERスケールでV.A.T.S.命中率を底上げ。</span></div></li>
+        <li class="check-item"><input type="checkbox" data-id="p-p3"><div><span class="item-title">Tank Killer（1〜2pt）</span><span class="item-desc">全遠距離武器へ統合済（アーマー貫通 20% / 40%）。</span></div></li>
+        <li class="check-item"><input type="checkbox" data-id="p-p4"><div><span class="item-title">Number Cruncher（3pt・お好み）</span><span class="item-desc">武器の1APコストあたりダメージ+2%。</span></div></li>
+      </ul>
+
+      <h3>AGI（AP維持 ＆ 連射火力）</h3>
+      <ul class="check-list">
+        <li class="check-item"><input type="checkbox" data-id="p-a1"><div><span class="item-title">Action Boy / Action Girl</span><span class="item-desc">AP回復速度を底上げ。</span></div></li>
+        <li class="check-item"><input type="checkbox" data-id="p-a2"><div><span class="item-title">Adrenaline（2pt）</span><span class="item-desc">連続キルごとに+10%（最大+100%）。</span></div></li>
+        <li class="check-item"><input type="checkbox" data-id="p-a3"><div><span class="item-title">Gunslinger / Guerrilla 系（オンスロート）</span><span class="item-desc">全遠距離対応のオンスロート体系で連射火力＆リロードUP。</span></div></li>
+      </ul>
+
+      <h3>END（変異固定 ＆ 最大AP底上げ）</h3>
+      <ul class="check-list">
+        <li class="check-item"><input type="checkbox" data-id="p-e1"><div><span class="item-title">Starched Genes（1pt）</span><span class="item-desc">LCK枠からEND 1ptへお引っ越し済！</span></div></li>
+        <li class="check-item"><input type="checkbox" data-id="p-e2"><div><span class="item-title">Thirst Quencher（1pt）</span><span class="item-desc">病気でない間、最大APを大幅底上げ。</span></div></li>
+      </ul>
+    </section>
+
+    <section id="tips">
+      <h2>⑤ ガリガリ博士の実体験メモ</h2>
+      <p>「リミットブレイクがまだ揃っていない…」という方もご安心ください！</p>
+      <p>博士自身も、<strong>リミットブレイクなし・不屈の必須Perkは1枚も外さず</strong>、Perk整理と武器に<strong>『ラッキーヒット』1個だけ</strong>で試したところ、普段使いが劇的に快適になりました。まずは今ある装備で快適さを体感するのが一番です！</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>制作：ガリガリ博士のFallout 76 攻略チャンネル</p>
+    <p><a href="../">← 攻略サイトトップへ戻る</a></p>
+  </footer>
+
+  <script>
+    const STORAGE_KEY = "fo76_vats_crit_vol1_checks_v1";
+    const boxes = Array.from(document.querySelectorAll('input[type="checkbox"][data-id]'));
+    const progText = document.getElementById("prog-text");
+    const resetBtn = document.getElementById("reset-btn");
+
+    function loadState() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); }
+      catch { return {}; }
+    }
+    function saveState(state) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+    }
+    function updateUI() {
+      let done = 0;
+      boxes.forEach(cb => {
+        const li = cb.closest(".check-item");
+        if (cb.checked) { done++; li.classList.add("done"); }
+        else { li.classList.remove("done"); }
+      });
+      progText.textContent = `${done} / ${boxes.length}`;
+    }
+
+    const state = loadState();
+    boxes.forEach(cb => {
+      cb.checked = !!state[cb.dataset.id];
+      cb.addEventListener("change", () => {
+        state[cb.dataset.id] = cb.checked;
+        saveState(state);
+        updateUI();
+      });
+      cb.closest(".check-item").addEventListener("click", (e) => {
+        if (e.target.tagName !== "INPUT") {
+          cb.checked = !cb.checked;
+          cb.dispatchEvent(new Event("change"));
+        }
+      });
+    });
+    resetBtn.addEventListener("click", () => {
+      if (!confirm("チェックをすべてリセットしますか？")) return;
+      boxes.forEach(cb => { cb.checked = false; state[cb.dataset.id] = false; });
+      saveState(state);
+      updateUI();
+    });
+    updateUI();
+  </script>
+</body>
+</html>
