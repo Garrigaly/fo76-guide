@@ -830,7 +830,7 @@
       if (!parsed) return;
       closeModal();
       const frame = document.getElementById("videoFrame");
-      frame.src = `https://www.youtube.com/embed/${parsed.id}?start=${parsed.start}&autoplay=1&rel=0`;
+      frame.src = `https://www.youtube.com/embed/${parsed.id}?start=${parsed.start}&autoplay=1&mute=1&playsinline=1&rel=0`;
       document.getElementById("videoModalTitle").textContent = r.name_ja;
       document.getElementById("videoModalSub").textContent = `開始位置：${vid.time}〜`;
       document.getElementById("videoExtLink").href = vid.url;
