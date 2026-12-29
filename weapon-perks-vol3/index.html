@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>武器Perk大刷新 完全構成カンペ｜ガリガリ博士 Fallout 76 攻略</title>
+  <style>
+    :root {
+      --bg: #0d131f;
+      --card: #151f31;
+      --card-border: #2a3c5e;
+      --accent: #f5b92d;
+      --accent-soft: rgba(245, 185, 45, 0.14);
+      --cyan: #58c4ff;
+      --green: #4ade80;
+      --text: #eef3fb;
+      --muted: #9eb0cc;
+      --danger: #f87171;
+      --yt: #e62117;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 64px;
+    }
+    header {
+      background: linear-gradient(135deg, #16243d 0%, #0d131f 100%);
+      border-bottom: 2px solid var(--accent);
+      padding: 14px 16px 12px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--accent);
+      color: #111827;
+      font-weight: 800;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .lang-btn {
+      background: #1c2942;
+      color: var(--cyan);
+      border: 1px solid var(--cyan);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    h1 { margin: 0; font-size: 18px; line-height: 1.35; color: #fff; }
+    .sub { margin: 4px 0 8px; font-size: 12px; color: var(--muted); }
+    .yt-top-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--yt);
+      color: #fff;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 8px;
+    }
+    nav {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 10px 14px;
+      background: #111929;
+      border-bottom: 1px solid var(--card-border);
+      scrollbar-width: none;
+    }
+    nav::-webkit-scrollbar { display: none; }
+    nav a {
+      flex: 0 0 auto;
+      text-decoration: none;
+      color: var(--text);
+      background: #1c2942;
+      border: 1px solid #30456c;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    nav a:hover { background: var(--accent); color: #111827; border-color: var(--accent); }
+    main { max-width: 760px; margin: 0 auto; padding: 14px; }
+    section {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 16px 14px;
+      margin-bottom: 16px;
+    }
+    h2 {
+      margin: 0 0 10px;
+      font-size: 16px;
+      color: var(--accent);
+      border-left: 4px solid var(--accent);
+      padding-left: 10px;
+    }
+    .preset-card {
+      background: #101829;
+      border: 1px solid #2b3f66;
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .preset-title {
+      font-weight: 800;
+      font-size: 14px;
+      color: var(--cyan);
+      margin-bottom: 6px;
+    }
+    .preset-card ul { margin: 0; padding-left: 18px; font-size: 13px; }
+    .preset-card li { margin-bottom: 4px; }
+    .warn {
+      background: rgba(248, 113, 113, 0.12);
+      border: 1px solid rgba(248, 113, 113, 0.45);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+      color: #fecaca;
+      margin-top: 8px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { border-bottom: 1px solid #263656; padding: 8px 6px; text-align: left; vertical-align: top; }
+    th { color: var(--cyan); font-weight: 800; font-size: 12px; }
+    .chk-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px;
+      border-radius: 10px;
+      background: #101829;
+      border: 1px solid #253657;
+      margin-bottom: 8px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .chk-item.done { opacity: 0.55; border-color: var(--green); }
+    .chk-item input { width: 18px; height: 18px; flex: 0 0 auto; accent-color: var(--green); }
+    .perk-thumb { width: 38px; height: 53px; object-fit: contain; flex: 0 0 auto; border-radius: 4px; }
+    .tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 4px;
+      margin-right: 4px;
+      color: #0b1120;
+    }
+    .tag-str { background: #fb923c; }
+    .tag-per { background: #4ade80; }
+    .tag-end { background: #facc15; }
+    .tag-cha { background: #f472b6; }
+    .tag-int { background: #38bdf8; }
+    .tag-agi { background: #c084fc; }
+    .tag-lck { background: #fde047; }
+    .rel-grid { display: grid; gap: 10px; }
+    .rel-card {
+      display: block;
+      text-decoration: none;
+      color: var(--text);
+      background: #101829;
+      border: 1px solid #2b3f66;
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .rel-card strong { display: block; font-size: 14px; color: var(--accent); margin-bottom: 2px; }
+    .rel-card span { font-size: 12px; color: var(--muted); }
+    footer { text-align: center; font-size: 12px; color: var(--muted); padding: 18px 12px; }
+    [data-lang="en"] { display: none; }
+    body.en [data-lang="ja"] { display: none; }
+    body.en [data-lang="en"] { display: inline; }
+    body.en ul[data-lang="en"], body.en div[data-lang="en"] { display: block; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-top">
+      <span class="badge">昔の記憶を更新せよ Vol.3</span>
+      <button class="lang-btn" onclick="toggleLang()">JP / EN</button>
+    </div>
+    <h1>
+      <span data-lang="ja">武器Perk大刷新 完全構成カンペ</span>
+      <span data-lang="en">Weapon Perks Overhaul Cheat Sheet</span>
+    </h1>
+    <p class="sub">
+      <span data-lang="ja">旧3枚積み終了・Bullet Storm・オンスロート・3大トラップ早見表</span>
+      <span data-lang="en">No More 3x Damage Cards · Bullet Storm · Onslaught · 3 Major Traps</span>
+    </p>
+    <a class="yt-top-btn" href="https://www.youtube.com/@garigarihakase" target="_blank" rel="noopener">
+      ▶ <span data-lang="ja">ガリガリ博士 YouTubeチャンネルへ戻る</span><span data-lang="en">Back to Dr. Garigari YouTube</span>
+    </a>
+  </header>
+
+  <nav>
+    <a href="#presets"><span data-lang="ja">① 3大実践セット</span><span data-lang="en">1. Top 3 Presets</span></a>
+    <a href="#traps"><span data-lang="ja">② 3大トラップ＆新主役</span><span data-lang="en">2. Traps &amp; New Meta</span></a>
+    <a href="#perks"><span data-lang="ja">③ 必須Perkチェック</span><span data-lang="en">3. Perk Checklist</span></a>
+    <a href="#series"><span data-lang="ja">④ シリーズ動画</span><span data-lang="en">4. Series Links</span></a>
+  </nav>
+
+  <main>
+    <section id="presets">
+      <h2>
+        <span data-lang="ja">① そのまま真似できる！3大実践セット</span>
+        <span data-lang="en">1. Ready-to-Use Top 3 Weapon Perk Presets</span>
+      </h2>
+
+      <div class="preset-card">
+        <div class="preset-title">
+          <span data-lang="ja">セットA：万能・連射オンスロート軸（ライフル／SMG／ピストル）</span>
+          <span data-lang="en">Preset A: All-Rounder Onslaught Auto (Rifle / SMG / Pistol)</span>
+        </div>
+        <ul data-lang="ja">
+          <li><strong>AGI軸：</strong>Gunslinger / Guerrilla / Gunslinger Expert / Guerrilla Master ＋ Adrenaline(2pt・最大+100%)</li>
+          <li><strong>PER軸：</strong>Tank Killer(2pt・40%貫通) ＋ Number Cruncher(3pt) or Center Masochist(3pt)</li>
+          <li><strong>STR補助：</strong>Arms Keeper(2pt・全武器75%軽量化)</li>
+        </ul>
+        <ul data-lang="en">
+          <li><strong>AGI Core:</strong> Gunslinger / Guerrilla / Gunslinger Expert / Guerrilla Master + Adrenaline (2pt, up to +100%)</li>
+          <li><strong>PER Core:</strong> Tank Killer (2pt, 40% pen) + Number Cruncher (3pt) or Center Masochist (3pt)</li>
+          <li><strong>STR Utility:</strong> Arms Keeper (2pt, 75% weight reduction for all weapons)</li>
+        </ul>
+      </div>
+
+      <div class="preset-card">
+        <div class="preset-title">
+          <span data-lang="ja">セットB：重火器『Bullet Storm』無限掃射型（ヘビーガン）</span>
+          <span data-lang="en">Preset B: Heavy Gun Bullet Storm Sustained Fire</span>
+        </div>
+        <ul data-lang="ja">
+          <li><strong>STR軸：</strong>Bullet Storm(3pt) ＋ Bringing the Big Guns(3pt・上限20/+180%) ＋ Lock and Load(2pt・リロ時半分保持)</li>
+          <li><strong>PER貫通：</strong>Tank Killer(2pt・全遠距離40%貫通 ※安定化に貫通なし！)</li>
+          <li><strong>INT補強：</strong>安定化(2pt・PA時命中2倍) ＋ 属性枠（Science! / Pyro-Technician / Cryologist 各2pt）</li>
+        </ul>
+        <ul data-lang="en">
+          <li><strong>STR Core:</strong> Bullet Storm (3pt) + Bringing the Big Guns (3pt, max +180%) + Lock and Load (2pt, keep half on reload)</li>
+          <li><strong>PER Pen:</strong> Tank Killer (2pt, 40% armor pen for all ranged — Stabilized has NO pen!)</li>
+          <li><strong>INT Boost:</strong> Stabilized (2pt, 2x accuracy in PA) + Elemental (Science! / Pyro-Technician / Cryologist, 2pt each)</li>
+        </ul>
+      </div>
+
+      <div class="preset-card">
+        <div class="preset-title">
+          <span data-lang="ja">セットC：単発・弓・マルチ弾（リバース＆部位重傷型）</span>
+          <span data-lang="en">Preset C: Semi-Auto / Bow / Multi-Pellet (Reverse &amp; Cripple)</span>
+        </div>
+        <ul data-lang="ja">
+          <li><strong>AGI軸：</strong>Gunslinger Master（リバースオンスロート・時間蓄積→攻撃消費・+10）</li>
+          <li><strong>STR重傷：</strong>Scattershot(2pt・他全部位20%波及) ＋ Easy Target(3pt・重傷へ+75%) ＋ Shotgun Champ(3pt)</li>
+          <li><strong>PER補強：</strong>Tank Killer(2pt) ＋ Awareness(2pt・V.A.T.S.命中率上昇)</li>
+        </ul>
+        <ul data-lang="en">
+          <li><strong>AGI Core:</strong> Gunslinger Master (Reverse Onslaught: builds over time, spent on attack, +10 max)</li>
+          <li><strong>STR Cripple:</strong> Scattershot (2pt, 20% limb splash) + Easy Target (3pt, +75% to crippled) + Shotgun Champ (3pt)</li>
+          <li><strong>PER Boost:</strong> Tank Killer (2pt) + Awareness (2pt, PER-scaled V.A.T.S. accuracy)</li>
+        </ul>
+      </div>
+
+      <div class="warn">
+        <span data-lang="ja"><strong>⚠ 3大トラップに注意！</strong> ①『安定化』は貫通廃止（貫通はTank Killerへ） ②『Bear Arms』は軽量化廃止（軽量化はArms Keeperへ） ③『Bloody Mess』は汎用火力廃止（出血キル爆発へ）！</span>
+        <span data-lang="en"><strong>⚠ Watch out for 3 Major Traps!</strong> 1) Stabilized lost armor pen (use Tank Killer). 2) Bear Arms lost weight reduction (use Arms Keeper). 3) Bloody Mess lost flat damage (now bleed-kill explosion).</span>
+      </div>
+    </section>
+
+    <section id="traps">
+      <h2>
+        <span data-lang="ja">② 3大トラップ ＆ 新主役・INT3属性 早見表</span>
+        <span data-lang="en">2. Traps vs New Meta &amp; INT Elemental Table</span>
+      </h2>
+      <table>
+        <thead>
+          <tr>
+            <th><span data-lang="ja">カード名</span><span data-lang="en">Perk Card</span></th>
+            <th><span data-lang="ja">現行Live確定効果</span><span data-lang="en">Verified Live Effect</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong><span data-lang="ja">安定化</span><span data-lang="en">Stabilized</span></strong><br><small>INT 2pt</small></td>
+            <td><span data-lang="ja">貫通廃止！ビッグガン命中+30%（PA時2倍）</span><span data-lang="en">No armor pen! Big gun accuracy +30% (2x in PA)</span></td>
+          </tr>
+          <tr>
+            <td><strong>Tank Killer</strong><br><small>PER 1-2pt</small></td>
+            <td><span data-lang="ja">全遠距離武器へ統合！アーマー貫通 20% / 40%</span><span data-lang="en">Unified for ALL ranged weapons! 20% / 40% armor pen</span></td>
+          </tr>
+          <tr>
+            <td><strong>Bear Arms</strong><br><small>STR 1pt</small></td>
+            <td><span data-lang="ja">重量軽減廃止！Bullet Stormスタックごとバッシュ+5%</span><span data-lang="en">No weight reduction! +5% bash dmg per Bullet Storm stack</span></td>
+          </tr>
+          <tr>
+            <td><strong>Arms Keeper</strong><br><small>STR 1-2pt</small></td>
+            <td><span data-lang="ja">全武器の重量軽減へ統合！50% / 75%軽減</span><span data-lang="en">Unified weight reduction for ALL weapons: 50% / 75%</span></td>
+          </tr>
+          <tr>
+            <td><strong>Bloody Mess</strong><br><small>LCK 1pt</small></td>
+            <td><span data-lang="ja">汎用火力廃止！出血状態の敵を倒すとLCK確率で爆発</span><span data-lang="en">No flat dmg! Bleeding enemies explode on death (LCK chance)</span></td>
+          </tr>
+          <tr>
+            <td><strong>Adrenaline</strong><br><small>AGI 2pt</small></td>
+            <td><span data-lang="ja">1枚に圧縮＆超強化！連続キルごと+10%（最大+100%）</span><span data-lang="en">Compressed to 2pt! +10% per kill streak (Max +100%)</span></td>
+          </tr>
+          <tr>
+            <td><strong>INT 3属性</strong><br><small>各 INT 2pt</small></td>
+            <td><span data-lang="ja">Science!（エネ）／Pyro-Technician（炎）／Cryologist（冷）：INT30で+35%、INT100で最大+50%</span><span data-lang="en">Science! / Pyro-Technician / Cryologist: INT-scaled (+35% at INT30, Max +50% at INT100)</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="perks">
+      <h2>
+        <span data-lang="ja">③ 武器Perk大刷新 必須チェックリスト（自動保存）</span>
+        <span data-lang="en">3. Essential Weapon Perks Checklist (Auto-Saved)</span>
+      </h2>
+      <label class="chk-item"><input type="checkbox" data-k="p1"><img class="perk-thumb" src="cards/p1.png" alt="Center Masochist" loading="lazy"><div><span class="tag tag-per">PER 1-3pt</span><strong>Center Masochist</strong>: <span data-lang="ja">武器種不問・胴体への遠距離ダメージ最大+75%</span><span data-lang="en">Any ranged weapon: up to +75% torso damage</span></div></label>
+      <label class="chk-item"><input type="checkbox" data-k="p2"><img class="perk-thumb" src="cards/p2.png" alt="Number Cruncher" loading="lazy"><div><span class="tag tag-per">PER 3pt</span><strong>Number Cruncher</strong>: <span data-lang="ja">武器の1APコストあたりダメージ+2%</span><span data-lang="en">+2% damage per 1 AP cost of the weapon</span></div></label>
+      <label class="chk-item"><input type="checkbox" data-k="p3"><img class="perk-thumb" src="cards/p3.png" alt="Tank Killer" loading="lazy"><div><span class="tag tag-per">PER 1-2pt</span><strong>Tank Killer</strong>: <span data-lang="ja">ヘビーガン含む全遠距離武器で貫通20%/40%</span><span data-lang="en">20%/40% armor pen for ALL ranged weapons</span></div></label>
+      <label class="chk-item"><input type="checkbox" data-k="p4"><img class="perk-thumb" src="cards/p4.png" alt="Bullet Storm" loading="lazy"><div><span class="tag tag-str">STR 1-3pt</span><strong>Bullet Storm</strong>: <span data-lang="ja">30発消費ごと最大+9%（通常上限10＝+90%）</span><span data-lang="en">Up to +9% per 30 ammo spent (base cap 10 = +90%)</span></div></label>
+      <label class="chk-item"><input type="checkbox" data-k="p5"><img class="perk-thumb" src="cards/p5.png" alt="Bringing the Big Guns" loading="lazy"><div><span class="tag tag-str">STR 3pt</span><strong>Bringing the Big Guns</strong>: <span data-lang="ja">Bullet Storm上限+10（最大20スタック＝+180%）</span><span data-lang="en">+10 Bullet Storm cap (Max 20 stacks = +180%)</span></div></label>
+      <label class="chk-item"><input type="checkbox" data-k="p6"><img class="perk-thumb" src="cards/p6.png" alt="Lock and Load" loading="lazy"><div><span class="tag tag-str">STR 2pt</span><strong>Lock and Load</strong>: <span data-lang="ja">リロード時にスタック半分保持＆リロ速度+1%/段</span><span data-lang="en">Keep half stacks on reload + 1% reload speed per stack</span></div></label>
+      <label class="chk-item"><input type="checkbox" data-k="p7"><img class="perk-thumb" src="cards/p7.png" alt="Arms Keeper" loading="lazy"><div><span class="tag tag-str">STR 1-2pt</span><strong>Arms Keeper</strong>: <span data-lang="ja">全武器の重量50%/75%軽減（Bear Armsから移行）</span><span data-lang="en">50%/75% weight reduction for ALL weapons</span></div></label>
+      <label class="chk-item"><input type="checkbox" data-k="p8"><img class="perk-thumb" src="cards/p8.png" alt="Gunslinger Master" loading="lazy"><div><span class="tag tag-agi">AGI</span><strong>Gunslinger Master</strong>: <span data-lang="ja">リバースオンスロート（単発・セミオート・弓の神）</span><span data-lang="en">Reverse Onslaught (+10 max; huge for semi-auto &amp; bows)</span></div></label>
+      <label class="chk-item"><input type="checkbox" data-k="p9"><img class="perk-thumb" src="cards/p9.png" alt="Adrenaline" loading="lazy"><div><span class="tag tag-agi">AGI 2pt</span><strong>Adrenaline</strong>: <span data-lang="ja">連続キルごと+10%（最大10キル＝+100%）</span><span data-lang="en">+10% per kill streak (Max 10 kills = +100%)</span></div></label>
+      <label class="chk-item"><input type="checkbox" data-k="p10"><img class="perk-thumb" src="cards/p10.png" alt="Easy Target" loading="lazy"><div><span class="tag tag-str">STR 1-3pt</span><strong>Easy Target</strong>: <span data-lang="ja">全遠距離対応・重傷の敵へ最大+75%</span><span data-lang="en">All ranged: up to +75% damage to crippled enemies</span></div></label>
+      <label class="chk-item"><input type="checkbox" data-k="p11"><img class="perk-thumb" src="cards/p11.png" alt="Scattershot" loading="lazy"><div><span class="tag tag-str">STR 2pt</span><strong>Scattershot</strong>: <span data-lang="ja">部位ダメージの20%を他全部位へ波及（全身重傷）</span><span data-lang="en">20% of limb damage splashes to all other limbs</span></div></label>
+      <label class="chk-item"><input type="checkbox" data-k="p12"><img class="perk-thumb" src="cards/p12.png" alt="Science!" loading="lazy"><div><span class="tag tag-int">INT 2pt</span><strong>Science!</strong>: <span data-lang="ja">INTスケールでエネルギー最大+50%（炎・冷も同様）</span><span data-lang="en">INT-scaled energy dmg up to +50% (same for Fire/Cryo)</span></div></label>
+    </section>
+
+    <section id="series">
+      <h2>
+        <span data-lang="ja">④ 『昔の記憶を更新せよ』シリーズ＆関連カンペ</span>
+        <span data-lang="en">4. Related Videos &amp; Cheat Sheets</span>
+      </h2>
+      <div class="rel-grid">
+        <a class="rel-card" href="https://youtu.be/p73bI-h1dFU" target="_blank" rel="noopener">
+          <strong>▶ <span data-lang="ja">Vol.0（総集編）：5大常識アップデートまとめ</span><span data-lang="en">Vol.0 (Overview): 5 Major Mechanics Updated</span></strong>
+          <span><span data-lang="ja">YouTube本編を見る</span><span data-lang="en">Watch on YouTube</span></span>
+        </a>
+        <a class="rel-card" href="https://youtu.be/XLbFMAhSMQk" target="_blank" rel="noopener">
+          <strong>▶ <span data-lang="ja">Vol.1（完全編）：V.A.T.S.クリティカル＆LCK 2発1クリ連発</span><span data-lang="en">Vol.1: V.A.T.S. Critical &amp; LCK Complete Guide</span></strong>
+          <span><span data-lang="ja">YouTube本編を見る</span><span data-lang="en">Watch on YouTube</span></span>
+        </a>
+        <a class="rel-card" href="../vats-crit-vol1/">
+          <strong>📱 <span data-lang="ja">Vol.1 スマホ用カンペページ（2発1クリ早見表）</span><span data-lang="en">Vol.1 Mobile Cheat Sheet (Every-2nd-Shot Crit)</span></strong>
+          <span><span data-lang="ja">そのまま開いてチェックする</span><span data-lang="en">Open Cheat Sheet</span></span>
+        </a>
+        <a class="rel-card" href="../defense-pa-vol2/">
+          <strong>📱 <span data-lang="ja">Vol.2 スマホ用カンペページ（防御・低HP・回避・PA）</span><span data-lang="en">Vol.2 Mobile Cheat Sheet (Defense &amp; PA)</span></strong>
+          <span><span data-lang="ja">そのまま開いてチェックする</span><span data-lang="en">Open Cheat Sheet</span></span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span data-lang="ja">© ガリガリ博士 Fallout 76 攻略ガイド｜完全無料・広告なし</span>
+    <span data-lang="en">© Dr. Garigari Fallout 76 Guide | Free &amp; Ad-Free</span>
+  </footer>
+
+  <script>
+    const KEY = "fo76_vol3_weapon_perks_chk_v1";
+    const saved = JSON.parse(localStorage.getItem(KEY) || "{}");
+    document.querySelectorAll('input[type="checkbox"][data-k]').forEach(cb => {
+      const k = cb.dataset.k;
+      if (saved[k]) { cb.checked = true; cb.closest('.chk-item').classList.add('done'); }
+      cb.addEventListener('change', () => {
+        saved[k] = cb.checked;
+        localStorage.setItem(KEY, JSON.stringify(saved));
+        cb.closest('.chk-item').classList.toggle('done', cb.checked);
+      });
+    });
+    function toggleLang() { document.body.classList.toggle('en'); }
+    if (navigator.language && !navigator.language.toLowerCase().startsWith('ja')) {
+      document.body.classList.add('en');
+    }
+  </script>
+</body>
+</html>
