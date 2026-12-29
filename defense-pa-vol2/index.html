@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>防御・低HP・回避・PA 完全構成カンペ｜ガリガリ博士 Fallout 76 攻略</title>
+  <style>
+    :root {
+      --bg: #0d131f;
+      --card: #151f31;
+      --card-border: #2a3c5e;
+      --accent: #f5b92d;
+      --accent-soft: rgba(245, 185, 45, 0.14);
+      --cyan: #58c4ff;
+      --green: #4ade80;
+      --text: #eef3fb;
+      --muted: #9eb0cc;
+      --danger: #f87171;
+      --yt: #e62117;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 64px;
+    }
+    header {
+      background: linear-gradient(135deg, #16243d 0%, #0d131f 100%);
+      border-bottom: 2px solid var(--accent);
+      padding: 14px 16px 12px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--accent);
+      color: #111827;
+      font-weight: 800;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .lang-btn {
+      background: #1c2942;
+      color: var(--cyan);
+      border: 1px solid var(--cyan);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    h1 {
+      margin: 0;
+      font-size: 18px;
+      line-height: 1.35;
+      color: #fff;
+    }
+    .sub {
+      margin: 4px 0 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .yt-top-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--yt);
+      color: #fff;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 8px;
+    }
+    nav {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 10px 14px;
+      background: #111929;
+      border-bottom: 1px solid var(--card-border);
+      scrollbar-width: none;
+    }
+    nav::-webkit-scrollbar { display: none; }
+    nav a {
+      flex: 0 0 auto;
+      text-decoration: none;
+      color: var(--text);
+      background: #1c2942;
+      border: 1px solid #30456c;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    nav a:hover { background: var(--accent); color: #111827; border-color: var(--accent); }
+    main { max-width: 760px; margin: 0 auto; padding: 14px; }
+    section {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 16px 14px;
+      margin-bottom: 16px;
+    }
+    h2 {
+      margin: 0 0 10px;
+      font-size: 16px;
+      color: var(--accent);
+      border-left: 4px solid var(--accent);
+      padding-left: 10px;
+    }
+    .preset-card {
+      background: #101829;
+      border: 1px solid #2b3f66;
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .preset-title {
+      font-weight: 800;
+      font-size: 14px;
+      color: var(--cyan);
+      margin-bottom: 6px;
+    }
+    .preset-card ul { margin: 0; padding-left: 18px; font-size: 13px; }
+    .preset-card li { margin-bottom: 4px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      margin-top: 6px;
+    }
+    th, td {
+      border: 1px solid #2a3c5e;
+      padding: 8px 7px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: #1c2942; color: var(--accent); font-weight: 800; }
+    .warn {
+      background: rgba(248, 113, 113, 0.12);
+      border: 1px solid var(--danger);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      margin-top: 10px;
+      color: #fecaca;
+    }
+    .chk-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 10px;
+      background: #101829;
+      border: 1px solid #273859;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .chk-item input { margin-top: 3px; transform: scale(1.2); accent-color: var(--green); }
+    .chk-item.done { opacity: 0.65; border-color: var(--green); }
+    .tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 4px;
+      margin-right: 4px;
+    }
+    .tag-end { background: #2563eb; color: #fff; }
+    .tag-agi { background: #16a34a; color: #fff; }
+    .tag-lck { background: #d97706; color: #fff; }
+    .tag-int { background: #7c3aed; color: #fff; }
+    .rel-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    .rel-card {
+      display: block;
+      text-decoration: none;
+      background: #101829;
+      border: 1px solid #30456c;
+      border-radius: 10px;
+      padding: 12px;
+      color: var(--text);
+    }
+    .rel-card:hover { border-color: var(--accent); }
+    .rel-card strong { color: var(--accent); font-size: 13.5px; display: block; margin-bottom: 3px; }
+    .rel-card span { font-size: 12px; color: var(--muted); }
+    footer {
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--muted);
+      padding: 16px;
+    }
+    [data-lang="en"] { display: none; }
+    body.en [data-lang="ja"] { display: none; }
+    body.en [data-lang="en"] { display: initial; }
+    body.en div[data-lang="en"], body.en p[data-lang="en"], body.en li[data-lang="en"], body.en section[data-lang="en"] { display: block; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-top">
+      <span class="badge">昔の記憶を更新せよ Vol.2</span>
+      <button class="lang-btn" id="langToggle" onclick="toggleLang()">JP / EN</button>
+    </div>
+    <h1>
+      <span data-lang="ja">防御・低HP・回避・PA 完全構成カンペ</span>
+      <span data-lang="en">Defense, Low-HP, Evasion &amp; PA Cheat Sheet</span>
+    </h1>
+    <p class="sub">
+      <span data-lang="ja">完全無料・広告なし｜ゲーム内データ準拠（Update 72 Live）</span>
+      <span data-lang="en">Free &amp; Ad-Free | Verified against Live Game Data (Update 72)</span>
+    </p>
+    <a class="yt-top-btn" href="https://www.youtube.com/@garigari_hakase" target="_blank" rel="noopener">
+      ▶ <span data-lang="ja">ガリガリ博士 YouTubeチャンネルへ戻る</span><span data-lang="en">Back to YouTube Channel</span>
+    </a>
+  </header>
+
+  <nav>
+    <a href="#presets"><span data-lang="ja">実践3セット</span><span data-lang="en">3 Presets</span></a>
+    <a href="#armor"><span data-lang="ja">防具★1/★3</span><span data-lang="en">Armor ★1/★3</span></a>
+    <a href="#perks"><span data-lang="ja">回避・END枠</span><span data-lang="en">Perks</span></a>
+    <a href="#pa"><span data-lang="ja">PA＆スタイル</span><span data-lang="en">PA &amp; Styles</span></a>
+    <a href="#series"><span data-lang="ja">関連動画</span><span data-lang="en">Videos</span></a>
+  </nav>
+
+  <main>
+    <section id="presets">
+      <h2>
+        <span data-lang="ja">① 迷ったらコレ！そのまま真似できる3大実践セット</span>
+        <span data-lang="en">1. Ready-to-Use 3 Defense Presets</span>
+      </h2>
+
+      <div class="preset-card">
+        <div class="preset-title">
+          <span data-lang="ja">セットA：低HP・生身（非PA）鉄板型</span>
+          <span data-lang="en">Preset A: Low-HP Non-PA Standard</span>
+        </div>
+        <ul>
+          <li><strong>防具★1：</strong>頑強な（5部位で約41%軽減）× <strong>★3：</strong>センチネルの（100%確定・約22.6%軽減）</li>
+          <li><strong>必須Perk：</strong>Nerd Rage!(2pt) ＋ Serendipity(1pt) ＋ Evasive(1pt) ＋ Natural Resistance(1pt) ＋ Starched Genes(END 1pt)</li>
+          <li><strong>注意：</strong>Rejuvenatedは <strong>★1止め</strong>（★2はRAD10%以下限定で不発）！</li>
+        </ul>
+      </div>
+
+      <div class="preset-card">
+        <div class="preset-title">
+          <span data-lang="ja">セットB：パワーアーマー鉄壁・反射型</span>
+          <span data-lang="en">Preset B: Power Armor Tank &amp; Reflect</span>
+        </div>
+        <ul>
+          <li><strong>土台：</strong>PA6部位（基礎42%軽減・RAD90%軽減）＋ 胴体「緊急プロトコル」（低HP時50%軽減）</li>
+          <li><strong>防具★1：</strong>頑強な（低HP）or 貴族の（4万キャップで50%反射）or ミュータントの</li>
+          <li><strong>必須Perk：</strong>Ricochet(LCK 1pt・PA跳弾超強化) ＋ Bullet Shield(END 1〜3pt・ヘビーガン反射+15%) ＋ Ironclad(PA揃い+50%)</li>
+        </ul>
+      </div>
+
+      <div class="preset-card">
+        <div class="preset-title">
+          <span data-lang="ja">セットC：フルHP・変異／グール実用型</span>
+          <span data-lang="en">Preset C: Full-HP Mutant / Ghoul</span>
+        </div>
+        <ul>
+          <li><strong>防具★1：</strong>ミュータントの（変異16個で約22.6%軽減）or ルシッド（グール限定・約26.6%軽減）</li>
+          <li><strong>防具★3：</strong>センチネルの（静止）or 騎士の（ダッシュ約41%軽減）</li>
+          <li><strong>補強：</strong>アンダーアーマー新スタイル（合計+10 SPECIAL）＋ LifeGiver(2pt)</li>
+        </ul>
+      </div>
+
+      <div class="warn">
+        <strong>⚠ ヴァンガードの罠に注意！</strong> 現行仕様はHP割合ではなく「実HP数値依存」（HP1000で最大6%・HP342では0.4%）。通常のフルHP状態ではほぼ機能しません！
+      </div>
+    </section>
+
+    <section id="armor">
+      <h2>
+        <span data-lang="ja">② 防具／PA ★1・★3 現行Live早見表</span>
+        <span data-lang="en">2. Armor &amp; PA Legendary Quick Table</span>
+      </h2>
+      <table>
+        <thead>
+          <tr><th>名称</th><th>現行Live確定効果</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>暴食の ★1</strong><br><small>※人間限定</small></td><td>軽減なし → 最大HP +40/部位（5部位 +200）</td></tr>
+          <tr><td><strong>頑強な ★1</strong></td><td>HP低下で最大10%軽減/部位（HP20%以下・5部位で約41%減）</td></tr>
+          <tr><td><strong>ミュータントの ★1</strong></td><td>変異数で最大5%軽減/部位（16個・5部位で約22.6%減）</td></tr>
+          <tr><td><strong>ルシッド ★1</strong><br><small>※グール限定</small></td><td>フェラル満タンで最大6%軽減/部位（5部位で約26.6%減）</td></tr>
+          <tr><td><strong>ヴァンガード ★1</strong></td><td>実HP1000で最大6%減（HP342=0.4% / HP633=1.7%の罠）</td></tr>
+          <tr><td><strong>貴族の ★1</strong></td><td>40,000キャップで10%反射/部位（5部位 50%反射）</td></tr>
+          <tr><td><strong>救命 ★1</strong></td><td>100%確定自動蘇生（CD5分・追加1部位ごと-60秒）</td></tr>
+          <tr><td><strong>センチネルの ★3</strong></td><td>100%確定発動・静止時5%軽減/部位（5部位で約22.6%減）</td></tr>
+          <tr><td><strong>騎士の ★3</strong></td><td>100%確定発動・ダッシュ時10%軽減/部位（5部位で約41%減）</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="perks">
+      <h2>
+        <span data-lang="ja">③ 低HP・回避・END枠 必須チェックリスト（自動保存）</span>
+        <span data-lang="en">3. Essential Perks Checklist (Auto-Saved)</span>
+      </h2>
+      <label class="chk-item"><input type="checkbox" data-k="p1"><div><span class="tag tag-int">INT 2pt</span><strong>Nerd Rage!</strong>：HP80%未満から段階発動（HP20%以下でダメ+60%・AP回復+25%）</div></label>
+      <label class="chk-item"><input type="checkbox" data-k="p2"><div><span class="tag tag-lck">LCK 1pt</span><strong>Serendipity</strong>（PA不可）：HP30%未満でLCKスケール回避（LCK30: 25%）</div></label>
+      <label class="chk-item"><input type="checkbox" data-k="p3"><div><span class="tag tag-agi">AGI 1pt</span><strong>Evasive</strong>（PA不可）：AGIスケール回避（AGI30: 9%）</div></label>
+      <label class="chk-item"><input type="checkbox" data-k="p4"><div><span class="tag tag-agi">AGI 2pt</span><strong>Dodgy</strong>：回避率+5%＆回避CD撤廃の代わりにAP消費</div></label>
+      <label class="chk-item"><input type="checkbox" data-k="p5"><div><span class="tag tag-lck">LCK 1pt</span><strong>Ricochet</strong>：LCKスケール遠距離反射（PA時跳弾超強化＆武器効果適用）</div></label>
+      <label class="chk-item"><input type="checkbox" data-k="p6"><div><span class="tag tag-end">END 1-3pt</span><strong>Bullet Shield</strong>：ヘビーガン発射後6秒間、反射率 +5%/+10%/+15%</div></label>
+      <label class="chk-item"><input type="checkbox" data-k="p7"><div><span class="tag tag-end">END 1-3pt</span><strong>屈強な（旧Fireproof）</strong>：爆発軽減15/30/45%専用（炎軽減なし）</div></label>
+      <label class="chk-item"><input type="checkbox" data-k="p8"><div><span class="tag tag-end">END 1pt</span><strong>Natural Resistance</strong>：病気でない間、炎・冷気・毒耐性（END30: +55）</div></label>
+      <label class="chk-item"><input type="checkbox" data-k="p9"><div><span class="tag tag-end">END 1pt</span><strong>Starched Genes</strong>：LCK枠からEND 1ptへ引っ越し！</div></label>
+      <label class="chk-item"><input type="checkbox" data-k="p10"><div><span class="tag tag-end">END 2pt</span><strong>LifeGiver</strong>：ENDスケール最大HP（END30: +180 / 100: +250）</div></label>
+      <label class="chk-item"><input type="checkbox" data-k="p11"><div><span class="tag tag-end">END 1-3pt</span><strong>Ironclad</strong>（PA対応）：揃いセット倍増で防御力最大+50%</div></label>
+      <label class="chk-item"><input type="checkbox" data-k="p12"><div><span class="tag tag-end">END 1pt止め</span><strong>Rejuvenated</strong>：低HP勢は★1止め必須（★2はRAD10%以下限定）</div></label>
+    </section>
+
+    <section id="pa">
+      <h2>
+        <span data-lang="ja">④ PA不変仕様 ＆ アンダーアーマー新「スタイル」</span>
+        <span data-lang="en">4. Power Armor &amp; Underarmor Styles (+10)</span>
+      </h2>
+      <table>
+        <thead><tr><th>名称</th><th>効果・SPECIAL補正</th></tr></thead>
+        <tbody>
+          <tr><td><strong>PA6部位 基礎</strong></td><td>被ダメ42%軽減（7%×6）＆ RAD90%軽減（15%×6）</td></tr>
+          <tr><td><strong>緊急プロトコル</strong></td><td>HP20%未満で被ダメ50%軽減 ＆ 移動速度+25%</td></tr>
+          <tr><td><strong>レイダースタイル</strong></td><td>LCK +5 / AGI +3 / PER +2（計+10）</td></tr>
+          <tr><td><strong>Vaultスタイル</strong></td><td>INT +5 / LCK +3 / END +2（計+10）</td></tr>
+          <tr><td><strong>シークレットサービス</strong></td><td>END +4 / STR +3 / PER +3（計+10）</td></tr>
+          <tr><td><strong>カジュアルスタイル</strong></td><td>CHA +5 / INT +3 / LCK +2（計+10）※他4種あり</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="series">
+      <h2>
+        <span data-lang="ja">⑤ 『昔の記憶を更新せよ』シリーズ＆関連カンペ</span>
+        <span data-lang="en">5. Related Videos &amp; Cheat Sheets</span>
+      </h2>
+      <div class="rel-grid">
+        <a class="rel-card" href="https://youtu.be/p73bI-h1dFU" target="_blank" rel="noopener">
+          <strong>▶ Vol.0（総集編）：5大常識アップデートまとめ</strong>
+          <span>YouTube本編を見る</span>
+        </a>
+        <a class="rel-card" href="https://youtu.be/XLbFMAhSMQk" target="_blank" rel="noopener">
+          <strong>▶ Vol.1（完全編）：V.A.T.S.クリティカル＆LCK 2発1クリ連発</strong>
+          <span>YouTube本編を見る</span>
+        </a>
+        <a class="rel-card" href="../vats-crit-vol1/">
+          <strong>📱 Vol.1 スマホ用カンペページ（2発1クリ早見表）</strong>
+          <span>そのまま開いてチェックする</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © ガリガリ博士 Fallout 76 攻略ガイド｜完全無料・広告なし
+  </footer>
+
+  <script>
+    const KEY = "fo76_vol2_defense_chk_v1";
+    const saved = JSON.parse(localStorage.getItem(KEY) || "{}");
+    document.querySelectorAll('input[type="checkbox"][data-k]').forEach(cb => {
+      const k = cb.dataset.k;
+      if (saved[k]) { cb.checked = true; cb.closest('.chk-item').classList.add('done'); }
+      cb.addEventListener('change', () => {
+        saved[k] = cb.checked;
+        localStorage.setItem(KEY, JSON.stringify(saved));
+        cb.closest('.chk-item').classList.toggle('done', cb.checked);
+      });
+    });
+    function toggleLang() { document.body.classList.toggle('en'); }
+    if (navigator.language && !navigator.language.toLowerCase().startsWith('ja')) {
+      document.body.classList.add('en');
+    }
+  </script>
+</body>
+</html>
