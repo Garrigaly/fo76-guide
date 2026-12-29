@@ -272,6 +272,70 @@
       color: var(--cyan);
       text-decoration: none;
     }
+    .yt-top-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 12px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #e62117, #b8140d);
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: 0 3px 12px rgba(230, 33, 23, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+    .yt-top-btn:active {
+      transform: scale(0.98);
+    }
+    .yt-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .yt-card {
+      display: block;
+      background: #101828;
+      border: 1.5px solid #e62117;
+      border-radius: 12px;
+      padding: 12px 14px;
+      text-decoration: none;
+      color: var(--text);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+    }
+    .yt-card.sub-card {
+      border-color: #2f4b78;
+    }
+    .yt-card-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: #e62117;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+    .yt-card.sub-card .yt-card-badge {
+      background: #1f4f75;
+      color: #bae6fd;
+    }
+    .yt-card-title {
+      display: block;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+    .yt-card-desc {
+      display: block;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
   </style>
 </head>
 <body>
@@ -290,6 +354,9 @@
   </nav>
 
   <main>
+    <div style="text-align:center; margin-bottom:14px;">
+      <a class="yt-top-btn" style="margin-top:0; width:100%;" href="https://youtu.be/XLbFMAhSMQk" target="_blank" rel="noopener">▶ 詳しい仕組み＆実機映像を見る（YouTube Vol.1）</a>
+    </div>
     <div class="progress-bar">
       <span>組み替えチェック進捗：<strong id="prog-text" style="color:var(--green);">0 / 0</strong></span>
       <button class="reset-btn" id="reset-btn" type="button">チェックをリセット</button>
@@ -417,6 +484,23 @@
       <h2>⑤ ガリガリ博士の実体験メモ</h2>
       <p>「リミットブレイクがまだ揃っていない…」という方もご安心ください！</p>
       <p>博士自身も、<strong>リミットブレイクなし・不屈の必須Perkは1枚も外さず</strong>、Perk整理と武器に<strong>『ラッキーヒット』1個だけ</strong>で試したところ、普段使いが劇的に快適になりました。まずは今ある装備で快適さを体感するのが一番です！</p>
+    </section>
+
+    <section id="videos">
+      <h2>📺 動画で仕組み＆実機の動きを確認！</h2>
+      <p>「なぜLCK 100でも2発1クリが出なくなったの？」という仕組みや、実機での快適なクリ連発映像は動画本編で詳しく解説しています。</p>
+      <div class="yt-cards">
+        <a class="yt-card" href="https://youtu.be/XLbFMAhSMQk" target="_blank" rel="noopener">
+          <span class="yt-card-badge">▶ 本編動画（Vol.1）</span>
+          <span class="yt-card-title">昔の記憶を更新せよ Vol.1｜V.A.T.S.クリティカル＆LCK完全編</span>
+          <span class="yt-card-desc">新仕様の罠・必要LCK早見表・実機2発1クリ連発＆おすすめ構成を9分で完全解説！</span>
+        </a>
+        <a class="yt-card sub-card" href="https://youtu.be/p73bI-h1dFU" target="_blank" rel="noopener">
+          <span class="yt-card-badge">▶ あわせて見たい総集編（Vol.0）</span>
+          <span class="yt-card-title">昔の記憶を更新せよ Vol.0｜現行Live激変ポイント総まとめ</span>
+          <span class="yt-card-desc">V.A.T.S.以外にも大きく変わった防御・武器Perk・レジェンダリーの新常識を一気におさらい！</span>
+        </a>
+      </div>
     </section>
   </main>
 
