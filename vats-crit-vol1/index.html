@@ -336,184 +336,334 @@
       font-size: 12.5px;
       color: var(--muted);
     }
+    .header-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .lang-toggle {
+      display: inline-flex;
+      align-items: center;
+      background: #0d1525;
+      border: 1px solid #35507d;
+      border-radius: 999px;
+      padding: 2px;
+      flex-shrink: 0;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .lang-btn.active {
+      background: var(--accent);
+      color: #0b101b;
+    }
   </style>
 </head>
 <body>
   <header>
-    <span class="badge">昔の記憶を更新せよ Vol.1 公式カンペ</span>
-    <h1>V.A.T.S. 2発1クリ連発 完全構成まとめ</h1>
-    <p class="sub">Fallout 76 現行Live仕様（2026年12月版）｜チェックはスマホに自動保存されます</p>
+    <div class="header-top-row">
+      <span class="badge" data-i18n="badge">昔の記憶を更新せよ Vol.1 公式カンペ</span>
+      <div class="lang-toggle" role="group" aria-label="Language switch">
+        <button class="lang-btn active" id="btn-ja" type="button">JP</button>
+        <button class="lang-btn" id="btn-en" type="button">EN</button>
+      </div>
+    </div>
+    <h1 data-i18n="h1">V.A.T.S. 2発1クリ連発 完全構成まとめ</h1>
+    <p class="sub" data-i18n="sub">Fallout 76 現行Live仕様（2026年12月版）｜チェックはスマホに自動保存されます</p>
   </header>
 
   <nav>
-    <a href="#table">① 必要LCK早見表</a>
-    <a href="#preset">② おすすめ2型</a>
-    <a href="#gear">③ 防具・武器</a>
-    <a href="#perks">④ Perk組み替え</a>
-    <a href="#tips">⑤ 博士の実体験</a>
+    <a href="#table" data-i18n="nav1">① 必要LCK早見表</a>
+    <a href="#preset" data-i18n="nav2">② おすすめ2型</a>
+    <a href="#gear" data-i18n="nav3">③ 防具・武器</a>
+    <a href="#perks" data-i18n="nav4">④ Perk組み替え</a>
+    <a href="#tips" data-i18n="nav5">⑤ 博士の実体験</a>
   </nav>
 
   <main>
     <div style="text-align:center; margin-bottom:14px;">
-      <a class="yt-top-btn" style="margin-top:0; width:100%;" href="https://youtu.be/XLbFMAhSMQk" target="_blank" rel="noopener">▶ 詳しい仕組み＆実機映像を見る（YouTube Vol.1）</a>
+      <a class="yt-top-btn" style="margin-top:0; width:100%;" href="https://youtu.be/XLbFMAhSMQk" target="_blank" rel="noopener" data-i18n="yt_top">▶ 詳しい仕組み＆実機映像を見る（YouTube Vol.1）</a>
     </div>
     <div class="progress-bar">
-      <span>組み替えチェック進捗：<strong id="prog-text" style="color:var(--green);">0 / 0</strong></span>
-      <button class="reset-btn" id="reset-btn" type="button">チェックをリセット</button>
+      <span><span data-i18n="prog_label">組み替えチェック進捗：</span><strong id="prog-text" style="color:var(--green);">0 / 0</strong></span>
+      <button class="reset-btn" id="reset-btn" type="button" data-i18n="reset_btn">チェックをリセット</button>
     </div>
 
     <section id="table">
-      <h2>① 2発1クリ 必要LCK早見表</h2>
-      <p>前提：LCK Perk <strong>Critical Savvy ★3</strong>（消費55%）。現行仕様はLCK 100でも上限45で頭打ちになるため、<strong>リミットブレイク</strong>または<strong>ラッキーヒット</strong>との組み合わせが必須です。</p>
+      <h2 data-i18n="s1_h2">① 2発1クリ 必要LCK早見表</h2>
+      <p data-i18n-html="s1_p">前提：LCK Perk <strong>Critical Savvy ★3</strong>（消費55%）。現行仕様はLCK 100でも上限45で頭打ちになるため、<strong>リミットブレイク</strong>または<strong>ラッキーヒット</strong>との組み合わせが必須です。</p>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>リミットブレイク<br>（防具★4）</th>
-              <th>ラッキーヒット<br>なし</th>
-              <th>ラッキーヒット<br>あり（武器★3）</th>
+              <th data-i18n-html="th1">リミットブレイク<br>（防具★4）</th>
+              <th data-i18n-html="th2">ラッキーヒット<br>なし</th>
+              <th data-i18n-html="th3">ラッキーヒット<br>あり（武器★3）</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td><strong>5部位</strong>（消費27.5%）</td>
+              <td data-i18n-html="r5"><strong>5部位</strong>（消費27.5%）</td>
               <td class="rec">★LCK 16</td>
               <td>LCK 3</td>
             </tr>
             <tr>
-              <td><strong>4部位</strong></td>
+              <td data-i18n-html="r4"><strong>4部位</strong></td>
               <td class="rec">★LCK 25</td>
               <td>LCK 5</td>
             </tr>
             <tr>
-              <td><strong>3部位</strong></td>
+              <td data-i18n-html="r3"><strong>3部位</strong></td>
               <td>LCK 37</td>
               <td>LCK 11</td>
             </tr>
             <tr>
-              <td><strong>2部位</strong></td>
+              <td data-i18n-html="r2"><strong>2部位</strong></td>
               <td>LCK 55</td>
               <td class="rec">★LCK 18</td>
             </tr>
             <tr>
-              <td><strong>1部位</strong></td>
+              <td data-i18n-html="r1"><strong>1部位</strong></td>
               <td>LCK 83</td>
               <td class="rec">★LCK 28</td>
             </tr>
             <tr>
-              <td><strong>0部位（なし）</strong></td>
-              <td class="ng">不可（LCK100でも×）</td>
+              <td data-i18n-html="r0"><strong>0部位（なし）</strong></td>
+              <td class="ng" data-i18n="r0_ng">不可（LCK100でも×）</td>
               <td>LCK 40</td>
             </tr>
           </tbody>
         </table>
       </div>
-      <div class="note">
+      <div class="note" data-i18n-html="s1_note">
         <strong>LCK底上げのコツ：</strong>アンダーアーマー新スタイルでも盛れます（<strong>レイダースタイル：LCK+5</strong> ／ <strong>Vaultスタイル：LCK+3</strong>）。
       </div>
     </section>
 
     <section id="preset">
-      <h2>② そのまま真似できる！おすすめ実践セット</h2>
+      <h2 data-i18n="s2_h2">② そのまま真似できる！おすすめ実践セット</h2>
       <div class="preset-grid">
         <div class="preset-card">
-          <strong>【A型】まずはここから・手軽さ重視</strong>
-          <p style="margin:6px 0 0;">防具★4<strong>リミットブレイク 2部位</strong> ＋ 武器★3<strong>ラッキーヒット</strong> → <strong>LCK 18</strong> で2発1クリ達成！（1部位なら LCK 28）</p>
+          <strong data-i18n="p_a_t">【A型】まずはここから・手軽さ重視</strong>
+          <p style="margin:6px 0 0;" data-i18n-html="p_a_d">防具★4<strong>リミットブレイク 2部位</strong> ＋ 武器★3<strong>ラッキーヒット</strong> → <strong>LCK 18</strong> で2発1クリ達成！（1部位なら LCK 28）</p>
         </div>
         <div class="preset-card">
-          <strong>【B型】完成形・無限クリ連発</strong>
-          <p style="margin:6px 0 0;">防具★4<strong>リミットブレイク 5部位（LCK 16）</strong> ＋ 武器★3自由（AP消費減など） ＋ 武器★4<strong>コンダクター</strong> でAPも尽きずに無限連発！</p>
+          <strong data-i18n="p_b_t">【B型】完成形・無限クリ連発</strong>
+          <p style="margin:6px 0 0;" data-i18n-html="p_b_d">防具★4<strong>リミットブレイク 5部位（LCK 16）</strong> ＋ 武器★3自由（AP消費減など） ＋ 武器★4<strong>コンダクター</strong> でAPも尽きずに無限連発！</p>
         </div>
       </div>
     </section>
 
     <section id="gear">
-      <h2>③ 防具・武器レジェンダリー チェック</h2>
+      <h2 data-i18n="s3_h2">③ 防具・武器レジェンダリー チェック</h2>
 
-      <h3>防具＆アンダーアーマー</h3>
+      <h3 data-i18n="s3_a">防具＆アンダーアーマー</h3>
       <ul class="check-list">
-        <li class="check-item"><input type="checkbox" data-id="g-a1"><div><span class="item-title">防具★1：不屈の（低HP） / 暴食の・頑強な等</span><span class="item-desc">低HPでLCKを盛るなら『不屈の』。防御を固めたい部位に『頑強な』を混ぜるのも◎。</span></div></li>
-        <li class="check-item"><input type="checkbox" data-id="g-a2"><div><span class="item-title">防具★2：運（LCK+2） / パワード（AP回復）</span><span class="item-desc">目標LCKに足りない部位へ『運』、余裕があれば『パワード』。</span></div></li>
-        <li class="check-item"><input type="checkbox" data-id="g-a4"><div><span class="item-title">防具★4：リミットブレイク（必要部位数）</span><span class="item-desc">余った部位は『レンジャー』（遠距離+5%）やPAなら『リジュブネイター』等。</span></div></li>
-        <li class="check-item"><input type="checkbox" data-id="g-ua"><div><span class="item-title">アンダーアーマー：レイダースタイル（LCK+5）</span><span class="item-desc">または Vaultスタイル（INT+5 / LCK+3 / END+2）。</span></div></li>
+        <li class="check-item"><input type="checkbox" data-id="g-a1"><div><span class="item-title" data-i18n="ga1_t">防具★1：不屈の（低HP） / 暴食の・頑強な等</span><span class="item-desc" data-i18n="ga1_d">低HPでLCKを盛るなら『不屈の』。防御を固めたい部位に『頑強な』を混ぜるのも◎。</span></div></li>
+        <li class="check-item"><input type="checkbox" data-id="g-a2"><div><span class="item-title" data-i18n="ga2_t">防具★2：運（LCK+2） / パワード（AP回復）</span><span class="item-desc" data-i18n="ga2_d">目標LCKに足りない部位へ『運』、余裕があれば『パワード』。</span></div></li>
+        <li class="check-item"><input type="checkbox" data-id="g-a4"><div><span class="item-title" data-i18n="ga4_t">防具★4：リミットブレイク（必要部位数）</span><span class="item-desc" data-i18n="ga4_d">余った部位は『レンジャー』（遠距離+5%）やPAなら『リジュブネイター』等。</span></div></li>
+        <li class="check-item"><input type="checkbox" data-id="g-ua"><div><span class="item-title" data-i18n="gua_t">アンダーアーマー：レイダースタイル（LCK+5）</span><span class="item-desc" data-i18n="gua_d">または Vaultスタイル（INT+5 / LCK+3 / END+2）。</span></div></li>
       </ul>
 
-      <h3>武器（フィクサー / ハンドメイド / レールライフル等）</h3>
+      <h3 data-i18n="s3_w">武器（フィクサー / ハンドメイド / レールライフル等）</h3>
       <ul class="check-list">
-        <li class="check-item"><input type="checkbox" data-id="g-w1"><div><span class="item-title">武器★1：クアッド / 猛烈な / 血濡れの</span><span class="item-desc">リロードなしで連発するなら『クアッド』、オンスロート併用なら『猛烈な』。</span></div></li>
-        <li class="check-item"><input type="checkbox" data-id="g-w2"><div><span class="item-title">武器★2：発射速度 / クリティカルダメージ</span><span class="item-desc">連射の快適さ重視なら『発射速度』、一撃重視なら『クリティカルダメージ』。</span></div></li>
-        <li class="check-item"><input type="checkbox" data-id="g-w3"><div><span class="item-title">武器★3：ラッキーヒット（A型） / AP消費減（B型）</span><span class="item-desc">リミットブレイク少なめなら『ラッキーヒット（充填+15%）』が超便利。</span></div></li>
-        <li class="check-item"><input type="checkbox" data-id="g-w4"><div><span class="item-title">武器★4：コンダクター / ピンポインター</span><span class="item-desc">『コンダクター』はクリ時にHP&amp;AP回復で無限連発！火力重視なら『ピンポインター』。</span></div></li>
+        <li class="check-item"><input type="checkbox" data-id="g-w1"><div><span class="item-title" data-i18n="gw1_t">武器★1：クアッド / 猛烈な / 血濡れの</span><span class="item-desc" data-i18n="gw1_d">リロードなしで連発するなら『クアッド』、オンスロート併用なら『猛烈な』。</span></div></li>
+        <li class="check-item"><input type="checkbox" data-id="g-w2"><div><span class="item-title" data-i18n="gw2_t">武器★2：発射速度 / クリティカルダメージ</span><span class="item-desc" data-i18n="gw2_d">連射の快適さ重視なら『発射速度』、一撃重視なら『クリティカルダメージ』。</span></div></li>
+        <li class="check-item"><input type="checkbox" data-id="g-w3"><div><span class="item-title" data-i18n="gw3_t">武器★3：ラッキーヒット（A型） / AP消費減（B型）</span><span class="item-desc" data-i18n="gw3_d">リミットブレイク少なめなら『ラッキーヒット（充填+15%）』が超便利。</span></div></li>
+        <li class="check-item"><input type="checkbox" data-id="g-w4"><div><span class="item-title" data-i18n="gw4_t">武器★4：コンダクター / ピンポインター</span><span class="item-desc" data-i18n="gw4_d">『コンダクター』はクリ時にHP&amp;AP回復で無限連発！火力重視なら『ピンポインター』。</span></div></li>
       </ul>
     </section>
 
     <section id="perks">
-      <h2>④ 現行Live Perk組み替えチェックリスト</h2>
+      <h2 data-i18n="s4_h2">④ 現行Live Perk組み替えチェックリスト</h2>
 
-      <h3 class="sp-head sp-head-L"><span class="sp-badge sp-L">L</span>LCK（クリティカルの核）</h3>
+      <h3 class="sp-head sp-head-L" data-i18n-html="sh_l"><span class="sp-badge sp-L">L</span>LCK（クリティカルの核）</h3>
       <ul class="check-list">
-        <li class="check-item"><input type="checkbox" data-id="p-l1"><img class="perk-card-img" src="cards/p-l1.webp" alt="Critical Savvy" loading="lazy"><div><span class="item-title"><span class="sp-badge sp-L">L</span>Critical Savvy ★3（絶対必須）</span><span class="item-desc">クリティカル発動時のゲージ消費を55%に軽減。</span></div></li>
-        <li class="check-item"><input type="checkbox" data-id="p-l2"><img class="perk-card-img" src="cards/p-l2.webp" alt="Better Criticals" loading="lazy"><div><span class="item-title"><span class="sp-badge sp-L">L</span>Better Criticals</span><span class="item-desc">クリティカルダメージを大幅底上げ。</span></div></li>
-        <li class="check-item"><input type="checkbox" data-id="p-l3"><img class="perk-card-img" src="cards/p-l3.webp" alt="Grim Reaper's Sprint" loading="lazy"><div><span class="item-title"><span class="sp-badge sp-L">L</span>Grim Reaper's Sprint</span><span class="item-desc">V.A.T.S.キル時のAP回復で連射を維持。</span></div></li>
-        <li class="check-item"><input type="checkbox" data-id="p-l4"><img class="perk-card-img" src="cards/p-l4.webp" alt="Ricochet" loading="lazy"><div><span class="item-title"><span class="sp-badge sp-L">L</span>Ricochet（1pt）</span><span class="item-desc">LCKスケールで遠距離攻撃を反射。</span></div></li>
+        <li class="check-item"><input type="checkbox" data-id="p-l1"><img class="perk-card-img" src="cards/p-l1.webp" alt="Critical Savvy" loading="lazy"><div><span class="item-title" data-i18n-html="pl1_t"><span class="sp-badge sp-L">L</span>Critical Savvy ★3（絶対必須）</span><span class="item-desc" data-i18n="pl1_d">クリティカル発動時のゲージ消費を55%に軽減。</span></div></li>
+        <li class="check-item"><input type="checkbox" data-id="p-l2"><img class="perk-card-img" src="cards/p-l2.webp" alt="Better Criticals" loading="lazy"><div><span class="item-title"><span class="sp-badge sp-L">L</span>Better Criticals</span><span class="item-desc" data-i18n="pl2_d">クリティカルダメージを大幅底上げ。</span></div></li>
+        <li class="check-item"><input type="checkbox" data-id="p-l3"><img class="perk-card-img" src="cards/p-l3.webp" alt="Grim Reaper's Sprint" loading="lazy"><div><span class="item-title"><span class="sp-badge sp-L">L</span>Grim Reaper's Sprint</span><span class="item-desc" data-i18n="pl3_d">V.A.T.S.キル時のAP回復で連射を維持。</span></div></li>
+        <li class="check-item"><input type="checkbox" data-id="p-l4"><img class="perk-card-img" src="cards/p-l4.webp" alt="Ricochet" loading="lazy"><div><span class="item-title"><span class="sp-badge sp-L">L</span>Ricochet (1pt)</span><span class="item-desc" data-i18n="pl4_d">LCKスケールで遠距離攻撃を反射。</span></div></li>
       </ul>
 
-      <h3 class="sp-head sp-head-P"><span class="sp-badge sp-P">P</span>PER（命中・貫通・火力）</h3>
+      <h3 class="sp-head sp-head-P" data-i18n-html="sh_p"><span class="sp-badge sp-P">P</span>PER（命中・貫通・火力）</h3>
       <ul class="check-list">
-        <li class="check-item"><input type="checkbox" data-id="p-p1"><img class="perk-card-img" src="cards/p-p1.webp" alt="Concentrated Fire" loading="lazy"><div><span class="item-title"><span class="sp-badge sp-P">P</span>Concentrated Fire</span><span class="item-desc">頭（弱点）をV.A.T.S.ロックするために必須。</span></div></li>
-        <li class="check-item"><input type="checkbox" data-id="p-p2"><img class="perk-card-img" src="cards/p-p2.webp" alt="Awareness" loading="lazy"><div><span class="item-title"><span class="sp-badge sp-P">P</span>Awareness（2pt）</span><span class="item-desc">PERスケールでV.A.T.S.命中率を底上げ。</span></div></li>
-        <li class="check-item"><input type="checkbox" data-id="p-p3"><img class="perk-card-img" src="cards/p-p3.webp" alt="Tank Killer" loading="lazy"><div><span class="item-title"><span class="sp-badge sp-P">P</span>Tank Killer（1〜2pt）</span><span class="item-desc">全遠距離武器へ統合済（アーマー貫通 20% / 40%）。</span></div></li>
-        <li class="check-item"><input type="checkbox" data-id="p-p4"><img class="perk-card-img" src="cards/p-p4.webp" alt="Number Cruncher" loading="lazy"><div><span class="item-title"><span class="sp-badge sp-P">P</span>Number Cruncher（3pt・お好み）</span><span class="item-desc">武器の1APコストあたりダメージ+2%。</span></div></li>
+        <li class="check-item"><input type="checkbox" data-id="p-p1"><img class="perk-card-img" src="cards/p-p1.webp" alt="Concentrated Fire" loading="lazy"><div><span class="item-title"><span class="sp-badge sp-P">P</span>Concentrated Fire</span><span class="item-desc" data-i18n="pp1_d">頭（弱点）をV.A.T.S.ロックするために必須。</span></div></li>
+        <li class="check-item"><input type="checkbox" data-id="p-p2"><img class="perk-card-img" src="cards/p-p2.webp" alt="Awareness" loading="lazy"><div><span class="item-title"><span class="sp-badge sp-P">P</span>Awareness (2pt)</span><span class="item-desc" data-i18n="pp2_d">PERスケールでV.A.T.S.命中率を底上げ。</span></div></li>
+        <li class="check-item"><input type="checkbox" data-id="p-p3"><img class="perk-card-img" src="cards/p-p3.webp" alt="Tank Killer" loading="lazy"><div><span class="item-title"><span class="sp-badge sp-P">P</span>Tank Killer (1–2pt)</span><span class="item-desc" data-i18n="pp3_d">全遠距離武器へ統合済（アーマー貫通 20% / 40%）。</span></div></li>
+        <li class="check-item"><input type="checkbox" data-id="p-p4"><img class="perk-card-img" src="cards/p-p4.webp" alt="Number Cruncher" loading="lazy"><div><span class="item-title" data-i18n-html="pp4_t"><span class="sp-badge sp-P">P</span>Number Cruncher（3pt・お好み）</span><span class="item-desc" data-i18n="pp4_d">武器の1APコストあたりダメージ+2%。</span></div></li>
       </ul>
 
-      <h3 class="sp-head sp-head-A"><span class="sp-badge sp-A">A</span>AGI（AP維持 ＆ 連射火力）</h3>
+      <h3 class="sp-head sp-head-A" data-i18n-html="sh_a"><span class="sp-badge sp-A">A</span>AGI（AP維持 ＆ 連射火力）</h3>
       <ul class="check-list">
-        <li class="check-item"><input type="checkbox" data-id="p-a1"><img class="perk-card-img" src="cards/p-a1.webp" alt="Action Boy" loading="lazy"><div><span class="item-title"><span class="sp-badge sp-A">A</span>Action Boy / Action Girl</span><span class="item-desc">AP回復速度を底上げ。</span></div></li>
-        <li class="check-item"><input type="checkbox" data-id="p-a2"><img class="perk-card-img" src="cards/p-a2.webp" alt="Adrenaline" loading="lazy"><div><span class="item-title"><span class="sp-badge sp-A">A</span>Adrenaline（2pt）</span><span class="item-desc">連続キルごとに+10%（最大+100%）。</span></div></li>
-        <li class="check-item"><input type="checkbox" data-id="p-a3"><img class="perk-card-img" src="cards/p-a3.webp" alt="Gunslinger" loading="lazy"><div><span class="item-title"><span class="sp-badge sp-A">A</span>Gunslinger / Guerrilla 系（オンスロート）</span><span class="item-desc">全遠距離対応のオンスロート体系で連射火力＆リロードUP。</span></div></li>
+        <li class="check-item"><input type="checkbox" data-id="p-a1"><img class="perk-card-img" src="cards/p-a1.webp" alt="Action Boy" loading="lazy"><div><span class="item-title"><span class="sp-badge sp-A">A</span>Action Boy / Action Girl</span><span class="item-desc" data-i18n="pa1_d">AP回復速度を底上げ。</span></div></li>
+        <li class="check-item"><input type="checkbox" data-id="p-a2"><img class="perk-card-img" src="cards/p-a2.webp" alt="Adrenaline" loading="lazy"><div><span class="item-title"><span class="sp-badge sp-A">A</span>Adrenaline (2pt)</span><span class="item-desc" data-i18n="pa2_d">連続キルごとに+10%（最大+100%）。</span></div></li>
+        <li class="check-item"><input type="checkbox" data-id="p-a3"><img class="perk-card-img" src="cards/p-a3.webp" alt="Gunslinger" loading="lazy"><div><span class="item-title" data-i18n-html="pa3_t"><span class="sp-badge sp-A">A</span>Gunslinger / Guerrilla 系（オンスロート）</span><span class="item-desc" data-i18n="pa3_d">全遠距離対応のオンスロート体系で連射火力＆リロードUP。</span></div></li>
       </ul>
 
-      <h3 class="sp-head sp-head-E"><span class="sp-badge sp-E">E</span>END（変異固定 ＆ 最大AP底上げ）</h3>
+      <h3 class="sp-head sp-head-E" data-i18n-html="sh_e"><span class="sp-badge sp-E">E</span>END（変異固定 ＆ 最大AP底上げ）</h3>
       <ul class="check-list">
-        <li class="check-item"><input type="checkbox" data-id="p-e1"><img class="perk-card-img" src="cards/p-e1.webp" alt="Starched Genes" loading="lazy"><div><span class="item-title"><span class="sp-badge sp-E">E</span>Starched Genes（1pt）</span><span class="item-desc">LCK枠からEND 1ptへお引っ越し済！</span></div></li>
-        <li class="check-item"><input type="checkbox" data-id="p-e2"><img class="perk-card-img" src="cards/p-e2.webp" alt="Thirst Quencher" loading="lazy"><div><span class="item-title"><span class="sp-badge sp-E">E</span>Thirst Quencher（1pt）</span><span class="item-desc">病気でない間、最大APを大幅底上げ。</span></div></li>
+        <li class="check-item"><input type="checkbox" data-id="p-e1"><img class="perk-card-img" src="cards/p-e1.webp" alt="Starched Genes" loading="lazy"><div><span class="item-title"><span class="sp-badge sp-E">E</span>Starched Genes (1pt)</span><span class="item-desc" data-i18n="pe1_d">LCK枠からEND 1ptへお引っ越し済！</span></div></li>
+        <li class="check-item"><input type="checkbox" data-id="p-e2"><img class="perk-card-img" src="cards/p-e2.webp" alt="Thirst Quencher" loading="lazy"><div><span class="item-title"><span class="sp-badge sp-E">E</span>Thirst Quencher (1pt)</span><span class="item-desc" data-i18n="pe2_d">病気でない間、最大APを大幅底上げ。</span></div></li>
       </ul>
     </section>
 
     <section id="tips">
-      <h2>⑤ ガリガリ博士の実体験メモ</h2>
-      <p>「リミットブレイクがまだ揃っていない…」という方もご安心ください！</p>
-      <p>博士自身も、<strong>リミットブレイクなし・不屈の必須Perkは1枚も外さず</strong>、Perk整理と武器に<strong>『ラッキーヒット』1個だけ</strong>で試したところ、普段使いが劇的に快適になりました。まずは今ある装備で快適さを体感するのが一番です！</p>
+      <h2 data-i18n="s5_h2">⑤ ガリガリ博士の実体験メモ</h2>
+      <p data-i18n="s5_p1">「リミットブレイクがまだ揃っていない…」という方もご安心ください！</p>
+      <p data-i18n-html="s5_p2">博士自身も、<strong>リミットブレイクなし・不屈の必須Perkは1枚も外さず</strong>、Perk整理と武器に<strong>『ラッキーヒット』1個だけ</strong>で試したところ、普段使いが劇的に快適になりました。まずは今ある装備で快適さを体感するのが一番です！</p>
     </section>
 
     <section id="videos">
-      <h2>📺 動画で仕組み＆実機の動きを確認！</h2>
-      <p>「なぜLCK 100でも2発1クリが出なくなったの？」という仕組みや、実機での快適なクリ連発映像は動画本編で詳しく解説しています。</p>
+      <h2 data-i18n="s6_h2">📺 動画で仕組み＆実機の動きを確認！</h2>
+      <p data-i18n="s6_p">「なぜLCK 100でも2発1クリが出なくなったの？」という仕組みや、実機での快適なクリ連発映像は動画本編で詳しく解説しています。</p>
       <div class="yt-cards">
         <a class="yt-card" href="https://youtu.be/XLbFMAhSMQk" target="_blank" rel="noopener">
-          <span class="yt-card-badge">▶ 本編動画（Vol.1）</span>
-          <span class="yt-card-title">昔の記憶を更新せよ Vol.1｜V.A.T.S.クリティカル＆LCK完全編</span>
-          <span class="yt-card-desc">新仕様の罠・必要LCK早見表・実機2発1クリ連発＆おすすめ構成を9分で完全解説！</span>
+          <span class="yt-card-badge" data-i18n="v1_b">▶ 本編動画（Vol.1）</span>
+          <span class="yt-card-title" data-i18n="v1_t">昔の記憶を更新せよ Vol.1｜V.A.T.S.クリティカル＆LCK完全編</span>
+          <span class="yt-card-desc" data-i18n="v1_d">新仕様の罠・必要LCK早見表・実機2発1クリ連発＆おすすめ構成を9分で完全解説！</span>
         </a>
         <a class="yt-card sub-card" href="https://youtu.be/p73bI-h1dFU" target="_blank" rel="noopener">
-          <span class="yt-card-badge">▶ あわせて見たい総集編（Vol.0）</span>
-          <span class="yt-card-title">昔の記憶を更新せよ Vol.0｜現行Live激変ポイント総まとめ</span>
-          <span class="yt-card-desc">V.A.T.S.以外にも大きく変わった防御・武器Perk・レジェンダリーの新常識を一気におさらい！</span>
+          <span class="yt-card-badge" data-i18n="v0_b">▶ あわせて見たい総集編（Vol.0）</span>
+          <span class="yt-card-title" data-i18n="v0_t">昔の記憶を更新せよ Vol.0｜現行Live激変ポイント総まとめ</span>
+          <span class="yt-card-desc" data-i18n="v0_d">V.A.T.S.以外にも大きく変わった防御・武器Perk・レジェンダリーの新常識を一気におさらい！</span>
         </a>
       </div>
     </section>
   </main>
 
   <footer>
-    <p>制作：ガリガリ博士のFallout 76 攻略チャンネル</p>
-    <p><a href="../">← 攻略サイトトップへ戻る</a></p>
+    <p data-i18n="ft1">制作：ガリガリ博士のFallout 76 攻略チャンネル</p>
+    <p><a href="../" data-i18n="ft2">← 攻略サイトトップへ戻る</a></p>
   </footer>
 
   <script>
     const STORAGE_KEY = "fo76_vats_crit_vol1_checks_v1";
+    const LANG_KEY = "fo76_vats_crit_vol1_lang_v1";
     const boxes = Array.from(document.querySelectorAll('input[type="checkbox"][data-id]'));
     const progText = document.getElementById("prog-text");
     const resetBtn = document.getElementById("reset-btn");
+
+    const I18N_EN = {
+      title: "V.A.T.S. Crit Every 2nd Shot Cheat Sheet | Garigari Hakase Fallout 76",
+      badge: "Update Your Old Memory Vol.1 — Official Cheat Sheet",
+      h1: "V.A.T.S. Crit Every 2nd Shot — Complete Build Guide",
+      sub: "Fallout 76 Current Live Specs (Dec 2026) | Checklist saves automatically",
+      nav1: "① LCK Table",
+      nav2: "② 2 Presets",
+      nav3: "③ Gear Mods",
+      nav4: "④ Perk Checklist",
+      nav5: "⑤ Pro Tips",
+      yt_top: "▶ Watch Full Guide & Gameplay (YouTube Vol.1)",
+      prog_label: "Checklist Progress: ",
+      reset_btn: "Reset Checks",
+      confirm_reset: "Reset all checked items?",
+      s1_h2: "① Required LCK Table (Crit Every 2nd Shot)",
+      s1_p: "Assumes LCK Perk <strong>Critical Savvy ★3</strong> (55% meter cost). Under current live rules, LCK caps at 45 charge even at LCK 100, so <strong>Limit-Breaking</strong> or <strong>Lucky Hit</strong> is required.",
+      th1: "Limit-Breaking<br>(Armor ★4)",
+      th2: "Without<br>Lucky Hit",
+      th3: "With Lucky Hit<br>(Weapon ★3)",
+      r5: "<strong>5 pcs</strong> (27.5% cost)",
+      r4: "<strong>4 pcs</strong>",
+      r3: "<strong>3 pcs</strong>",
+      r2: "<strong>2 pcs</strong>",
+      r1: "<strong>1 pc</strong>",
+      r0: "<strong>0 pcs (None)</strong>",
+      r0_ng: "Impossible (Even LCK 100)",
+      s1_note: "<strong>LCK Boost Tip:</strong> New Underarmor styles also boost LCK (<strong>Raider Style: LCK +5</strong> / <strong>Vault Style: LCK +3</strong>).",
+      s2_h2: "② Copy-and-Play Recommended Presets",
+      p_a_t: "[Type A] Starter — Easy to Build",
+      p_a_d: "Armor ★4 <strong>Limit-Breaking x2</strong> + Weapon ★3 <strong>Lucky Hit</strong> → Crit every 2nd shot at just <strong>LCK 18</strong>! (LCK 28 with 1 pc)",
+      p_b_t: "[Type B] Endgame — Infinite Crit Loop",
+      p_b_d: "Armor ★4 <strong>Limit-Breaking x5 (LCK 16)</strong> + Any Weapon ★3 (e.g. VATS Optimized) + Weapon ★4 <strong>Conductor's</strong> for infinite HP & AP!",
+      s3_h2: "③ Armor & Weapon Legendary Checklist",
+      s3_a: "Armor & Underarmor",
+      ga1_t: "Armor ★1: Unyielding (Low HP) / Overeater's / Bolstering",
+      ga1_d: "Use Unyielding for easy LCK on Low HP. Mix in defensive ★1 pieces as needed.",
+      ga2_t: "Armor ★2: Luck (+2 LCK) / Powered (AP Regen)",
+      ga2_d: "Slot Luck until you hit your target LCK, then Powered for AP recovery.",
+      ga4_t: "Armor ★4: Limit-Breaking (Required Pieces)",
+      ga4_d: "Fill extra slots with Ranger's (+5% Ranged DMG) or Rejuvenator's for PA.",
+      gua_t: "Underarmor: Raider Style (LCK +5)",
+      gua_d: "Or Vault Style (INT +5 / LCK +3 / END +2).",
+      s3_w: "Weapons (Fixer / Handmade / Railway Rifle, etc.)",
+      gw1_t: "Weapon ★1: Quad / Furious / Bloodied",
+      gw1_d: "Quad for sustained fire without reloading; Furious pairs great with Onslaught.",
+      gw2_t: "Weapon ★2: Rapid (Fire Rate) / Vital (Crit DMG)",
+      gw2_d: "Rapid for smooth DPS; Vital for bigger critical hits.",
+      gw3_t: "Weapon ★3: Lucky Hit (Type A) / V.A.T.S. Optimized (Type B)",
+      gw3_d: "Lucky Hit (+15% Crit Charge) is huge if you have fewer Limit-Breaking pieces.",
+      gw4_t: "Weapon ★4: Conductor's / Pin-Pointer's",
+      gw4_d: "Conductor's restores HP & AP on Crits for infinite V.A.T.S.; Pin-Pointer's for raw weakspot damage.",
+      s4_h2: "④ Current Live Perk Checklist",
+      sh_l: '<span class="sp-badge sp-L">L</span>LUCK (Core Criticals)',
+      pl1_t: '<span class="sp-badge sp-L">L</span>Critical Savvy ★3 (Mandatory)',
+      pl1_d: "Reduces critical meter consumption to 55%.",
+      pl2_d: "Significantly boosts critical hit damage.",
+      pl3_d: "Restores AP on V.A.T.S. kills to keep firing.",
+      pl4_d: "Deflects ranged attacks scaling with LCK.",
+      sh_p: '<span class="sp-badge sp-P">P</span>PERCEPTION (Accuracy & Penetration)',
+      pp1_d: "Essential for targeting weakspots (headshots) in V.A.T.S.",
+      pp2_d: "Boosts V.A.T.S. accuracy scaling with PER.",
+      pp3_d: "Now works with all ranged weapons (20% / 40% Armor Penetration).",
+      pp4_t: '<span class="sp-badge sp-P">P</span>Number Cruncher (3pt, Optional)',
+      pp4_d: "+2% damage per 1 AP cost of your weapon.",
+      sh_a: '<span class="sp-badge sp-A">A</span>AGILITY (AP Regen & DPS)',
+      pa1_d: "Faster AP regeneration.",
+      pa2_d: "+10% damage per kill streak (up to +100%).",
+      pa3_t: '<span class="sp-badge sp-A">A</span>Gunslinger / Guerrilla (Onslaught)',
+      pa3_d: "Universal ranged Onslaught perks for sustained fire & faster reloads.",
+      sh_e: '<span class="sp-badge sp-E">E</span>ENDURANCE (Mutations & Max AP)',
+      pe1_d: "Moved from LCK to END (1pt) in live updates!",
+      pe2_d: "Massively boosts Max AP while not diseased.",
+      s5_h2: "⑤ Garigari Hakase's Field Notes",
+      s5_p1: "Don't have Limit-Breaking ★4 mods yet? No worries!",
+      s5_p2: "Even <strong>without Limit-Breaking and keeping all core Unyielding perks</strong>, simply organizing perks and adding <strong>one Lucky Hit ★3 mod</strong> made everyday gameplay dramatically smoother. Try it with your current gear first!",
+      s6_h2: "📺 Watch the Video for Full Breakdown & Gameplay!",
+      s6_p: "See why LCK 100 alone no longer crits every 2nd shot, plus live gameplay demonstrations on YouTube (auto-translated captions available).",
+      v1_b: "▶ Main Video (Vol.1)",
+      v1_t: "Update Your Old Memory Vol.1 | V.A.T.S. Critical & LCK Complete Guide",
+      v1_d: "New LCK cap, required LCK table, live 2-shot crit gameplay & copy-paste builds in 9 mins!",
+      v0_b: "▶ Watch Overview (Vol.0)",
+      v0_t: "Update Your Old Memory Vol.0 | Major Live Meta Changes Summary",
+      v0_d: "Catch up on all major Defense, Weapon Perk & Legendary reworks at once!",
+      ft1: "Created by Garigari Hakase Fallout 76 Guide Channel",
+      ft2: "← Back to Guide Home"
+    };
+
+    // 日本語原文をDOMから自動退避
+    const I18N_JA = { title: document.title, confirm_reset: "チェックをすべてリセットしますか？" };
+    document.querySelectorAll("[data-i18n]").forEach(el => { I18N_JA[el.dataset.i18n] = el.textContent; });
+    document.querySelectorAll("[data-i18n-html]").forEach(el => { I18N_JA[el.dataset.i18nHtml] = el.innerHTML; });
+
+    let currentLang = "ja";
+    function applyLang(lang, save = true) {
+      currentLang = lang === "en" ? "en" : "ja";
+      const dict = currentLang === "en" ? I18N_EN : I18N_JA;
+      document.documentElement.lang = currentLang;
+      document.title = dict.title;
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        if (dict[el.dataset.i18n] !== undefined) el.textContent = dict[el.dataset.i18n];
+      });
+      document.querySelectorAll("[data-i18n-html]").forEach(el => {
+        if (dict[el.dataset.i18nHtml] !== undefined) el.innerHTML = dict[el.dataset.i18nHtml];
+      });
+      document.getElementById("btn-ja").classList.toggle("active", currentLang === "ja");
+      document.getElementById("btn-en").classList.toggle("active", currentLang === "en");
+      if (save) { try { localStorage.setItem(LANG_KEY, currentLang); } catch {} }
+    }
+
+    document.getElementById("btn-ja").addEventListener("click", () => applyLang("ja", true));
+    document.getElementById("btn-en").addEventListener("click", () => applyLang("en", true));
 
     function loadState() {
       try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); }
@@ -548,11 +698,22 @@
       });
     });
     resetBtn.addEventListener("click", () => {
-      if (!confirm("チェックをすべてリセットしますか？")) return;
+      const msg = currentLang === "en" ? I18N_EN.confirm_reset : I18N_JA.confirm_reset;
+      if (!confirm(msg)) return;
       boxes.forEach(cb => { cb.checked = false; state[cb.dataset.id] = false; });
       saveState(state);
       updateUI();
     });
+
+    // 保存済み言語 → なければブラウザ言語（日本語以外は自動で英語表示）
+    let savedLang = null;
+    try { savedLang = localStorage.getItem(LANG_KEY); } catch {}
+    if (savedLang === "ja" || savedLang === "en") {
+      applyLang(savedLang, false);
+    } else {
+      const navLang = (navigator.language || "ja").toLowerCase();
+      applyLang(navLang.startsWith("ja") ? "ja" : "en", false);
+    }
     updateUI();
   </script>
 </body>
