@@ -93,6 +93,57 @@
       font-size: 14px;
       box-shadow: 0 4px 12px rgba(220, 38, 38, 0.35);
     }
+    .yt-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin: 20px 0 0;
+      padding: 13px 16px;
+      background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 15px;
+      box-shadow: 0 4px 14px rgba(220, 38, 38, 0.4);
+    }
+    .yt-float {
+      position: fixed;
+      right: 14px;
+      bottom: 16px;
+      z-index: 40;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 15px;
+      background: #dc2626;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 13px;
+      border: 1.5px solid rgba(255, 255, 255, 0.3);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+    }
+    .yt-float:hover, .yt-bottom:hover, .yt-banner:hover, .yt-jump:hover {
+      filter: brightness(1.08);
+    }
+    .yt-jump {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 9px;
+      padding: 6px 12px;
+      background: rgba(220, 38, 38, 0.16);
+      color: #fca5a5;
+      border: 1px solid rgba(220, 38, 38, 0.55);
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 800;
+      align-self: flex-start;
+    }
     .filter-bar {
       display: flex;
       gap: 8px;
@@ -118,7 +169,7 @@
       border-color: var(--accent);
     }
     main {
-      max-width: 720px;
+      max-width: 820px;
       margin: 0 auto;
       padding: 8px 14px 0;
     }
@@ -126,31 +177,97 @@
       background: var(--card);
       border: 1px solid var(--card-border);
       border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 14px;
+      overflow: hidden;
+      margin-bottom: 16px;
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+      display: flex;
+      flex-direction: column;
     }
     .item-card.buy {
-      border-color: rgba(245, 185, 45, 0.75);
+      border: 2px solid rgba(245, 185, 45, 0.85);
       background: linear-gradient(180deg, #1b273d 0%, #141e30 100%);
     }
-    .card-head {
-      display: flex;
-      gap: 12px;
-      align-items: flex-start;
+    .card-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #0b101a;
+      overflow: hidden;
+      border-bottom: 1px solid var(--card-border);
+    }
+    .item-card.buy .card-media {
+      border-bottom-color: rgba(245, 185, 45, 0.45);
     }
     .thumb {
-      width: 96px;
-      height: 96px;
-      border-radius: 10px;
+      width: 100%;
+      height: 100%;
       object-fit: cover;
-      flex: 0 0 96px;
-      border: 1px solid #334a73;
-      background: #0b101a;
+      display: block;
+      transition: opacity 0.15s ease;
     }
-    .card-meta {
+    .media-caption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 6px 10px;
+      background: linear-gradient(transparent, rgba(9, 13, 22, 0.88));
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .media-nav {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .nav-btn {
+      background: rgba(21, 31, 49, 0.85);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .nav-btn:hover {
+      background: var(--accent);
+      color: #111827;
+      border-color: var(--accent);
+    }
+    .card-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
       flex: 1;
       min-width: 0;
+    }
+    @media (min-width: 620px) {
+      .item-card {
+        flex-direction: row;
+        align-items: stretch;
+      }
+      .card-media {
+        flex: 0 0 48%;
+        width: 48%;
+        aspect-ratio: auto;
+        min-height: 230px;
+        border-bottom: none;
+        border-right: 1px solid var(--card-border);
+      }
+      .item-card.buy .card-media {
+        border-right-color: rgba(245, 185, 45, 0.45);
+      }
+      .card-body {
+        flex: 1;
+        padding: 16px 18px;
+      }
     }
     .tags {
       display: flex;
@@ -216,11 +333,53 @@
       padding: 3px 0;
     }
     .contents-list {
-      margin: 6px 0 0;
-      padding-left: 18px;
-      color: #cbd5e1;
+      margin: 8px 0 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
     }
-    .contents-list li { margin-bottom: 3px; }
+    .contents-list li {
+      margin: 0;
+    }
+    .item-pick {
+      width: 100%;
+      text-align: left;
+      background: #1a263d;
+      color: #dbe7fa;
+      border: 1px solid #2e4369;
+      border-radius: 7px;
+      padding: 6px 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      transition: all 0.12s ease;
+    }
+    .item-pick:hover {
+      border-color: var(--cyan);
+      background: #223352;
+    }
+    .item-pick.active {
+      background: rgba(245, 185, 45, 0.18);
+      border-color: var(--accent);
+      color: #fde68a;
+      font-weight: 800;
+    }
+    .item-pick .cam {
+      font-size: 11px;
+      opacity: 0.85;
+      flex-shrink: 0;
+    }
+    .item-text-only {
+      padding: 5px 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
     .related {
       margin-top: 24px;
       padding: 14px;
@@ -285,230 +444,316 @@
 
   <main id="itemList">
     <!-- 1 -->
-    <article class="item-card buy" data-cat="buy">
-      <div class="card-head">
-        <img class="thumb" src="img/item_01.jpg" alt="フィール・ザ・グロウ・クリメイターバンドル" loading="lazy" />
-        <div class="card-meta">
-          <div class="tags">
-            <span class="tag tag-buy">🔥 買い推奨</span>
-            <span class="tag tag-1st">1st限定</span>
-            <span class="tag tag-off">50%オフ</span>
-          </div>
-          <h2 class="item-title">1. フィール・ザ・グロウ・クリメイターバンドル</h2>
-          <div class="price-row">
-            <span class="price-now">500 ATOM</span>
-            <span class="price-orig">1,000 ATOM</span>
+    <article class="item-card buy" data-cat="buy" data-gallery="img/01_feel_the_glow_00.jpg|バンドル全体,img/01_feel_the_glow_01.jpg|ライト・エム・アップ重火器ラック,img/01_feel_the_glow_02.jpg|ライト・エム・アップPAステーション,img/01_feel_the_glow_03.jpg|ライト・エム・アップ塗装(クリメイター)">
+      <div class="card-media">
+        <img class="thumb" src="img/01_feel_the_glow_00.jpg" alt="フィール・ザ・グロウ・クリメイターバンドル" loading="lazy" />
+        <div class="media-caption">
+          <span class="cap-label">バンドル全体 (1/4)</span>
+          <div class="media-nav">
+            <button class="nav-btn" type="button" onclick="stepMedia(this,-1)">◀</button>
+            <button class="nav-btn" type="button" onclick="stepMedia(this,1)">▶</button>
           </div>
         </div>
       </div>
-      <div class="point-box">
-        今回唯一の<strong>Fallout 1st限定半額枠</strong>！クリメイター愛用者＆PAステーション・重火器ラックをまとめて500Aで揃えたいならコスパ抜群。
+      <div class="card-body">
+        <div class="tags">
+          <span class="tag tag-buy">🔥 買い推奨</span>
+          <span class="tag tag-1st">1st限定</span>
+          <span class="tag tag-off">50%オフ</span>
+        </div>
+        <h2 class="item-title">1. フィール・ザ・グロウ・クリメイターバンドル</h2>
+        <div class="price-row">
+          <span class="price-now">500 ATOM</span>
+          <span class="price-orig">1,000 ATOM</span>
+        </div>
+        <div class="point-box">
+          今回唯一の<strong>Fallout 1st限定半額枠</strong>！クリメイター愛用者＆PAステーション・重火器ラックをまとめて500Aで揃えたいならコスパ抜群。
+        </div>
+        <a class="yt-jump" href="https://youtu.be/G-pad0rtnAw?t=45" target="_blank" rel="noopener">▶ <span data-lang="ja">動画でこの解説を見る（00:45〜）</span><span data-lang="en">Watch in Video (00:45)</span></a>
+        <details open>
+          <summary>収録内容（全3点・タップで画像切替）</summary>
+          <ul class="contents-list">
+            <li><button type="button" class="item-pick active" data-idx="0" onclick="pickMedia(this,0)"><span>📦 バンドル全体（メイン画像）</span><span class="cam">🖼</span></button></li>
+            <li><button type="button" class="item-pick" data-idx="1" onclick="pickMedia(this,1)"><span>ライト・エム・アップ重火器ラック</span><span class="cam">👁 見る</span></button></li>
+            <li><button type="button" class="item-pick" data-idx="2" onclick="pickMedia(this,2)"><span>ライト・エム・アップのパワーアーマーステーション</span><span class="cam">👁 見る</span></button></li>
+            <li><button type="button" class="item-pick" data-idx="3" onclick="pickMedia(this,3)"><span>ライト・エム・アップ塗装(クリメイター)</span><span class="cam">👁 見る</span></button></li>
+          </ul>
+        </details>
       </div>
-      <details>
-        <summary>収録内容（全3点）を見る</summary>
-        <ul class="contents-list">
-          <li>ライト・エム・アップ重火器ラック</li>
-          <li>ライト・エム・アップのパワーアーマーステーション</li>
-          <li>ライト・エム・アップ塗装(クリメイター)</li>
-        </ul>
-      </details>
     </article>
 
-    <!-- 8 (highlighted near top or keep order 1-9? Keep 1-9 order so it matches video!) -->
     <!-- 2 -->
-    <article class="item-card" data-cat="taste">
-      <div class="card-head">
-        <img class="thumb" src="img/item_02.jpg" alt="フォールンスターバンドル" loading="lazy" />
-        <div class="card-meta">
-          <div class="tags">
-            <span class="tag tag-skip">🎨 好みで</span>
-            <span class="tag tag-off">20%オフ</span>
-          </div>
-          <h2 class="item-title">2. フォールンスターバンドル</h2>
-          <div class="price-row">
-            <span class="price-now">1,440 ATOM</span>
-            <span class="price-orig">1,800 ATOM</span>
+    <article class="item-card" data-cat="taste" data-gallery="img/02_fallen_star_00.jpg|バンドル全体,img/02_fallen_star_01.jpg|スターライト,img/02_fallen_star_02.jpg|墜落したレッドスター,img/02_fallen_star_03.jpg|鉄工所のパワーアーマーステーション,img/02_fallen_star_04.jpg|宇宙遊泳のエモート,img/02_fallen_star_05.jpg|スペースクレート,img/02_fallen_star_06.jpg|アストロハーベスト・ジェネレータ - 核融合">
+      <div class="card-media">
+        <img class="thumb" src="img/02_fallen_star_00.jpg" alt="フォールンスターバンドル" loading="lazy" />
+        <div class="media-caption">
+          <span class="cap-label">バンドル全体 (1/7)</span>
+          <div class="media-nav">
+            <button class="nav-btn" type="button" onclick="stepMedia(this,-1)">◀</button>
+            <button class="nav-btn" type="button" onclick="stepMedia(this,1)">▶</button>
           </div>
         </div>
       </div>
-      <div class="point-box">
-        宇宙・SFテーマのC.A.M.P.向け7点セット。核融合ジェネレータや宇宙遊泳エモートが欲しい人向け。実用最優先なら見送りOK。
+      <div class="card-body">
+        <div class="tags">
+          <span class="tag tag-skip">🎨 好みで</span>
+          <span class="tag tag-off">20%オフ</span>
+        </div>
+        <h2 class="item-title">2. フォールンスターバンドル</h2>
+        <div class="price-row">
+          <span class="price-now">1,440 ATOM</span>
+          <span class="price-orig">1,800 ATOM</span>
+        </div>
+        <div class="point-box">
+          宇宙・SFテーマのC.A.M.P.向け7点セット。核融合ジェネレータや宇宙遊泳エモートが欲しい人向け。実用最優先なら見送りOK。
+        </div>
+        <a class="yt-jump" href="https://youtu.be/G-pad0rtnAw?t=91" target="_blank" rel="noopener">▶ <span data-lang="ja">動画でこの解説を見る（01:31〜）</span><span data-lang="en">Watch in Video (01:31)</span></a>
+        <details>
+          <summary>収録内容（全7点・タップで画像切替）</summary>
+          <ul class="contents-list">
+            <li><button type="button" class="item-pick active" data-idx="0" onclick="pickMedia(this,0)"><span>📦 バンドル全体（メイン画像）</span><span class="cam">🖼</span></button></li>
+            <li><button type="button" class="item-pick" data-idx="1" onclick="pickMedia(this,1)"><span>スターライト</span><span class="cam">👁 見る</span></button></li>
+            <li><button type="button" class="item-pick" data-idx="2" onclick="pickMedia(this,2)"><span>墜落したレッドスター</span><span class="cam">👁 見る</span></button></li>
+            <li><button type="button" class="item-pick" data-idx="3" onclick="pickMedia(this,3)"><span>鉄工所のパワーアーマーステーション</span><span class="cam">👁 見る</span></button></li>
+            <li><button type="button" class="item-pick" data-idx="4" onclick="pickMedia(this,4)"><span>宇宙遊泳のエモート</span><span class="cam">👁 見る</span></button></li>
+            <li><button type="button" class="item-pick" data-idx="5" onclick="pickMedia(this,5)"><span>スペースクレート</span><span class="cam">👁 見る</span></button></li>
+            <li><button type="button" class="item-pick" data-idx="6" onclick="pickMedia(this,6)"><span>アストロハーベスト・ジェネレータ - 核融合</span><span class="cam">👁 見る</span></button></li>
+            <li class="item-text-only">🏷 プレイヤーの称号"宇宙飛行士"（サフィックス）</li>
+          </ul>
+        </details>
       </div>
-      <details>
-        <summary>収録内容（全7点）を見る</summary>
-        <ul class="contents-list">
-          <li>プレイヤーの称号"宇宙飛行士"（サフィックス）</li>
-          <li>スターライト / 墜落したレッドスター</li>
-          <li>鉄工所のパワーアーマーステーション</li>
-          <li>宇宙遊泳のエモート / スペースクレート</li>
-          <li>アストロハーベスト・ジェネレータ - 核融合</li>
-        </ul>
-      </details>
     </article>
 
     <!-- 3 -->
-    <article class="item-card" data-cat="taste">
-      <div class="card-head">
-        <img class="thumb" src="img/item_03.jpg" alt="放棄されたバンドル" loading="lazy" />
-        <div class="card-meta">
-          <div class="tags">
-            <span class="tag tag-skip">🎨 好みで</span>
-            <span class="tag tag-off">20%オフ</span>
-          </div>
-          <h2 class="item-title">3. 放棄されたバンドル</h2>
-          <div class="price-row">
-            <span class="price-now">1,200 ATOM</span>
-            <span class="price-orig">1,500 ATOM</span>
+    <article class="item-card" data-cat="taste" data-gallery="img/03_abandoned_00.jpg|バンドル全体,img/03_abandoned_01.jpg|レッカー車PAステーション,img/03_abandoned_02.jpg|行き止まりの看板,img/03_abandoned_03.jpg|ヘビの剥製,img/03_abandoned_04.jpg|ファイヤーブランドのライトセット,img/03_abandoned_05.jpg|放棄された基地①,img/03_abandoned_06.jpg|放棄された基地②,img/03_abandoned_07.jpg|ウェスタン・ダスター①,img/03_abandoned_08.jpg|ウェスタン・ダスター②">
+      <div class="card-media">
+        <img class="thumb" src="img/03_abandoned_00.jpg" alt="放棄されたバンドル" loading="lazy" />
+        <div class="media-caption">
+          <span class="cap-label">バンドル全体 (1/9)</span>
+          <div class="media-nav">
+            <button class="nav-btn" type="button" onclick="stepMedia(this,-1)">◀</button>
+            <button class="nav-btn" type="button" onclick="stepMedia(this,1)">▶</button>
           </div>
         </div>
       </div>
-      <div class="point-box">
-        荒廃・廃墟系C.A.M.P.の雰囲気づくりに強い7点セット。レッカー車PAステーションやウェスタン・ダスターが目当てなら検討。
+      <div class="card-body">
+        <div class="tags">
+          <span class="tag tag-skip">🎨 好みで</span>
+          <span class="tag tag-off">20%オフ</span>
+        </div>
+        <h2 class="item-title">3. 放棄されたバンドル</h2>
+        <div class="price-row">
+          <span class="price-now">1,200 ATOM</span>
+          <span class="price-orig">1,500 ATOM</span>
+        </div>
+        <div class="point-box">
+          荒廃・廃墟系C.A.M.P.の雰囲気づくりに強い7点セット。レッカー車PAステーションやウェスタン・ダスターが目当てなら検討。
+        </div>
+        <a class="yt-jump" href="https://youtu.be/G-pad0rtnAw?t=135" target="_blank" rel="noopener">▶ <span data-lang="ja">動画でこの解説を見る（02:15〜）</span><span data-lang="en">Watch in Video (02:15)</span></a>
+        <details>
+          <summary>収録内容（全7点・タップで画像切替）</summary>
+          <ul class="contents-list">
+            <li><button type="button" class="item-pick active" data-idx="0" onclick="pickMedia(this,0)"><span>📦 バンドル全体（メイン画像）</span><span class="cam">🖼</span></button></li>
+            <li><button type="button" class="item-pick" data-idx="1" onclick="pickMedia(this,1)"><span>レッカー車パワーアーマーステーション</span><span class="cam">👁 見る</span></button></li>
+            <li><button type="button" class="item-pick" data-idx="2" onclick="pickMedia(this,2)"><span>行き止まりの看板</span><span class="cam">👁 見る</span></button></li>
+            <li><button type="button" class="item-pick" data-idx="3" onclick="pickMedia(this,3)"><span>ヘビの剥製</span><span class="cam">👁 見る</span></button></li>
+            <li><button type="button" class="item-pick" data-idx="4" onclick="pickMedia(this,4)"><span>ファイヤーブランドのライトセット</span><span class="cam">👁 見る</span></button></li>
+            <li><button type="button" class="item-pick" data-idx="5" onclick="pickMedia(this,5)"><span>放棄された基地</span><span class="cam">👁 見る</span></button></li>
+            <li><button type="button" class="item-pick" data-idx="7" onclick="pickMedia(this,7)"><span>ウェスタン・ダスター</span><span class="cam">👁 見る</span></button></li>
+            <li class="item-text-only">🏷 プレイヤーの称号"放棄された"（プレフィックス）</li>
+          </ul>
+        </details>
       </div>
-      <details>
-        <summary>収録内容（全7点）を見る</summary>
-        <ul class="contents-list">
-          <li>プレイヤーの称号"放棄された"（プレフィックス）</li>
-          <li>レッカー車パワーアーマーステーション</li>
-          <li>行き止まりの看板 / ヘビの剥製</li>
-          <li>ファイヤーブランドのライトセット / 放棄された基地 / ウェスタン・ダスター</li>
-        </ul>
-      </details>
     </article>
 
     <!-- 4 -->
-    <article class="item-card buy" data-cat="buy">
-      <div class="card-head">
-        <img class="thumb" src="img/item_04.jpg" alt="狩猟後バンドル" loading="lazy" />
-        <div class="card-meta">
-          <div class="tags">
-            <span class="tag tag-buy">🔥 実用・買い</span>
-            <span class="tag tag-off">20%オフ</span>
-          </div>
-          <h2 class="item-title">4. 狩猟後バンドル</h2>
-          <div class="price-row">
-            <span class="price-now">1,120 ATOM</span>
-            <span class="price-orig">1,400 ATOM</span>
+    <article class="item-card buy" data-cat="buy" data-gallery="img/04_post_hunt_00.jpg|バンドル全体,img/04_post_hunt_01.jpg|ラッドスタッグ肉処理ステーション,img/04_post_hunt_02.jpg|骨董品の看板,img/04_post_hunt_03.jpg|ウォルナットパネルの壁紙,img/04_post_hunt_04.jpg|「もう一回」のエモート,img/04_post_hunt_05.jpg|バイオリンチェア,img/04_post_hunt_06.jpg|ヘリンボーンの赤レンガの床と土台">
+      <div class="card-media">
+        <img class="thumb" src="img/04_post_hunt_00.jpg" alt="狩猟後バンドル" loading="lazy" />
+        <div class="media-caption">
+          <span class="cap-label">バンドル全体 (1/7)</span>
+          <div class="media-nav">
+            <button class="nav-btn" type="button" onclick="stepMedia(this,-1)">◀</button>
+            <button class="nav-btn" type="button" onclick="stepMedia(this,1)">▶</button>
           </div>
         </div>
       </div>
-      <div class="point-box">
-        資源生成の<strong>『ラッドスタッグ肉処理ステーション』</strong>入り！肉食動物ビルド・所持重量バフ（ラッドスタッグのグリル）を毎日楽したい人におすすめ。※一部所持済みの場合は割引補正あり。
+      <div class="card-body">
+        <div class="tags">
+          <span class="tag tag-buy">🔥 実用・買い</span>
+          <span class="tag tag-off">20%オフ</span>
+        </div>
+        <h2 class="item-title">4. 狩猟後バンドル</h2>
+        <div class="price-row">
+          <span class="price-now">1,120 ATOM</span>
+          <span class="price-orig">1,400 ATOM</span>
+        </div>
+        <div class="point-box">
+          資源生成の<strong>『ラッドスタッグ肉処理ステーション』</strong>入り！肉食動物ビルド・所持重量バフ（ラッドスタッグのグリル）を毎日楽したい人におすすめ。※一部所持済みの場合は割引補正あり。
+        </div>
+        <a class="yt-jump" href="https://youtu.be/G-pad0rtnAw?t=174" target="_blank" rel="noopener">▶ <span data-lang="ja">動画でこの解説を見る（02:54〜）</span><span data-lang="en">Watch in Video (02:54)</span></a>
+        <details>
+          <summary>収録内容（全6点・タップで画像切替）</summary>
+          <ul class="contents-list">
+            <li><button type="button" class="item-pick active" data-idx="0" onclick="pickMedia(this,0)"><span>📦 バンドル全体（メイン画像）</span><span class="cam">🖼</span></button></li>
+            <li><button type="button" class="item-pick" data-idx="1" onclick="pickMedia(this,1)"><span><strong>ラッドスタッグ肉処理ステーション（資源生成）</strong></span><span class="cam">👁 見る</span></button></li>
+            <li><button type="button" class="item-pick" data-idx="2" onclick="pickMedia(this,2)"><span>骨董品の看板</span><span class="cam">👁 見る</span></button></li>
+            <li><button type="button" class="item-pick" data-idx="3" onclick="pickMedia(this,3)"><span>ウォルナットパネルの壁紙</span><span class="cam">👁 見る</span></button></li>
+            <li><button type="button" class="item-pick" data-idx="4" onclick="pickMedia(this,4)"><span>「もう一回」のエモート</span><span class="cam">👁 見る</span></button></li>
+            <li><button type="button" class="item-pick" data-idx="5" onclick="pickMedia(this,5)"><span>バイオリンチェア</span><span class="cam">👁 見る</span></button></li>
+            <li><button type="button" class="item-pick" data-idx="6" onclick="pickMedia(this,6)"><span>ヘリンボーンの赤レンガの床と土台</span><span class="cam">👁 見る</span></button></li>
+          </ul>
+        </details>
       </div>
-      <details>
-        <summary>収録内容（全6点）を見る</summary>
-        <ul class="contents-list">
-          <li><strong>ラッドスタッグ肉処理ステーション（資源生成）</strong></li>
-          <li>骨董品の看板 / ウォルナットパネルの壁紙</li>
-          <li>「もう一回」のエモート / バイオリンチェア</li>
-          <li>ヘリンボーンの赤レンガの床と土台</li>
-        </ul>
-      </details>
     </article>
 
     <!-- 5 -->
-    <article class="item-card" data-cat="taste">
-      <div class="card-head">
-        <img class="thumb" src="img/item_05.jpg" alt="ノコギリ刃の衣装" loading="lazy" />
-        <div class="card-meta">
-          <div class="tags">
-            <span class="tag tag-skip">🎨 見た目</span>
-            <span class="tag tag-off">20%オフ</span>
-          </div>
-          <h2 class="item-title">5. ノコギリ刃の衣装</h2>
-          <div class="price-row">
-            <span class="price-now">560 ATOM</span>
-            <span class="price-orig">700 ATOM</span>
+    <article class="item-card" data-cat="taste" data-gallery="img/05_sawtooth_00.jpg|ノコギリ刃の衣装①,img/05_sawtooth_01.jpg|ノコギリ刃の衣装②,img/05_sawtooth_02.jpg|ノコギリ刃の衣装③">
+      <div class="card-media">
+        <img class="thumb" src="img/05_sawtooth_00.jpg" alt="ノコギリ刃の衣装" loading="lazy" />
+        <div class="media-caption">
+          <span class="cap-label">ノコギリ刃の衣装① (1/3)</span>
+          <div class="media-nav">
+            <button class="nav-btn" type="button" onclick="stepMedia(this,-1)">◀</button>
+            <button class="nav-btn" type="button" onclick="stepMedia(this,1)">▶</button>
           </div>
         </div>
       </div>
-      <div class="point-box">
-        衣装＋マスクの2点セット（アーマー作業台で作製）。レイダー系・ワイルドな見た目好きなら。
+      <div class="card-body">
+        <div class="tags">
+          <span class="tag tag-skip">🎨 見た目</span>
+          <span class="tag tag-off">20%オフ</span>
+        </div>
+        <h2 class="item-title">5. ノコギリ刃の衣装</h2>
+        <div class="price-row">
+          <span class="price-now">560 ATOM</span>
+          <span class="price-orig">700 ATOM</span>
+        </div>
+        <div class="point-box">
+          衣装＋マスクの2点セット（アーマー作業台で作製）。レイダー系・ワイルドな見た目好きなら。
+        </div>
+        <a class="yt-jump" href="https://youtu.be/G-pad0rtnAw?t=225" target="_blank" rel="noopener">▶ <span data-lang="ja">動画でこの解説を見る（03:45〜）</span><span data-lang="en">Watch in Video (03:45)</span></a>
       </div>
     </article>
 
     <!-- 6 -->
-    <article class="item-card" data-cat="taste">
-      <div class="card-head">
-        <img class="thumb" src="img/item_06.jpg" alt="ラッキーピース塗装(ペッパーシェイカー)" loading="lazy" />
-        <div class="card-meta">
-          <div class="tags">
-            <span class="tag tag-skip">🎨 武器塗装</span>
-            <span class="tag tag-off">20%オフ</span>
-          </div>
-          <h2 class="item-title">6. ラッキーピース塗装(ペッパーシェイカー)</h2>
-          <div class="price-row">
-            <span class="price-now">400 ATOM</span>
-            <span class="price-orig">500 ATOM</span>
+    <article class="item-card" data-cat="taste" data-gallery="img/06_lucky_piece_00.jpg|ラッキーピース塗装①,img/06_lucky_piece_01.jpg|ラッキーピース塗装②,img/06_lucky_piece_02.jpg|ラッキーピース塗装③">
+      <div class="card-media">
+        <img class="thumb" src="img/06_lucky_piece_00.jpg" alt="ラッキーピース塗装(ペッパーシェイカー)" loading="lazy" />
+        <div class="media-caption">
+          <span class="cap-label">ラッキーピース塗装① (1/3)</span>
+          <div class="media-nav">
+            <button class="nav-btn" type="button" onclick="stepMedia(this,-1)">◀</button>
+            <button class="nav-btn" type="button" onclick="stepMedia(this,1)">▶</button>
           </div>
         </div>
       </div>
-      <div class="point-box">
-        ペッパーシェイカー専用塗装。誤解体・誤ドロップ防止用のスキンが欲しい愛用者向け。
+      <div class="card-body">
+        <div class="tags">
+          <span class="tag tag-skip">🎨 武器塗装</span>
+          <span class="tag tag-off">20%オフ</span>
+        </div>
+        <h2 class="item-title">6. ラッキーピース塗装(ペッパーシェイカー)</h2>
+        <div class="price-row">
+          <span class="price-now">400 ATOM</span>
+          <span class="price-orig">500 ATOM</span>
+        </div>
+        <div class="point-box">
+          ペッパーシェイカー専用塗装。誤解体・誤ドロップ防止用のスキンが欲しい愛用者向け。
+        </div>
+        <a class="yt-jump" href="https://youtu.be/G-pad0rtnAw?t=269" target="_blank" rel="noopener">▶ <span data-lang="ja">動画でこの解説を見る（04:29〜）</span><span data-lang="en">Watch in Video (04:29)</span></a>
       </div>
     </article>
 
     <!-- 7 -->
-    <article class="item-card" data-cat="taste">
-      <div class="card-head">
-        <img class="thumb" src="img/item_07.jpg" alt="説得者の塗装(コンバットライフル+フィクサー)" loading="lazy" />
-        <div class="card-meta">
-          <div class="tags">
-            <span class="tag tag-pick">👍 愛用者向け</span>
-            <span class="tag tag-off">20%オフ</span>
-          </div>
-          <h2 class="item-title">7. 説得者の塗装(コンバットライフル+フィクサー)</h2>
-          <div class="price-row">
-            <span class="price-now">400 ATOM</span>
-            <span class="price-orig">500 ATOM</span>
+    <article class="item-card" data-cat="taste" data-gallery="img/07_persuader_00.jpg|説得者の塗装①,img/07_persuader_01.jpg|説得者の塗装②,img/07_persuader_02.jpg|説得者の塗装③">
+      <div class="card-media">
+        <img class="thumb" src="img/07_persuader_00.jpg" alt="説得者の塗装(コンバットライフル+フィクサー)" loading="lazy" />
+        <div class="media-caption">
+          <span class="cap-label">説得者の塗装① (1/3)</span>
+          <div class="media-nav">
+            <button class="nav-btn" type="button" onclick="stepMedia(this,-1)">◀</button>
+            <button class="nav-btn" type="button" onclick="stepMedia(this,1)">▶</button>
           </div>
         </div>
       </div>
-      <div class="point-box">
-        フィクサー対応の武器塗装！定番武器の誤売却・誤解体防止スキンを持っていないなら400Aで安心を買える。
+      <div class="card-body">
+        <div class="tags">
+          <span class="tag tag-pick">👍 愛用者向け</span>
+          <span class="tag tag-off">20%オフ</span>
+        </div>
+        <h2 class="item-title">7. 説得者の塗装(コンバットライフル+フィクサー)</h2>
+        <div class="price-row">
+          <span class="price-now">400 ATOM</span>
+          <span class="price-orig">500 ATOM</span>
+        </div>
+        <div class="point-box">
+          フィクサー対応の武器塗装！定番武器の誤売却・誤解体防止スキンを持っていないなら400Aで安心を買える。
+        </div>
+        <a class="yt-jump" href="https://youtu.be/G-pad0rtnAw?t=303" target="_blank" rel="noopener">▶ <span data-lang="ja">動画でこの解説を見る（05:03〜）</span><span data-lang="en">Watch in Video (05:03)</span></a>
       </div>
     </article>
 
     <!-- 8 -->
-    <article class="item-card buy" data-cat="buy">
-      <div class="card-head">
-        <img class="thumb" src="img/item_08.jpg" alt="農場の猫" loading="lazy" />
-        <div class="card-meta">
-          <div class="tags">
-            <span class="tag tag-buy">🔥 今回大目玉</span>
-            <span class="tag tag-lim">期間限定</span>
-          </div>
-          <h2 class="item-title">8. 農場の猫</h2>
-          <div class="price-row">
-            <span class="price-now">800 ATOM</span>
+    <article class="item-card buy" data-cat="buy" data-gallery="img/08_farm_cat_00.jpg|農場の猫①,img/08_farm_cat_01.jpg|農場の猫②,img/08_farm_cat_02.jpg|農場の猫③">
+      <div class="card-media">
+        <img class="thumb" src="img/08_farm_cat_00.jpg" alt="農場の猫" loading="lazy" />
+        <div class="media-caption">
+          <span class="cap-label">農場の猫① (1/3)</span>
+          <div class="media-nav">
+            <button class="nav-btn" type="button" onclick="stepMedia(this,-1)">◀</button>
+            <button class="nav-btn" type="button" onclick="stepMedia(this,1)">▶</button>
           </div>
         </div>
       </div>
-      <div class="point-box">
-        <strong>★1〜★3レジェンダリーアイテムを生成</strong>してくれるC.A.M.P.ペット！割引なし800Aでも、まだペットを持っていないなら最優先クラスの実用枠。
+      <div class="card-body">
+        <div class="tags">
+          <span class="tag tag-buy">🔥 今回大目玉</span>
+          <span class="tag tag-lim">期間限定</span>
+        </div>
+        <h2 class="item-title">8. 農場の猫</h2>
+        <div class="price-row">
+          <span class="price-now">800 ATOM</span>
+        </div>
+        <div class="point-box">
+          <strong>★1〜★3レジェンダリーアイテムを生成</strong>してくれるC.A.M.P.ペット！割引なし800Aでも、まだペットを持っていないなら最優先クラスの実用枠。
+        </div>
+        <a class="yt-jump" href="https://youtu.be/G-pad0rtnAw?t=336" target="_blank" rel="noopener">▶ <span data-lang="ja">動画でこの解説を見る（05:36〜）</span><span data-lang="en">Watch in Video (05:36)</span></a>
       </div>
     </article>
 
     <!-- 9 -->
-    <article class="item-card" data-cat="taste">
-      <div class="card-head">
-        <img class="thumb" src="img/item_09.jpg" alt="鼻輪(ラッドホッグ)" loading="lazy" />
-        <div class="card-meta">
-          <div class="tags">
-            <span class="tag tag-skip">🎨 アクセ</span>
-            <span class="tag tag-off">20%オフ</span>
-          </div>
-          <h2 class="item-title">9. 鼻輪(ラッドホッグ)</h2>
-          <div class="price-row">
-            <span class="price-now">240 ATOM</span>
-            <span class="price-orig">300 ATOM</span>
+    <article class="item-card" data-cat="taste" data-gallery="img/09_nose_ring_00.jpg|鼻輪(ラッドホッグ)①,img/09_nose_ring_01.jpg|鼻輪(ラッドホッグ)②">
+      <div class="card-media">
+        <img class="thumb" src="img/09_nose_ring_00.jpg" alt="鼻輪(ラッドホッグ)" loading="lazy" />
+        <div class="media-caption">
+          <span class="cap-label">鼻輪(ラッドホッグ)① (1/2)</span>
+          <div class="media-nav">
+            <button class="nav-btn" type="button" onclick="stepMedia(this,-1)">◀</button>
+            <button class="nav-btn" type="button" onclick="stepMedia(this,1)">▶</button>
           </div>
         </div>
       </div>
-      <div class="point-box">
-        ラッドホッグ用の見た目アクセサリー（アーマー作業台で作製）。完全に好み枠。
+      <div class="card-body">
+        <div class="tags">
+          <span class="tag tag-skip">🎨 アクセ</span>
+          <span class="tag tag-off">20%オフ</span>
+        </div>
+        <h2 class="item-title">9. 鼻輪(ラッドホッグ)</h2>
+        <div class="price-row">
+          <span class="price-now">240 ATOM</span>
+          <span class="price-orig">300 ATOM</span>
+        </div>
+        <div class="point-box">
+          ラッドホッグ用の見た目アクセサリー（アーマー作業台で作製）。完全に好み枠。
+        </div>
+        <a class="yt-jump" href="https://youtu.be/G-pad0rtnAw?t=375" target="_blank" rel="noopener">▶ <span data-lang="ja">動画でこの解説を見る（06:15〜）</span><span data-lang="en">Watch in Video (06:15)</span></a>
       </div>
     </article>
+
+    <a class="yt-bottom" href="https://youtu.be/G-pad0rtnAw" target="_blank" rel="noopener">
+      ▶ <span data-lang="ja">ガリガリ博士のYouTube動画に戻る（本編 7分40秒）</span><span data-lang="en">Back to YouTube Video</span>
+    </a>
 
     <section class="related">
       <h2>📱 ガリガリ博士の他のスマホカンペ</h2>
@@ -523,12 +768,39 @@
     © ガリガリ博士 Fallout 76 攻略チャンネル
   </footer>
 
+  <a class="yt-float" href="https://youtu.be/G-pad0rtnAw" target="_blank" rel="noopener">
+    ▶ <span data-lang="ja">動画に戻る</span><span data-lang="en">Back to Video</span>
+  </a>
+
   <script>
+    function setCardMedia(card, idx) {
+      const items = (card.dataset.gallery || '').split(',').map(s => s.split('|'));
+      if (!items.length || !items[0][0]) return;
+      const n = ((idx % items.length) + items.length) % items.length;
+      card.dataset.idx = n;
+      const img = card.querySelector('.thumb');
+      const cap = card.querySelector('.cap-label');
+      if (img) img.src = items[n][0];
+      if (cap) cap.textContent = `${items[n][1] || ''} (${n + 1}/${items.length})`;
+      card.querySelectorAll('.item-pick').forEach(btn => {
+        btn.classList.toggle('active', Number(btn.dataset.idx) === n);
+      });
+    }
+    function pickMedia(btn, idx) {
+      const card = btn.closest('.item-card');
+      if (card) setCardMedia(card, idx);
+    }
+    function stepMedia(btn, delta) {
+      const card = btn.closest('.item-card');
+      if (!card) return;
+      const cur = Number(card.dataset.idx || 0);
+      setCardMedia(card, cur + delta);
+    }
     function filterItems(cat, btn) {
       document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       document.querySelectorAll('.item-card').forEach(card => {
-        card.style.display = (cat === 'all' || card.dataset.cat === cat) ? 'block' : 'none';
+        card.style.display = (cat === 'all' || card.dataset.cat === cat) ? '' : 'none';
       });
     }
     function toggleLang() {
