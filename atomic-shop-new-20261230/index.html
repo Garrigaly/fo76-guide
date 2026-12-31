@@ -224,6 +224,62 @@
       font-weight: 800;
       cursor: pointer;
     }
+    .thumb-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 10px 10px 6px;
+      background: #0a101c;
+      border-top: 1px solid #1a2740;
+    }
+    .mini-thumb {
+      width: 54px;
+      height: 54px;
+      padding: 0;
+      border: 2px solid #263859;
+      border-radius: 7px;
+      overflow: hidden;
+      background: #060911;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease;
+    }
+    .mini-thumb:hover {
+      border-color: var(--cyan);
+      transform: translateY(-1px);
+    }
+    .mini-thumb.active {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(245, 185, 45, 0.35);
+    }
+    .mini-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .media-cta-wrap {
+      margin-top: auto;
+      padding: 8px 10px 10px;
+      background: #0a101c;
+    }
+    .media-yt-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      padding: 9px 12px;
+      background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 800;
+      box-shadow: 0 3px 10px rgba(220, 38, 38, 0.3);
+    }
+    .media-yt-btn:hover {
+      filter: brightness(1.08);
+    }
     .card-body {
       padding: 13px 14px 15px;
     }
@@ -787,7 +843,42 @@
       card.querySelectorAll('.item-pick').forEach(btn => {
         btn.classList.toggle('active', Number(btn.dataset.idx) === n);
       });
+      card.querySelectorAll('.mini-thumb').forEach(btn => {
+        btn.classList.toggle('active', Number(btn.dataset.idx) === n);
+      });
     }
+    function initMediaExtras() {
+      document.querySelectorAll('.item-card').forEach(card => {
+        const media = card.querySelector('.card-media');
+        const items = (card.dataset.gallery || '').split(',').map(s => s.split('|')).filter(x => x[0]);
+        if (!media || items.length < 2) return;
+        const strip = document.createElement('div');
+        strip.className = 'thumb-strip';
+        items.forEach((pair, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'mini-thumb' + (idx === 0 ? ' active' : '');
+          btn.dataset.idx = idx;
+          btn.title = pair[1] || '';
+          btn.onclick = () => setCardMedia(card, idx);
+          const im = document.createElement('img');
+          im.src = pair[0];
+          im.alt = pair[1] || '';
+          im.loading = 'lazy';
+          btn.appendChild(im);
+          strip.appendChild(btn);
+        });
+        media.appendChild(strip);
+
+        if (card.dataset.cat === 'bundle') {
+          const cta = document.createElement('div');
+          cta.className = 'media-cta-wrap';
+          cta.innerHTML = '<a class="media-yt-btn" href="https://www.youtube.com/@garigari_hakase" target="_blank" rel="noopener">▶ <span data-lang="ja">YouTubeで解説・実機映像を見る</span><span data-lang="en">Watch Review on YouTube</span></a>';
+          media.appendChild(cta);
+        }
+      });
+    }
+    initMediaExtras();
     function pickMedia(btn, idx) {
       const card = btn.closest('.item-card');
       if (card) setCardMedia(card, idx);
