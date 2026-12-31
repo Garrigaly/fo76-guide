@@ -160,7 +160,44 @@
     }
     .chk-item.done { opacity: 0.55; border-color: var(--green); }
     .chk-item input { width: 18px; height: 18px; flex: 0 0 auto; accent-color: var(--green); }
-    .perk-thumb { width: 38px; height: 53px; object-fit: contain; flex: 0 0 auto; border-radius: 4px; }
+    .perk-thumb {
+      width: 100%;
+      max-width: 210px;
+      height: auto;
+      object-fit: contain;
+      justify-self: center;
+      border-radius: 10px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.55);
+    }
+    .chk-item:has(.perk-thumb) {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 16px;
+      padding: 16px;
+      position: relative;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    .chk-item:has(.perk-thumb) input {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 22px;
+      height: 22px;
+    }
+    .chk-item:has(.perk-thumb) > div {
+      padding-right: 28px;
+    }
+    @media (max-width: 560px) {
+      .chk-item:has(.perk-thumb) {
+        grid-template-columns: 46% 1fr;
+        gap: 12px;
+        padding: 12px;
+        font-size: 13px;
+      }
+      .perk-thumb { max-width: 170px; }
+    }
     .tag {
       display: inline-block;
       font-size: 10px;
