@@ -250,6 +250,22 @@
     body.en [data-lang="ja"] { display: none; }
     body.en [data-lang="en"] { display: inline; }
     body.en ul[data-lang="en"], body.en div[data-lang="en"] { display: block; }
+    .preset-title { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; }
+    .yt-jump {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 80, 80, 0.55);
+      background: rgba(204, 0, 0, 0.16);
+      color: #ff9a9a;
+      font-size: 11px;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .yt-jump:hover { background: rgba(204, 0, 0, 0.35); color: #fff; }
   </style>
 </head>
 <body>
@@ -293,6 +309,7 @@
         <div class="preset-title">
           <span data-lang="ja">セットA：万能・連射オンスロート軸（ライフル／SMG／ピストル）</span>
           <span data-lang="en">Preset A: All-Rounder Onslaught Auto (Rifle / SMG / Pistol)</span>
+          <a class="yt-jump" href="https://youtu.be/Fb3uUGkdDtg?t=252" target="_blank" rel="noopener">▶ <span data-lang="ja">動画で解説を見る (04:12)</span><span data-lang="en">Watch (04:12)</span></a>
         </div>
         <label class="chk-item"><input type="checkbox" data-k="sa1"><img class="perk-thumb" src="cards/p13.png" alt="Guerrilla Expert" loading="lazy"><div><span class="tag tag-agi">AGI 2pt</span><strong>Guerrilla Expert</strong>: <span data-lang="ja">オンスロート上限+3＆リロード速度+1%/段（遠距離）</span><span data-lang="en">Onslaught cap +3 &amp; +1% reload speed per stack</span></div></label>
         <label class="chk-item"><input type="checkbox" data-k="sa2"><img class="perk-thumb" src="cards/p14.png" alt="Guerrilla Master" loading="lazy"><div><span class="tag tag-agi">AGI 3pt</span><strong>Guerrilla Master</strong>: <span data-lang="ja">オンスロート上限+5＆近距離ダメージ+5%/段（遠距離）</span><span data-lang="en">Onslaught cap +5 &amp; +5% close damage per stack</span></div></label>
@@ -308,6 +325,7 @@
         <div class="preset-title">
           <span data-lang="ja">セットB：重火器『Bullet Storm』無限掃射型（ヘビーガン）</span>
           <span data-lang="en">Preset B: Heavy Gun Bullet Storm Sustained Fire</span>
+          <a class="yt-jump" href="https://youtu.be/Fb3uUGkdDtg?t=358" target="_blank" rel="noopener">▶ <span data-lang="ja">動画で解説を見る (05:58)</span><span data-lang="en">Watch (05:58)</span></a>
         </div>
         <label class="chk-item"><input type="checkbox" data-k="sb1"><img class="perk-thumb" src="cards/p4.png" alt="Bullet Storm" loading="lazy"><div><span class="tag tag-str">STR 3pt</span><strong>Bullet Storm</strong>: <span data-lang="ja">30発消費ごと+9%（基本上限10＝+90%）</span><span data-lang="en">+9% per 30 ammo spent (base cap 10 = +90%)</span></div></label>
         <label class="chk-item"><input type="checkbox" data-k="sb2"><img class="perk-thumb" src="cards/p5.png" alt="Bringing the Big Guns" loading="lazy"><div><span class="tag tag-str">STR 3pt</span><strong>Bringing the Big Guns</strong>: <span data-lang="ja">上限+10（最大20スタック＝+180%）</span><span data-lang="en">+10 cap (Max 20 stacks = +180%)</span></div></label>
@@ -322,6 +340,7 @@
         <div class="preset-title">
           <span data-lang="ja">セットC：単発・弓・マルチ弾（リバース＆部位重傷型）</span>
           <span data-lang="en">Preset C: Semi-Auto / Bow / Multi-Pellet (Reverse &amp; Cripple)</span>
+          <a class="yt-jump" href="https://youtu.be/Fb3uUGkdDtg?t=421" target="_blank" rel="noopener">▶ <span data-lang="ja">動画で解説を見る (07:01)</span><span data-lang="en">Watch (07:01)</span></a>
         </div>
         <label class="chk-item"><input type="checkbox" data-k="sc1"><img class="perk-thumb" src="cards/p8.png" alt="Gunslinger Master" loading="lazy"><div><span class="tag tag-agi">AGI 3pt</span><strong>Gunslinger Master</strong>: <span data-lang="ja">逆オンスロート（時間蓄積→攻撃消費・最大30スタック）</span><span data-lang="en">Reverse Onslaught (builds over time, max 30 stacks)</span></div></label>
         <label class="chk-item"><input type="checkbox" data-k="sc2"><img class="perk-thumb" src="cards/p11.png" alt="Scattershot" loading="lazy"><div><span class="tag tag-str">STR 2pt</span><strong>Scattershot</strong>: <span data-lang="ja">部位ダメージの20%を他の全部位へ波及</span><span data-lang="en">20% limb damage splashes to all other limbs</span></div></label>
@@ -342,6 +361,7 @@
       <h2>
         <span data-lang="ja">② 3大トラップ ＆ 新主役・INT3属性 早見表</span>
         <span data-lang="en">2. Traps vs New Meta &amp; INT Elemental Table</span>
+        <a class="yt-jump" style="margin-left:8px;vertical-align:middle;" href="https://youtu.be/Fb3uUGkdDtg?t=66" target="_blank" rel="noopener">▶ <span data-lang="ja">動画で解説 (01:06)</span><span data-lang="en">Watch (01:06)</span></a>
       </h2>
       <table>
         <thead>
@@ -387,6 +407,7 @@
       <h2>
         <span data-lang="ja">③ 武器Perk大刷新 主要カード図鑑（効果まとめ）</span>
         <span data-lang="en">3. Key Reworked Weapon Perks Reference</span>
+        <a class="yt-jump" style="margin-left:8px;vertical-align:middle;" href="https://youtu.be/Fb3uUGkdDtg?t=696" target="_blank" rel="noopener">▶ <span data-lang="ja">実践まとめ (11:36)</span><span data-lang="en">Watch (11:36)</span></a>
       </h2>
       <div class="chk-item"><img class="perk-thumb" src="cards/p19.png" alt="Tormentor" loading="lazy"><div><span class="tag tag-per">PER 2pt</span><strong>Tormentor（⚠日本語誤訳注意）</strong>: <span data-lang="ja">日本語カードには「重傷部位に対するダメージ」と誤訳されていますが、正しくは<strong>「ターゲットの重傷部位1箇所につき全ダメージ+20%」</strong>（Scattershotと最強コンボ！）</span><span data-lang="en">Actual effect: <strong>+20% damage per crippled limb</strong> on the target (huge combo with Scattershot!).</span></div></div>
       <div class="chk-item"><img class="perk-thumb" src="cards/p1.png" alt="Center Masochist" loading="lazy"><div><span class="tag tag-per">PER 1-3pt</span><strong>Center Masochist</strong>: <span data-lang="ja">武器種不問・胴体への遠距離ダメージ最大+75%</span><span data-lang="en">Any ranged weapon: up to +75% torso damage</span></div></div>
