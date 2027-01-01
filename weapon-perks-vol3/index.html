@@ -297,6 +297,85 @@
       background: rgba(246, 201, 69, 0.14); border: 1px dashed rgba(246, 201, 69, 0.6);
       cursor: default;
     }
+    .perk-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    @media (min-width: 640px) {
+      .perk-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+    .perk-tile {
+      background: rgba(18, 28, 46, 0.9);
+      border: 1px solid rgba(95, 200, 255, 0.35);
+      border-radius: 10px;
+      padding: 8px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.12s, border-color 0.12s;
+    }
+    .perk-tile:active { transform: scale(0.97); }
+    .perk-tile:hover { border-color: var(--gold); }
+    .perk-tile img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: contain;
+      border-radius: 6px;
+      display: block;
+      margin-bottom: 6px;
+    }
+    .perk-tile .pt-name {
+      font-size: 12px;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.25;
+    }
+    .perk-tile .pt-tap {
+      font-size: 10px;
+      color: #9edbff;
+      margin-top: 2px;
+    }
+    .perk-modal-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 10, 20, 0.82);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .perk-modal-bg.open { display: flex; }
+    .perk-modal {
+      background: #131e33;
+      border: 2px solid var(--gold);
+      border-radius: 14px;
+      max-width: 420px;
+      width: 100%;
+      padding: 16px;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.6);
+    }
+    .perk-modal img {
+      max-height: 280px;
+      max-width: 100%;
+      object-fit: contain;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+    .perk-modal h3 { margin: 4px 0 8px; font-size: 16px; color: var(--gold); }
+    .perk-modal p { margin: 0 0 14px; font-size: 13px; line-height: 1.6; color: #eaf2ff; text-align: left; }
+    .perk-modal-close {
+      background: #2b3c5e;
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 8px;
+      padding: 8px 22px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
   </style>
 </head>
 <body>
@@ -455,19 +534,35 @@
         <span data-lang="en">3. Key Reworked Weapon Perks Reference</span>
         <a class="yt-jump" style="margin-left:8px;vertical-align:middle;" href="https://youtu.be/Fb3uUGkdDtg?t=696" target="_blank" rel="noopener">▶ <span data-lang="ja">実践まとめ (11:36)</span><span data-lang="en">Watch (11:36)</span></a>
       </h2>
-      <div class="chk-item"><img class="perk-thumb" src="cards/p19.png" alt="Tormentor" loading="lazy"><div><span class="tag tag-per">PER 2pt</span><strong>Tormentor（⚠日本語誤訳注意）</strong>: <span data-lang="ja">日本語カードには「重傷部位に対するダメージ」と誤訳されていますが、正しくは<strong>「ターゲットの重傷部位1箇所につき全ダメージ+20%」</strong>（Scattershotと最強コンボ！）</span><span data-lang="en">Actual effect: <strong>+20% damage per crippled limb</strong> on the target (huge combo with Scattershot!).</span></div></div>
-      <div class="chk-item"><img class="perk-thumb" src="cards/p1.png" alt="Center Masochist" loading="lazy"><div><span class="tag tag-per">PER 1-3pt</span><strong>Center Masochist</strong>: <span data-lang="ja">武器種不問・胴体への遠距離ダメージ最大+75%</span><span data-lang="en">Any ranged weapon: up to +75% torso damage</span></div></div>
-      <div class="chk-item"><img class="perk-thumb" src="cards/p2.png" alt="Number Cruncher" loading="lazy"><div><span class="tag tag-per">PER 3pt</span><strong>Number Cruncher</strong>: <span data-lang="ja">武器の1APコストあたりダメージ+2%</span><span data-lang="en">+2% damage per 1 AP cost of the weapon</span></div></div>
-      <div class="chk-item"><img class="perk-thumb" src="cards/p3.png" alt="Tank Killer" loading="lazy"><div><span class="tag tag-per">PER 1-2pt</span><strong>Tank Killer</strong>: <span data-lang="ja">ヘビーガン含む全遠距離武器で貫通20%/40%</span><span data-lang="en">20%/40% armor pen for ALL ranged weapons</span></div></div>
-      <div class="chk-item"><img class="perk-thumb" src="cards/p4.png" alt="Bullet Storm" loading="lazy"><div><span class="tag tag-str">STR 1-3pt</span><strong>Bullet Storm</strong>: <span data-lang="ja">30発消費ごと最大+9%（通常上限10＝+90%）</span><span data-lang="en">Up to +9% per 30 ammo spent (base cap 10 = +90%)</span></div></div>
-      <div class="chk-item"><img class="perk-thumb" src="cards/p5.png" alt="Bringing the Big Guns" loading="lazy"><div><span class="tag tag-str">STR 3pt</span><strong>Bringing the Big Guns</strong>: <span data-lang="ja">Bullet Storm上限+10（最大20スタック＝+180%）</span><span data-lang="en">+10 Bullet Storm cap (Max 20 stacks = +180%)</span></div></div>
-      <div class="chk-item"><img class="perk-thumb" src="cards/p6.png" alt="Lock and Load" loading="lazy"><div><span class="tag tag-str">STR 2pt</span><strong>Lock and Load</strong>: <span data-lang="ja">リロード時にスタック半分保持＆リロ速度+1%/段</span><span data-lang="en">Keep half stacks on reload + 1% reload speed per stack</span></div></div>
-      <div class="chk-item"><img class="perk-thumb" src="cards/p7.png" alt="Arms Keeper" loading="lazy"><div><span class="tag tag-str">STR 1-2pt</span><strong>Arms Keeper</strong>: <span data-lang="ja">全武器の重量50%/75%軽減（Bear Armsから移行）</span><span data-lang="en">50%/75% weight reduction for ALL weapons</span></div></div>
-      <div class="chk-item"><img class="perk-thumb" src="cards/p8.png" alt="Gunslinger Master" loading="lazy"><div><span class="tag tag-agi">AGI</span><strong>Gunslinger Master</strong>: <span data-lang="ja">リバースオンスロート（単発・セミオート・弓の神）</span><span data-lang="en">Reverse Onslaught (+10 max; huge for semi-auto &amp; bows)</span></div></div>
-      <div class="chk-item"><img class="perk-thumb" src="cards/p9.png" alt="Adrenaline" loading="lazy"><div><span class="tag tag-agi">AGI 2pt</span><strong>Adrenaline</strong>: <span data-lang="ja">連続キルごと+10%（最大10キル＝+100%）</span><span data-lang="en">+10% per kill streak (Max 10 kills = +100%)</span></div></div>
-      <div class="chk-item"><img class="perk-thumb" src="cards/p10.png" alt="Easy Target" loading="lazy"><div><span class="tag tag-str">STR 1-3pt</span><strong>Easy Target</strong>: <span data-lang="ja">全遠距離対応・重傷の敵へ最大+75%</span><span data-lang="en">All ranged: up to +75% damage to crippled enemies</span></div></div>
-      <div class="chk-item"><img class="perk-thumb" src="cards/p11.png" alt="Scattershot" loading="lazy"><div><span class="tag tag-str">STR 2pt</span><strong>Scattershot</strong>: <span data-lang="ja">部位ダメージの20%を他全部位へ波及（全身重傷）</span><span data-lang="en">20% of limb damage splashes to all other limbs</span></div></div>
-      <div class="chk-item"><img class="perk-thumb" src="cards/p12.png" alt="Science!" loading="lazy"><div><span class="tag tag-int">INT 2pt</span><strong>Science!</strong>: <span data-lang="ja">INTスケールでエネルギー最大+50%（炎・冷も同様）</span><span data-lang="en">INT-scaled energy dmg up to +50% (same for Fire/Cryo)</span></div></div>
+      <p style="font-size:12px;color:#9edbff;margin:-4px 0 10px;">
+        <span data-lang="ja">※各カードをタップすると拡大＆詳しい解説が表示されます</span>
+        <span data-lang="en">* Tap any card to zoom and view full details</span>
+      </p>
+      <div class="perk-grid">
+        <div class="perk-tile" onclick="openPerkModal(this)" data-tag="PER 2pt" data-name="Tormentor（⚠日本語誤訳注意）" data-ja="日本語カードには「重傷部位に対するダメージ」と誤訳されていますが、正しくは「ターゲットの重傷部位1箇所につき全ダメージ+20%」（Scattershotと最強コンボ！）" data-en="Actual effect: +20% damage per crippled limb on the target (huge combo with Scattershot!)."><img src="cards/p19.png" alt="Tormentor" loading="lazy"><div class="pt-name">Tormentor ⚠誤訳</div><div class="pt-tap">PER 2pt</div></div>
+        <div class="perk-tile" onclick="openPerkModal(this)" data-tag="PER 1-3pt" data-name="Center Masochist" data-ja="旧Commandoから改名。武器種を問わず、胴体への遠距離ダメージが最大+75%（★1:+25% / ★2:+50% / ★3:+75%）！" data-en="Any ranged weapon: up to +75% torso damage (+25/50/75%)."><img src="cards/p1.png" alt="Center Masochist" loading="lazy"><div class="pt-name">Center Masochist</div><div class="pt-tap">PER 1-3pt</div></div>
+        <div class="perk-tile" onclick="openPerkModal(this)" data-tag="PER 3pt" data-name="Number Cruncher" data-ja="旧Commando Masterから改名。近接含む全武器対象で、武器の1APコストあたりダメージ+2%（継続ダメージにも適用）！" data-en="+2% damage per 1 AP cost of the weapon (all weapons, including DoT)."><img src="cards/p2.png" alt="Number Cruncher" loading="lazy"><div class="pt-name">Number Cruncher</div><div class="pt-tap">PER 3pt</div></div>
+        <div class="perk-tile" onclick="openPerkModal(this)" data-tag="PER 1-2pt" data-name="Tank Killer" data-ja="ヘビーガンや弓も含む全遠距離武器へ統合！アーマー貫通 20% / 40%（安定化に貫通はなくなったので要注意！）" data-en="20%/40% armor pen unified for ALL ranged weapons (including heavy guns & bows)."><img src="cards/p3.png" alt="Tank Killer" loading="lazy"><div class="pt-name">Tank Killer</div><div class="pt-tap">PER 1-2pt</div></div>
+        <div class="perk-tile" onclick="openPerkModal(this)" data-tag="STR 1-3pt" data-name="Bullet Storm" data-ja="旧Heavy Gunner系の新主役。弾薬を30発消費ごとに1スタック（★3で+9%）、基本上限10スタック＝+90%！" data-en="Up to +9% per 30 ammo spent (base cap 10 stacks = +90%)."><img src="cards/p4.png" alt="Bullet Storm" loading="lazy"><div class="pt-name">Bullet Storm</div><div class="pt-tap">STR 1-3pt</div></div>
+        <div class="perk-tile" onclick="openPerkModal(this)" data-tag="STR 3pt" data-name="Bringing the Big Guns" data-ja="Bullet Stormのスタック上限を+10加算！合計20スタック到達で最大ダメージ+180%へ！" data-en="+10 Bullet Storm stack cap (Max 20 stacks = +180% damage)."><img src="cards/p5.png" alt="Bringing the Big Guns" loading="lazy"><div class="pt-name">Bringing the Big Guns</div><div class="pt-tap">STR 3pt</div></div>
+        <div class="perk-tile" onclick="openPerkModal(this)" data-tag="STR 2pt" data-name="Lock and Load" data-ja="リロード時にBullet Stormスタックを半分保持しつつ、スタックごとリロード速度+1%！" data-en="Keep half Bullet Storm stacks on reload + 1% reload speed per stack."><img src="cards/p6.png" alt="Lock and Load" loading="lazy"><div class="pt-name">Lock and Load</div><div class="pt-tap">STR 2pt</div></div>
+        <div class="perk-tile" onclick="openPerkModal(this)" data-tag="STR 1-2pt" data-name="Arms Keeper" data-ja="爆発物を除く全武器の重量を50%/75%軽減！旧Bear Armsの軽量化枠はこちらへ統合。" data-en="50%/75% weight reduction for ALL non-explosive weapons."><img src="cards/p7.png" alt="Arms Keeper" loading="lazy"><div class="pt-name">Arms Keeper</div><div class="pt-tap">STR 1-2pt</div></div>
+        <div class="perk-tile" onclick="openPerkModal(this)" data-tag="AGI 3pt" data-name="Gunslinger Master" data-ja="通称『逆オンスロート』。時間経過でスタックが溜まり攻撃で消費（上限+10・最大30スタック）。単発・セミオート・弓の最強カード（※連射武器はNG）！" data-en="Reverse Onslaught (+10 cap, max 30 stacks; builds over time, spent on attack)."><img src="cards/p8.png" alt="Gunslinger Master" loading="lazy"><div class="pt-name">Gunslinger Master</div><div class="pt-tap">AGI 3pt</div></div>
+        <div class="perk-tile" onclick="openPerkModal(this)" data-tag="AGI 2pt" data-name="Adrenaline" data-ja="2ポイント1枚へ圧縮＆強化！敵を倒すごとに+10%（30秒持続・キル更新）、最大10体連続キルで+100%！" data-en="Compressed to 2pt! +10% per kill streak (Max 10 kills = +100%)."><img src="cards/p9.png" alt="Adrenaline" loading="lazy"><div class="pt-name">Adrenaline</div><div class="pt-tap">AGI 2pt</div></div>
+        <div class="perk-tile" onclick="openPerkModal(this)" data-tag="STR 1-3pt" data-name="Easy Target" data-ja="旧Shotgunnerから改名。全遠距離武器対応で、重傷の敵へのダメージ最大+75%！" data-en="All ranged weapons: up to +75% damage to crippled enemies."><img src="cards/p10.png" alt="Easy Target" loading="lazy"><div class="pt-name">Easy Target</div><div class="pt-tap">STR 1-3pt</div></div>
+        <div class="perk-tile" onclick="openPerkModal(this)" data-tag="STR 2pt" data-name="Scattershot" data-ja="与えた部位ダメージの20%をターゲットの他の全部位へ波及！全身を一気に重傷にしてTormentorを起動！" data-en="20% of limb damage splashes to all other limbs (triggers Tormentor)."><img src="cards/p11.png" alt="Scattershot" loading="lazy"><div class="pt-name">Scattershot</div><div class="pt-tap">STR 2pt</div></div>
+        <div class="perk-tile" onclick="openPerkModal(this)" data-tag="INT 2pt" data-name="Science!（＆炎・冷）" data-ja="INT比例でエネルギー最大+50%（INT15:+22% / INT30:+35% / INT100:+50%）。炎のPyro-Technician・冷却のCryologistも同カーブ！" data-en="INT-scaled energy dmg up to +50% (same curve for Fire & Cryo cards)."><img src="cards/p12.png" alt="Science!" loading="lazy"><div class="pt-name">Science! / 炎・冷</div><div class="pt-tap">INT 2pt</div></div>
+      </div>
+
+      <div id="perkModal" class="perk-modal-bg" onclick="if(event.target===this)closePerkModal()">
+        <div class="perk-modal">
+          <img id="pmImg" src="" alt="">
+          <div><span id="pmTag" class="tag tag-per"></span></div>
+          <h3 id="pmName"></h3>
+          <p id="pmDesc"></p>
+          <button class="perk-modal-close" onclick="closePerkModal()">閉じる / Close</button>
+        </div>
+      </div>
     </section>
 
     <section id="series">
@@ -537,6 +632,17 @@
       });
     });
     function toggleLang() { document.body.classList.toggle('en'); }
+    function openPerkModal(el) {
+      document.getElementById('pmImg').src = el.querySelector('img').src;
+      document.getElementById('pmTag').textContent = el.dataset.tag;
+      document.getElementById('pmName').textContent = el.dataset.name;
+      const isEn = document.body.classList.contains('en');
+      document.getElementById('pmDesc').textContent = isEn ? el.dataset.en : el.dataset.ja;
+      document.getElementById('perkModal').classList.add('open');
+    }
+    function closePerkModal() {
+      document.getElementById('perkModal').classList.remove('open');
+    }
     if (navigator.language && !navigator.language.toLowerCase().startsWith('ja')) {
       document.body.classList.add('en');
     }
