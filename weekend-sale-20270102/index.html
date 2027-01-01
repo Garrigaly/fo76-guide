@@ -37,7 +37,11 @@
     .craft-head { display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
     .craft-item-name { font-size:13.5px; font-weight:800; color:#fff; }
     .shelter-no { background:#7f1d1d; color:#fecaca; border:1px solid #f87171; font-size:10.5px; font-weight:800; padding:1px 7px; border-radius:999px; }
-    .craft-path { font-size:12.5px; color:#7dd3fc; font-weight:700; line-height:1.45; word-break:break-word; }
+    .craft-path { font-size:12.5px; color:#7dd3fc; font-weight:700; line-height:1.45; word-break:break-word; display:flex; flex-wrap:wrap; align-items:center; gap:5px; }
+    .loc-badge { display:inline-block; font-size:10.5px; font-weight:800; padding:1px 6px; border-radius:4px; line-height:1.3; flex-shrink:0; }
+    .loc-camp { background:#1e3a5f; color:#93c5fd; border:1px solid #3b82f6; }
+    .loc-bench { background:#3b2454; color:#e9d5ff; border:1px solid #a855f7; }
+    .loc-photo { background:#1b3b36; color:#99f6e4; border:1px solid #14b8a6; }
     .craft-hint { font-size:12px; color:#9eb0cc; }
     .body { padding:14px 16px; display:flex; flex-direction:column; gap:8px; }
     .meta-row { display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
@@ -53,7 +57,7 @@
     .contents li:hover { background:#182640; }
     .contents li.active { background:rgba(245,185,45,.15); border-color:rgba(245,185,45,.6); color:#fff; }
     .li-name { font-weight:700; display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
-    .li-loc { font-size:11.5px; color:#7dd3fc; margin-top:2px; }
+    .li-loc { font-size:11.5px; color:#7dd3fc; margin-top:3px; display:flex; flex-wrap:wrap; align-items:center; gap:4px; }
     .cta-box { background:linear-gradient(135deg,#1d2942,#131c2e); border:1px solid #354c78; border-radius:14px; padding:18px; text-align:center; }
     .yt-sub { display:inline-block; background:#dc2626; color:#fff; text-decoration:none; font-weight:800; padding:11px 22px; border-radius:999px; font-size:14px; }
     footer { text-align:center; color:var(--muted); font-size:12px; margin-top:16px; }
@@ -243,6 +247,31 @@
     let lang = (navigator.language || '').toLowerCase().startsWith('ja') ? 'ja' : 'en';
     const state = {};
 
+    function formatLoc(raw) {
+      if (!raw) return '';
+      const cleaned = raw.replace(/▶ 変種/g, '▶ ');
+      const rules = [
+        { p: 'C.A.M.P.建築メニュー ＞ ', b: '🏠 C.A.M.P.', c: 'loc-camp' },
+        { p: 'C.A.M.P. Build Menu > ', b: '🏠 C.A.M.P.', c: 'loc-camp' },
+        { p: 'アーマー作業台 ＞ ', b: '🔧 アーマー作業台', c: 'loc-bench' },
+        { p: 'Armor Workbench > ', b: '🔧 Armor Bench', c: 'loc-bench' },
+        { p: '武器作業台 ＞ ', b: '🔧 武器作業台', c: 'loc-bench' },
+        { p: 'Weapons Workbench > ', b: '🔧 Weapons Bench', c: 'loc-bench' },
+        { p: '細工師の作業台 ＞ ', b: '🔧 細工師の作業台', c: 'loc-bench' },
+        { p: "Tinker's Workbench > ", b: "🔧 Tinker's Bench", c: 'loc-bench' },
+        { p: '作業台 ＞ ', b: '🔧 作業台', c: 'loc-bench' },
+        { p: 'Workbench > ', b: '🔧 Workbench', c: 'loc-bench' },
+        { p: 'フォトモード ＞ ', b: '📷 フォトモード', c: 'loc-photo' },
+        { p: 'Photomode > ', b: '📷 Photomode', c: 'loc-photo' }
+      ];
+      for (const r of rules) {
+        if (cleaned.startsWith(r.p)) {
+          return `<span class="loc-badge ${r.c}">${r.b}</span><span>${cleaned.slice(r.p.length)}</span>`;
+        }
+      }
+      return `<span>${cleaned}</span>`;
+    }
+
     function render() {
       document.querySelectorAll('[data-ja]').forEach(el => { el.textContent = el.getAttribute('data-' + lang); });
       const root = document.getElementById('list');
@@ -268,7 +297,7 @@
             craftHtml = `
               <div class="craft-box">
                 <div class="craft-head"><span class="craft-item-name">🔍 ${itemTitle}</span>${sb}</div>
-                <div class="craft-path">📍 ${loc}</div>
+                <div class="craft-path">${formatLoc(loc)}</div>
               </div>`;
           } else {
             craftHtml = `
@@ -282,7 +311,7 @@
           craftHtml = `
             <div class="craft-box">
               <div class="craft-head"><span class="craft-item-name">📍 ${lang === 'ja' ? '作製・設置場所' : 'Craft / Build Location'}</span></div>
-              <div class="craft-path">${loc}</div>
+              <div class="craft-path">${formatLoc(loc)}</div>
             </div>`;
         }
 
@@ -295,13 +324,13 @@
             const nm = lang === 'ja' ? sl.name_ja : sl.name_en;
             const lc = lang === 'ja' ? sl.loc_ja : sl.loc_en;
             const sb = sl.shelter_blocked ? `<span class="shelter-no">${lang === 'ja' ? 'シェルター不可' : 'No Shelters'}</span>` : '';
-            return `<li class="${activeCls}" onclick="jump('${it.id}', ${slideIdx})"><div class="li-name"><span>${nm}</span>${sb}</div><div class="li-loc">📍 ${lc}</div></li>`;
+            return `<li class="${activeCls}" onclick="jump('${it.id}', ${slideIdx})"><div class="li-name"><span>${nm}</span>${sb}</div><div class="li-loc">${formatLoc(lc)}</div></li>`;
           });
           if (it.extra_contents) {
             it.extra_contents.forEach(ex => {
               const nm = lang === 'ja' ? ex.name_ja : ex.name_en;
               const lc = lang === 'ja' ? ex.loc_ja : ex.loc_en;
-              rows.push(`<li style="cursor:default;"><div class="li-name"><span>${nm}</span></div><div class="li-loc">📍 ${lc}</div></li>`);
+              rows.push(`<li style="cursor:default;"><div class="li-name"><span>${nm}</span></div><div class="li-loc">${formatLoc(lc)}</div></li>`);
             });
           }
           ulHtml = `<ul class="contents">${rows.join('')}</ul>`;
