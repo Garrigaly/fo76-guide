@@ -249,6 +249,40 @@
     body.en [data-lang="ja"] { display: none; }
     body.en [data-lang="en"] { display: inline; }
     body.en div[data-lang="en"], body.en p[data-lang="en"], body.en li[data-lang="en"], body.en ul[data-lang="en"] { display: block; }
+  
+    .preset-title { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; }
+    .yt-jump {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 3px 9px; border-radius: 999px;
+      border: 1px solid rgba(255, 80, 80, 0.55);
+      background: rgba(204, 0, 0, 0.16); color: #ff9a9a;
+      font-size: 11px; font-weight: 700; text-decoration: none; white-space: nowrap;
+    }
+    .yt-jump:hover { background: rgba(204, 0, 0, 0.35); color: #fff; }
+    .rel-card { border-left-width: 5px !important; }
+    .rel-v0 { border-color: rgba(246, 201, 69, 0.6) !important; border-left-color: #f6c945 !important; background: rgba(246, 201, 69, 0.08) !important; }
+    .rel-v1 { border-color: rgba(255, 122, 89, 0.6) !important; border-left-color: #ff7a59 !important; background: rgba(255, 122, 89, 0.08) !important; }
+    .rel-v1c { border-color: rgba(179, 136, 255, 0.6) !important; border-left-color: #b388ff !important; background: rgba(179, 136, 255, 0.08) !important; }
+    .rel-v2 { border-color: rgba(77, 166, 255, 0.6) !important; border-left-color: #4da6ff !important; background: rgba(77, 166, 255, 0.08) !important; }
+    .rel-v2c { border-color: rgba(56, 214, 255, 0.6) !important; border-left-color: #38d6ff !important; background: rgba(56, 214, 255, 0.08) !important; }
+    .rel-v3 { border-color: rgba(255, 168, 60, 0.6) !important; border-left-color: #ffa83c !important; background: rgba(255, 168, 60, 0.08) !important; }
+    .rel-v3c { border-color: rgba(255, 120, 180, 0.6) !important; border-left-color: #ff78b4 !important; background: rgba(255, 120, 180, 0.08) !important; }
+    .rel-top { border-color: rgba(76, 217, 100, 0.6) !important; border-left-color: #4cd964 !important; background: rgba(76, 217, 100, 0.08) !important; }
+    .cta-box {
+      margin-top: 16px; padding: 16px; border-radius: 14px;
+      background: linear-gradient(135deg, rgba(255, 60, 60, 0.14), rgba(246, 201, 69, 0.10));
+      border: 1px solid rgba(255, 110, 110, 0.45); text-align: center;
+    }
+    .cta-box p { margin: 0 0 12px; font-size: 13px; color: #f2f6ff; font-weight: 700; }
+    .cta-btns { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+    .btn-sub {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 11px 18px; border-radius: 10px; font-size: 14px; font-weight: 800;
+      text-decoration: none; color: #fff; background: #cc0000;
+      box-shadow: 0 4px 12px rgba(204, 0, 0, 0.35);
+    }
+    .btn-sub:hover { background: #e60000; }
+
   </style>
 </head>
 <body>
@@ -448,20 +482,38 @@
         <span data-lang="en">5. Related Videos &amp; Cheat Sheets</span>
       </h2>
       <div class="rel-grid">
-        <a class="rel-card" href="https://youtu.be/p73bI-h1dFU" target="_blank" rel="noopener">
+        <a class="rel-card rel-v0" href="https://youtu.be/p73bI-h1dFU" target="_blank" rel="noopener">
           <strong>▶ <span data-lang="ja">Vol.0（総集編）：5大常識アップデートまとめ</span><span data-lang="en">Vol.0 (Overview): 5 Major Mechanics Updated</span></strong>
           <span><span data-lang="ja">YouTube本編を見る</span><span data-lang="en">Watch on YouTube</span></span>
         </a>
-        <a class="rel-card" href="https://youtu.be/XLbFMAhSMQk" target="_blank" rel="noopener">
+        <a class="rel-card rel-v1" href="https://youtu.be/XLbFMAhSMQk" target="_blank" rel="noopener">
           <strong>▶ <span data-lang="ja">Vol.1（完全編）：V.A.T.S.クリティカル＆LCK 2発1クリ連発</span><span data-lang="en">Vol.1: V.A.T.S. Critical &amp; LCK Complete Guide</span></strong>
           <span><span data-lang="ja">YouTube本編を見る</span><span data-lang="en">Watch on YouTube</span></span>
         </a>
-        <a class="rel-card" href="../vats-crit-vol1/">
+        <a class="rel-card rel-v1c" href="../vats-crit-vol1/">
           <strong>📱 <span data-lang="ja">Vol.1 スマホ用カンペページ（2発1クリ早見表）</span><span data-lang="en">Vol.1 Mobile Cheat Sheet (Every-2nd-Shot Crit)</span></strong>
           <span><span data-lang="ja">そのまま開いてチェックする</span><span data-lang="en">Open Cheat Sheet</span></span>
         </a>
       </div>
     </section>
+  
+      <div class="cta-box">
+        <p>
+          <span data-lang="ja">🔥 このカンペが役に立ったら、ぜひチャンネル登録で応援お願いします！</span>
+          <span data-lang="en">🔥 Found this cheat sheet helpful? Subscribe for more Fallout 76 guides!</span>
+        </p>
+        <div class="cta-btns">
+          <a class="btn-sub" href="https://www.youtube.com/@Garrigaly?sub_confirmation=1" target="_blank" rel="noopener">
+            🔔 <span data-lang="ja">ガリガリ博士チャンネルを登録する</span><span data-lang="en">Subscribe to Dr. Garigari</span>
+          </a>
+          <!-- 将来のコミュニティ／メンバーシップボタン設置枠
+          <a class="btn-comm" href="URL">
+            💬 <span data-lang="ja">ガリガリ博士コミュニティに参加する</span><span data-lang="en">Join Community</span>
+          </a>
+          -->
+        </div>
+      </div>
+
   </main>
 
   <footer>
