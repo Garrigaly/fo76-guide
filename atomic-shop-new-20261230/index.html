@@ -79,6 +79,17 @@
       color: #fde68a;
       font-weight: 700;
     }
+    .verified-date {
+      display: inline-block;
+      margin: 5px 0 0;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(74, 222, 128, 0.12);
+      border: 1px solid rgba(74, 222, 128, 0.42);
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 700;
+    }
     .yt-banner {
       display: flex;
       align-items: center;
@@ -459,13 +470,17 @@
       <span data-lang="ja">今週のアトミックショップ新商品 全9品カンペ</span>
       <span data-lang="en">Atomic Shop New Items (Dec 30) — All 9 Items</span>
     </h1>
+    <div class="verified-date">
+      <span data-lang="ja">最終確認：2027年1月1日現在（現行パッチ準拠）</span>
+      <span data-lang="en">Last Verified: Jan 1, 2027 (Current Patch)</span>
+    </div>
     <p class="deadline">
       <span data-lang="ja">⏰ 期間限定（20日）：2027年1月19日(火) 23:00頃（メンテ開始前）まで</span>
       <span data-lang="en">⏰ Limited (20 days): Ends Tue Jan 19, 2027 ~23:00 JST</span>
     </p>
   </header>
 
-  <a class="yt-banner" href="https://www.youtube.com/@garigari_hakase" target="_blank" rel="noopener">
+  <a class="yt-banner" href="https://www.youtube.com/@Garrigaly" target="_blank" rel="noopener">
     ▶ <span data-lang="ja">ガリガリ博士のYouTubeチャンネルを見る</span><span data-lang="en">Visit Dr. Garigari YouTube Channel</span>
   </a>
 
@@ -808,7 +823,7 @@
       </div>
     </article>
 
-    <a class="yt-bottom" href="https://www.youtube.com/@garigari_hakase" target="_blank" rel="noopener">
+    <a class="yt-bottom" href="https://www.youtube.com/@Garrigaly" target="_blank" rel="noopener">
       ▶ <span data-lang="ja">ガリガリ博士のYouTubeチャンネルを見る</span><span data-lang="en">Visit Dr. Garigari YouTube Channel</span>
     </a>
 
@@ -826,7 +841,7 @@
     © ガリガリ博士 Fallout 76 攻略チャンネル
   </footer>
 
-  <a class="yt-float" href="https://www.youtube.com/@garigari_hakase" target="_blank" rel="noopener">
+  <a class="yt-float" href="https://www.youtube.com/@Garrigaly" target="_blank" rel="noopener">
     ▶ <span data-lang="ja">チャンネルへ</span><span data-lang="en">Channel</span>
   </a>
 
@@ -873,7 +888,7 @@
         if (card.dataset.cat === 'bundle') {
           const cta = document.createElement('div');
           cta.className = 'media-cta-wrap';
-          cta.innerHTML = '<a class="media-yt-btn" href="https://www.youtube.com/@garigari_hakase" target="_blank" rel="noopener">▶ <span data-lang="ja">YouTubeで解説・実機映像を見る</span><span data-lang="en">Watch Review on YouTube</span></a>';
+          cta.innerHTML = '<a class="media-yt-btn" href="https://www.youtube.com/@Garrigaly" target="_blank" rel="noopener">▶ <span data-lang="ja">YouTubeで解説・実機映像を見る</span><span data-lang="en">Watch Review on YouTube</span></a>';
           media.appendChild(cta);
         }
       });
