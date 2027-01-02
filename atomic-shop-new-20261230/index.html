@@ -508,6 +508,29 @@
       font-weight: 800;
       color: #fff;
     }
+    
+    .loc-step {
+      background: #17243d;
+      color: #dbeafe;
+      border: 1px solid #2b4166;
+      padding: 1px 7px;
+      border-radius: 5px;
+      font-weight: 700;
+    }
+    .loc-arrow { color: #64748b; font-weight: 900; font-size: 12px; }
+    .loc-variant { color: #e2e8f0; font-weight: 700; }
+    .loc-num {
+      display: inline-block;
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #111827;
+      font-size: 11.5px;
+      font-weight: 900;
+      padding: 1px 8px;
+      border-radius: 999px;
+      box-shadow: 0 2px 6px rgba(245, 158, 11, 0.35);
+      white-space: nowrap;
+    }
+
     .craft-path {
       font-size: 12px;
       color: #7dd3fc;
@@ -946,21 +969,75 @@
   <script>
     function formatLocHtml(raw) {
       if (!raw) return '';
-      const cleaned = raw.replace(/▶ 変種/g, '▶ ');
+      const shelterBlocked = raw.includes('※シェルター不可');
+      let cleaned = raw.replace(/\s*※シェルター不可/g, '').trim();
       const rules = [
-        { p: 'C.A.M.P.建築メニュー ＞ ', b: '🏠 C.A.M.P.', c: 'loc-camp' },
+        { p: 'C.A.M.P.建築メニュー ＞ ', b: '🏗️ C.A.M.P.建築', c: 'loc-camp' },
+        { p: 'C.A.M.P. Build Menu > ', b: '🏗️ C.A.M.P. Build', c: 'loc-camp' },
         { p: 'アーマー作業台 ＞ ', b: '🔧 アーマー作業台', c: 'loc-bench' },
+        { p: 'Armor Workbench > ', b: '🔧 Armor Bench', c: 'loc-bench' },
         { p: '武器作業台 ＞ ', b: '🔧 武器作業台', c: 'loc-bench' },
+        { p: 'Weapons Workbench > ', b: '🔧 Weapons Bench', c: 'loc-bench' },
         { p: 'パワーアーマーステーション ＞ ', b: '🔧 PAステーション', c: 'loc-bench' },
         { p: '細工師の作業台 ＞ ', b: '🔧 細工師の作業台', c: 'loc-bench' },
-        { p: 'Pip-Boy ＞ ', b: '👤 Pip-Boy', c: 'loc-pip' }
+        { p: "Tinker's Workbench > ", b: "🔧 Tinker's Bench", c: 'loc-bench' },
+        { p: '作業台 ＞ ', b: '🔧 作業台', c: 'loc-bench' },
+        { p: 'Workbench > ', b: '🔧 Workbench', c: 'loc-bench' },
+        { p: 'フォトモード ＞ ', b: '📷 フォトモード', c: 'loc-photo' },
+        { p: 'Photomode > ', b: '📷 Photomode', c: 'loc-photo' },
+        { p: 'Pip-Boy ＞ ', b: '👤 Pip-Boy', c: 'loc-pip' },
+        { p: 'エモート ＞ ', b: '✨ エモート', c: 'loc-emote' },
+        { p: 'プレイヤーの称号 ＞ ', b: '🏷️ プレイヤー称号', c: 'loc-emote' }
       ];
+      let badgeHtml = '';
       for (const r of rules) {
         if (cleaned.startsWith(r.p)) {
-          return `<span class="loc-badge ${r.c}">${r.b}</span><span>${cleaned.slice(r.p.length)}</span>`;
+          badgeHtml = `<span class="loc-badge ${r.c}">${r.b}</span>`;
+          cleaned = cleaned.slice(r.p.length);
+          break;
         }
       }
-      return `<span>${cleaned}</span>`;
+      let mainPart = cleaned;
+      let varPart = '';
+      if (cleaned.includes(' ▶ ')) {
+        const sp = cleaned.split(' ▶ ');
+        mainPart = sp[0];
+        varPart = sp.slice(1).join(' ▶ ');
+      }
+      const sep = mainPart.includes(' ＞ ') ? ' ＞ ' : ' > ';
+      const steps = mainPart.split(sep).map(s => s.trim()).filter(Boolean);
+      const parts = [];
+      if (badgeHtml) parts.push(badgeHtml);
+      steps.forEach((st, i) => {
+        if (badgeHtml || i > 0) parts.push('<span class="loc-arrow">›</span>');
+        // 英語 Variant (1/4) が末尾にある場合を抽出
+        const mEn = st.match(/^(.*?)\s*\(Variant\s+([^()]+)\)$/);
+        const mJa = st.match(/^(.*?)\s*\(([^()]*\/\d+)\)$/);
+        if (mEn) {
+          parts.push(`<span class="loc-step">${mEn[1].trim()}</span>`);
+          parts.push(`<span class="loc-num">◀▶ ${mEn[2]}</span>`);
+        } else if (mJa) {
+          parts.push(`<span class="loc-step">${mJa[1].trim()}</span>`);
+          parts.push(`<span class="loc-num">◀▶ ${mJa[2]} 番目</span>`);
+        } else {
+          parts.push(`<span class="loc-step">${st}</span>`);
+        }
+      });
+      if (varPart) {
+        parts.push('<span class="loc-arrow">›</span>');
+        const m = varPart.match(/^(.*?)\s*\(([^()]*\/\d+)\)$/);
+        if (m) {
+          const vLabel = m[1].trim().replace(/^変種/, '変種 ');
+          if (vLabel) parts.push(`<span class="loc-variant">${vLabel}</span>`);
+          parts.push(`<span class="loc-num">◀▶ ${m[2]} 番目</span>`);
+        } else {
+          parts.push(`<span class="loc-variant">${varPart}</span>`);
+        }
+      }
+      if (shelterBlocked) {
+        parts.push('<span class="shelter-no">⚠ シェルター不可</span>');
+      }
+      return parts.join('');
     }
     function updateCraftBox(card, n) {
       const box = card.querySelector('.craft-box');

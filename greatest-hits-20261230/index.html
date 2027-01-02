@@ -7,6 +7,20 @@
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
+
+    document.querySelectorAll('.item-card').forEach(card => {
+      const items = (card.dataset.gallery || '').split(',').map(s => s.split('|'));
+      if (items.length && items[0][0]) {
+        updateCraftBox(card, items[0][0], items[0][1] || '');
+      }
+      card.querySelectorAll('.item-pick').forEach(btn => {
+        const idx = Number(btn.dataset.idx);
+        if (idx > 0 && items[idx] && CRAFT_LOCS[items[idx][0]]) {
+          const topHtml = btn.innerHTML;
+          btn.innerHTML = `<div class="item-pick-wrap"><div class="item-pick-top">${topHtml}</div><div class="item-pick-loc">${formatLocHtml(CRAFT_LOCS[items[idx][0]])}</div></div>`;
+        }
+      });
+    });
   </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -458,6 +472,87 @@
       box-shadow: 0 4px 12px rgba(204, 0, 0, 0.35);
     }
     .btn-sub:hover { background: #e60000; }
+    .media-col { display: flex; flex-direction: column; background: #0b101a; }
+    @media (min-width: 620px) {
+      .media-col { flex: 0 0 48%; width: 48%; border-right: 1px solid var(--card-border); }
+      .item-card.buy .media-col { border-right-color: rgba(245, 185, 45, 0.45); }
+      .media-col .card-media { flex: 1; width: 100%; border-right: none; }
+    }
+    .craft-box {
+      background: #0e1729;
+      border-top: 1px solid #243656;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .craft-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #fff;
+    }
+    .craft-path {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px 5px;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+    .craft-hint { font-size: 11.5px; color: #9eb0cc; }
+    .loc-badge {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 5px;
+      line-height: 1.3;
+      flex-shrink: 0;
+    }
+    .loc-camp { background: #1e3a5f; color: #93c5fd; border: 1px solid #3b82f6; }
+    .loc-bench { background: #3b2454; color: #e9d5ff; border: 1px solid #a855f7; }
+    .loc-photo { background: #1b3b36; color: #99f6e4; border: 1px solid #14b8a6; }
+    .loc-emote { background: #3b2f1b; color: #fde68a; border: 1px solid #f59e0b; }
+    .shelter-no {
+      background: #7f1d1d;
+      color: #fecaca;
+      border: 1px solid #f87171;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .item-pick-wrap { display: flex; flex-direction: column; gap: 3px; width: 100%; }
+    .item-pick-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; width: 100%; }
+    .item-pick-loc { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 4px; font-size: 11px; margin-top: 2px; }
+
+    .loc-step {
+      background: #17243d;
+      color: #dbeafe;
+      border: 1px solid #2b4166;
+      padding: 1px 7px;
+      border-radius: 5px;
+      font-weight: 700;
+    }
+    .loc-arrow { color: #64748b; font-weight: 900; font-size: 12px; }
+    .loc-variant { color: #e2e8f0; font-weight: 700; }
+    .loc-num {
+      display: inline-block;
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #111827;
+      font-size: 11.5px;
+      font-weight: 900;
+      padding: 1px 8px;
+      border-radius: 999px;
+      box-shadow: 0 2px 6px rgba(245, 158, 11, 0.35);
+      white-space: nowrap;
+    }
+
 
   </style>
 </head>
@@ -494,7 +589,7 @@
   <main id="itemList">
     <!-- 1 -->
     <article class="item-card buy" data-cat="buy" data-gallery="img/01_feel_the_glow_00.jpg|バンドル全体,img/01_feel_the_glow_03.jpg|ライト・エム・アップ重火器ラック,img/01_feel_the_glow_02.jpg|ライト・エム・アップのパワーアーマーステーション,img/01_feel_the_glow_01.jpg|ライト・エム・アップ塗装(クリメイター)">
-      <div class="card-media">
+      <div class="media-col"><div class="card-media">
         <img class="thumb" src="img/01_feel_the_glow_00.jpg" alt="フィール・ザ・グロウ・クリメイターバンドル" />
         <div class="media-caption">
           <span class="cap-label">バンドル全体 (1/4)</span>
@@ -502,7 +597,7 @@
             <button class="nav-btn" type="button" onclick="stepMedia(this,-1)">◀</button>
             <button class="nav-btn" type="button" onclick="stepMedia(this,1)">▶</button>
           </div>
-        </div>
+        </div><div class="craft-box"></div></div>
       </div>
       <div class="card-body">
         <div class="tags">
@@ -533,7 +628,7 @@
 
     <!-- 2 -->
     <article class="item-card" data-cat="taste" data-gallery="img/02_fallen_star_00.jpg|バンドル全体,img/02_fallen_star_01.jpg|プレイヤーの称号「宇宙飛行士」サフィックス,img/02_fallen_star_05.jpg|スターライト,img/02_fallen_star_02.jpg|墜落したレッドスター,img/02_fallen_star_04.jpg|鉄工所のパワーアーマーステーション,img/02_fallen_star_06.jpg|スペースクレート,img/02_fallen_star_03.jpg|アストロハーベスト・ジェネレータ - 核融合">
-      <div class="card-media">
+      <div class="media-col"><div class="card-media">
         <img class="thumb" src="img/02_fallen_star_00.jpg" alt="フォールンスターバンドル" />
         <div class="media-caption">
           <span class="cap-label">バンドル全体 (1/7)</span>
@@ -541,7 +636,7 @@
             <button class="nav-btn" type="button" onclick="stepMedia(this,-1)">◀</button>
             <button class="nav-btn" type="button" onclick="stepMedia(this,1)">▶</button>
           </div>
-        </div>
+        </div><div class="craft-box"></div></div>
       </div>
       <div class="card-body">
         <div class="tags">
@@ -575,7 +670,7 @@
 
     <!-- 3 -->
     <article class="item-card" data-cat="taste" data-gallery="img/03_abandoned_00.jpg|バンドル全体,img/03_abandoned_01.jpg|プレイヤーの称号「放棄された」プレフィックス,img/03_abandoned_03.jpg|レッカー車パワーアーマーステーション,img/03_abandoned_06.jpg|行き止まりの看板,img/03_abandoned_05.jpg|ヘビの剥製,img/03_abandoned_04.jpg|ファイヤーブランドのライトセット,img/03_abandoned_02.jpg|放棄された基地,img/03_abandoned_07.jpg|ウェスタン・ダスター">
-      <div class="card-media">
+      <div class="media-col"><div class="card-media">
         <img class="thumb" src="img/03_abandoned_00.jpg" alt="放棄されたバンドル" />
         <div class="media-caption">
           <span class="cap-label">バンドル全体 (1/8)</span>
@@ -583,7 +678,7 @@
             <button class="nav-btn" type="button" onclick="stepMedia(this,-1)">◀</button>
             <button class="nav-btn" type="button" onclick="stepMedia(this,1)">▶</button>
           </div>
-        </div>
+        </div><div class="craft-box"></div></div>
       </div>
       <div class="card-body">
         <div class="tags">
@@ -617,7 +712,7 @@
 
     <!-- 4 -->
     <article class="item-card buy" data-cat="buy" data-gallery="img/04_post_hunt_00.jpg|バンドル全体,img/04_post_hunt_03.jpg|ラッドスタッグ肉処理ステーション,img/04_post_hunt_05.jpg|骨董品の看板,img/04_post_hunt_01.jpg|ウォルナットパネルの壁紙,img/04_post_hunt_06.jpg|「もう一回」のエモート,img/04_post_hunt_04.jpg|バイオリンチェア,img/04_post_hunt_02.jpg|ヘリンボーンの赤レンガの床と土台">
-      <div class="card-media">
+      <div class="media-col"><div class="card-media">
         <img class="thumb" src="img/04_post_hunt_00.jpg" alt="狩猟後バンドル" />
         <div class="media-caption">
           <span class="cap-label">バンドル全体 (1/7)</span>
@@ -625,7 +720,7 @@
             <button class="nav-btn" type="button" onclick="stepMedia(this,-1)">◀</button>
             <button class="nav-btn" type="button" onclick="stepMedia(this,1)">▶</button>
           </div>
-        </div>
+        </div><div class="craft-box"></div></div>
       </div>
       <div class="card-body">
         <div class="tags">
@@ -658,7 +753,7 @@
 
     <!-- 5 -->
     <article class="item-card" data-cat="taste" data-gallery="img/05_sawtooth_00.jpg|ノコギリ刃の衣装①,img/05_sawtooth_01.jpg|ノコギリ刃の衣装②,img/05_sawtooth_02.jpg|ノコギリ刃の衣装③">
-      <div class="card-media">
+      <div class="media-col"><div class="card-media">
         <img class="thumb" src="img/05_sawtooth_00.jpg" alt="ノコギリ刃の衣装" />
         <div class="media-caption">
           <span class="cap-label">ノコギリ刃の衣装① (1/3)</span>
@@ -666,7 +761,7 @@
             <button class="nav-btn" type="button" onclick="stepMedia(this,-1)">◀</button>
             <button class="nav-btn" type="button" onclick="stepMedia(this,1)">▶</button>
           </div>
-        </div>
+        </div><div class="craft-box"></div></div>
       </div>
       <div class="card-body">
         <div class="tags">
@@ -687,7 +782,7 @@
 
     <!-- 6 -->
     <article class="item-card" data-cat="taste" data-gallery="img/06_lucky_piece_00.jpg|ラッキーピース塗装①,img/06_lucky_piece_01.jpg|ラッキーピース塗装②,img/06_lucky_piece_02.jpg|ラッキーピース塗装③">
-      <div class="card-media">
+      <div class="media-col"><div class="card-media">
         <img class="thumb" src="img/06_lucky_piece_00.jpg" alt="ラッキーピース塗装(ペッパーシェイカー)" />
         <div class="media-caption">
           <span class="cap-label">ラッキーピース塗装① (1/3)</span>
@@ -695,7 +790,7 @@
             <button class="nav-btn" type="button" onclick="stepMedia(this,-1)">◀</button>
             <button class="nav-btn" type="button" onclick="stepMedia(this,1)">▶</button>
           </div>
-        </div>
+        </div><div class="craft-box"></div></div>
       </div>
       <div class="card-body">
         <div class="tags">
@@ -716,7 +811,7 @@
 
     <!-- 7 -->
     <article class="item-card" data-cat="taste" data-gallery="img/07_persuader_00.jpg|説得者の塗装①,img/07_persuader_01.jpg|説得者の塗装②,img/07_persuader_02.jpg|説得者の塗装③">
-      <div class="card-media">
+      <div class="media-col"><div class="card-media">
         <img class="thumb" src="img/07_persuader_00.jpg" alt="説得者の塗装(コンバットライフル+フィクサー)" />
         <div class="media-caption">
           <span class="cap-label">説得者の塗装① (1/3)</span>
@@ -724,7 +819,7 @@
             <button class="nav-btn" type="button" onclick="stepMedia(this,-1)">◀</button>
             <button class="nav-btn" type="button" onclick="stepMedia(this,1)">▶</button>
           </div>
-        </div>
+        </div><div class="craft-box"></div></div>
       </div>
       <div class="card-body">
         <div class="tags">
@@ -745,7 +840,7 @@
 
     <!-- 8 -->
     <article class="item-card buy" data-cat="buy" data-gallery="img/08_farm_cat_00.jpg|農場の猫①,img/08_farm_cat_01.jpg|農場の猫②,img/08_farm_cat_02.jpg|農場の猫③">
-      <div class="card-media">
+      <div class="media-col"><div class="card-media">
         <img class="thumb" src="img/08_farm_cat_00.jpg" alt="農場の猫" />
         <div class="media-caption">
           <span class="cap-label">農場の猫① (1/3)</span>
@@ -753,7 +848,7 @@
             <button class="nav-btn" type="button" onclick="stepMedia(this,-1)">◀</button>
             <button class="nav-btn" type="button" onclick="stepMedia(this,1)">▶</button>
           </div>
-        </div>
+        </div><div class="craft-box"></div></div>
       </div>
       <div class="card-body">
         <div class="tags">
@@ -773,7 +868,7 @@
 
     <!-- 9 -->
     <article class="item-card" data-cat="taste" data-gallery="img/09_nose_ring_00.jpg|鼻輪(ラッドホッグ)①,img/09_nose_ring_01.jpg|鼻輪(ラッドホッグ)②">
-      <div class="card-media">
+      <div class="media-col"><div class="card-media">
         <img class="thumb" src="img/09_nose_ring_00.jpg" alt="鼻輪(ラッドホッグ)" />
         <div class="media-caption">
           <span class="cap-label">鼻輪(ラッドホッグ)① (1/2)</span>
@@ -781,7 +876,7 @@
             <button class="nav-btn" type="button" onclick="stepMedia(this,-1)">◀</button>
             <button class="nav-btn" type="button" onclick="stepMedia(this,1)">▶</button>
           </div>
-        </div>
+        </div><div class="craft-box"></div></div>
       </div>
       <div class="card-body">
         <div class="tags">
@@ -840,6 +935,128 @@
   </a>
 
   <script>
+
+    const CRAFT_LOCS = {
+      'img/01_feel_the_glow_03.jpg': 'C.A.M.P.建築メニュー ＞ 装飾 ＞ ライト・エム・アップ重火器ラック',
+      'img/01_feel_the_glow_02.jpg': 'C.A.M.P.建築メニュー ＞ 機械 ＞ パワーアーマーステーション ▶ 変種「ライト・エム・アップのパワーアーマーステーション」(9/14)',
+      'img/01_feel_the_glow_01.jpg': '武器作業台 ＞ クリメイター ＞ 改造（塗装） ＞ ライト・エム・アップ塗装',
+      'img/02_fallen_star_01.jpg': 'プレイヤーの称号 ＞ キャラ作成/ソーシャルメニューで設定（サフィックス「宇宙飛行士」）',
+      'img/02_fallen_star_05.jpg': 'C.A.M.P.建築メニュー ＞ 装飾 ＞ 大型外灯 ▶ 変種「スターライト」(2/2)',
+      'img/02_fallen_star_02.jpg': 'C.A.M.P.建築メニュー ＞ 構造物 ＞ 墜落したレッドスター',
+      'img/02_fallen_star_04.jpg': 'C.A.M.P.建築メニュー ＞ 機械 ＞ パワーアーマーステーション ▶ 変種「鉄工所のパワーアーマーステーション」(12/14)',
+      'img/02_fallen_star_06.jpg': 'C.A.M.P.建築メニュー ＞ 装飾 ＞ 箱 ▶ 変種「スペースクレート」(3/3)',
+      'img/02_fallen_star_03.jpg': 'C.A.M.P.建築メニュー ＞ 機械 ＞ 核融合ジェネレータ ▶ 変種「アストロハーベスト・ジェネレータ - 核融合」(8/11)',
+      'img/03_abandoned_01.jpg': 'プレイヤーの称号 ＞ キャラ作成/ソーシャルメニューで設定（プレフィックス「放棄された」）',
+      'img/03_abandoned_03.jpg': 'C.A.M.P.建築メニュー ＞ 機械 ＞ パワーアーマーステーション ▶ 変種「レッカー車パワーアーマーステーション」(10/14)',
+      'img/03_abandoned_06.jpg': 'C.A.M.P.建築メニュー ＞ 装飾 ＞ 警告サイン ▶ 変種「行き止まりの看板」(5/5)',
+      'img/03_abandoned_05.jpg': 'C.A.M.P.建築メニュー ＞ 装飾 ＞ クリーチャーの剥製 ▶ 変種「ヘビの剥製」(9/18)',
+      'img/03_abandoned_04.jpg': 'C.A.M.P.建築メニュー ＞ 装飾 ＞ ファイヤーブランドのランプ ▶ 変種「信号(小)/信号/オイルランプ」(1〜3/3)',
+      'img/03_abandoned_02.jpg': 'C.A.M.P.建築メニュー ＞ 構造物 ＞ 放棄された基地',
+      'img/03_abandoned_07.jpg': 'アーマー作業台 ＞ 服装 ＞ ウェスタン・ダスター',
+      'img/04_post_hunt_03.jpg': 'C.A.M.P.建築メニュー ＞ ユーティリティ / 資源 ＞ ラッドスタッグ肉処理ステーション ※シェルター不可',
+      'img/04_post_hunt_05.jpg': 'C.A.M.P.建築メニュー ＞ 装飾 ＞ 骨董品の看板',
+      'img/04_post_hunt_01.jpg': 'C.A.M.P.建築メニュー ＞ 壁紙 ＞ 壁紙 ▶ 変種「ウォルナットパネルの壁紙」(80/101)',
+      'img/04_post_hunt_06.jpg': 'エモート ＞ アトミックショップで装備後、エモートホイールから使用',
+      'img/04_post_hunt_04.jpg': 'C.A.M.P.建築メニュー ＞ 家具 ＞ 音響楽器 ▶ 変種「バイオリン」(10/12)',
+      'img/04_post_hunt_02.jpg': 'C.A.M.P.建築メニュー ＞ 構造物 ＞ 木材 ▶ 変種「木の土台 - ヘリンボーンの赤レンガ」(78/101)',
+      'img/05_sawtooth_00.jpg': 'アーマー作業台 ＞ 服装・ヘッドウェア ＞ ノコギリ刃の衣装 / ノコギリ刃のマスク',
+      'img/05_sawtooth_01.jpg': 'アーマー作業台 ＞ 服装・ヘッドウェア ＞ ノコギリ刃の衣装 / ノコギリ刃のマスク',
+      'img/05_sawtooth_02.jpg': 'アーマー作業台 ＞ 服装・ヘッドウェア ＞ ノコギリ刃の衣装 / ノコギリ刃のマスク',
+      'img/06_lucky_piece_00.jpg': '武器作業台 ＞ ペッパーシェイカー ＞ 改造（塗装） ＞ ラッキーピース塗装',
+      'img/06_lucky_piece_01.jpg': '武器作業台 ＞ ペッパーシェイカー ＞ 改造（塗装） ＞ ラッキーピース塗装',
+      'img/06_lucky_piece_02.jpg': '武器作業台 ＞ ペッパーシェイカー ＞ 改造（塗装） ＞ ラッキーピース塗装',
+      'img/07_persuader_00.jpg': '武器作業台 ＞ コンバットライフル / フィクサー ＞ 改造（塗装） ＞ 説得者の塗装',
+      'img/07_persuader_01.jpg': '武器作業台 ＞ コンバットライフル / フィクサー ＞ 改造（塗装） ＞ 説得者の塗装',
+      'img/07_persuader_02.jpg': '武器作業台 ＞ コンバットライフル / フィクサー ＞ 改造（塗装） ＞ 説得者の塗装',
+      'img/08_farm_cat_00.jpg': 'C.A.M.P.建築メニュー ＞ 居住者 ＞ 猫 ▶ 変種「農場猫のベッド」(1/13)',
+      'img/08_farm_cat_01.jpg': 'C.A.M.P.建築メニュー ＞ 居住者 ＞ 猫 ▶ 変種「農場猫のベッド」(1/13)',
+      'img/08_farm_cat_02.jpg': 'C.A.M.P.建築メニュー ＞ 居住者 ＞ 猫 ▶ 変種「農場猫のベッド」(1/13)',
+      'img/09_nose_ring_00.jpg': 'アーマー作業台 ＞ C.A.M.P.のペットの服 ＞ ノーズリング(ラッドホッグ)',
+      'img/09_nose_ring_01.jpg': 'アーマー作業台 ＞ C.A.M.P.のペットの服 ＞ ノーズリング(ラッドホッグ)'
+    };
+    function formatLocHtml(raw) {
+      if (!raw) return '';
+      const shelterBlocked = raw.includes('※シェルター不可');
+      let cleaned = raw.replace(/\s*※シェルター不可/g, '').trim();
+      const rules = [
+        { p: 'C.A.M.P.建築メニュー ＞ ', b: '🏗️ C.A.M.P.建築', c: 'loc-camp' },
+        { p: 'C.A.M.P. Build Menu > ', b: '🏗️ C.A.M.P. Build', c: 'loc-camp' },
+        { p: 'アーマー作業台 ＞ ', b: '🔧 アーマー作業台', c: 'loc-bench' },
+        { p: 'Armor Workbench > ', b: '🔧 Armor Bench', c: 'loc-bench' },
+        { p: '武器作業台 ＞ ', b: '🔧 武器作業台', c: 'loc-bench' },
+        { p: 'Weapons Workbench > ', b: '🔧 Weapons Bench', c: 'loc-bench' },
+        { p: 'パワーアーマーステーション ＞ ', b: '🔧 PAステーション', c: 'loc-bench' },
+        { p: '細工師の作業台 ＞ ', b: '🔧 細工師の作業台', c: 'loc-bench' },
+        { p: "Tinker's Workbench > ", b: "🔧 Tinker's Bench", c: 'loc-bench' },
+        { p: '作業台 ＞ ', b: '🔧 作業台', c: 'loc-bench' },
+        { p: 'Workbench > ', b: '🔧 Workbench', c: 'loc-bench' },
+        { p: 'フォトモード ＞ ', b: '📷 フォトモード', c: 'loc-photo' },
+        { p: 'Photomode > ', b: '📷 Photomode', c: 'loc-photo' },
+        { p: 'Pip-Boy ＞ ', b: '👤 Pip-Boy', c: 'loc-pip' },
+        { p: 'エモート ＞ ', b: '✨ エモート', c: 'loc-emote' },
+        { p: 'プレイヤーの称号 ＞ ', b: '🏷️ プレイヤー称号', c: 'loc-emote' }
+      ];
+      let badgeHtml = '';
+      for (const r of rules) {
+        if (cleaned.startsWith(r.p)) {
+          badgeHtml = `<span class="loc-badge ${r.c}">${r.b}</span>`;
+          cleaned = cleaned.slice(r.p.length);
+          break;
+        }
+      }
+      let mainPart = cleaned;
+      let varPart = '';
+      if (cleaned.includes(' ▶ ')) {
+        const sp = cleaned.split(' ▶ ');
+        mainPart = sp[0];
+        varPart = sp.slice(1).join(' ▶ ');
+      }
+      const sep = mainPart.includes(' ＞ ') ? ' ＞ ' : ' > ';
+      const steps = mainPart.split(sep).map(s => s.trim()).filter(Boolean);
+      const parts = [];
+      if (badgeHtml) parts.push(badgeHtml);
+      steps.forEach((st, i) => {
+        if (badgeHtml || i > 0) parts.push('<span class="loc-arrow">›</span>');
+        // 英語 Variant (1/4) が末尾にある場合を抽出
+        const mEn = st.match(/^(.*?)\s*\(Variant\s+([^()]+)\)$/);
+        const mJa = st.match(/^(.*?)\s*\(([^()]*\/\d+)\)$/);
+        if (mEn) {
+          parts.push(`<span class="loc-step">${mEn[1].trim()}</span>`);
+          parts.push(`<span class="loc-num">◀▶ ${mEn[2]}</span>`);
+        } else if (mJa) {
+          parts.push(`<span class="loc-step">${mJa[1].trim()}</span>`);
+          parts.push(`<span class="loc-num">◀▶ ${mJa[2]} 番目</span>`);
+        } else {
+          parts.push(`<span class="loc-step">${st}</span>`);
+        }
+      });
+      if (varPart) {
+        parts.push('<span class="loc-arrow">›</span>');
+        const m = varPart.match(/^(.*?)\s*\(([^()]*\/\d+)\)$/);
+        if (m) {
+          const vLabel = m[1].trim().replace(/^変種/, '変種 ');
+          if (vLabel) parts.push(`<span class="loc-variant">${vLabel}</span>`);
+          parts.push(`<span class="loc-num">◀▶ ${m[2]} 番目</span>`);
+        } else {
+          parts.push(`<span class="loc-variant">${varPart}</span>`);
+        }
+      }
+      if (shelterBlocked) {
+        parts.push('<span class="shelter-no">⚠ シェルター不可</span>');
+      }
+      return parts.join('');
+    }
+    function updateCraftBox(card, imgPath, label) {
+      const box = card.querySelector('.craft-box');
+      if (!box) return;
+      const loc = CRAFT_LOCS[imgPath] || '';
+      if (loc) {
+        box.innerHTML = `<div class="craft-head">📍 ${label}</div><div class="craft-path">${formatLocHtml(loc)}</div>`;
+      } else {
+        box.innerHTML = `<div class="craft-head">📦 ${label}</div><div class="craft-hint">👆 ◀▶ボタン または 右の収録リストをタップすると、ゲーム内の格納場所（何分の何）が表示されます</div>`;
+      }
+    }
+
     function setCardMedia(card, idx) {
       const items = (card.dataset.gallery || '').split(',').map(s => s.split('|'));
       if (!items.length || !items[0][0]) return;
@@ -852,6 +1069,7 @@
       card.querySelectorAll('.item-pick').forEach(btn => {
         btn.classList.toggle('active', Number(btn.dataset.idx) === n);
       });
+      updateCraftBox(card, items[n][0], items[n][1] || '');
     }
     function pickMedia(btn, idx) {
       const card = btn.closest('.item-card');
